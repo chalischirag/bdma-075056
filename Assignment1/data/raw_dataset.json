@@ -1,0 +1,552 @@
+{
+  "patients": [
+    {
+      "_id": "P001",
+      "name": "Aarav Mehta",
+      "age": 24,
+      "gender": "Male",
+      "phone": "9876501001",
+      "city": "Gurugram"
+    },
+    {
+      "_id": "P002",
+      "name": "Ananya Kapoor",
+      "age": 31,
+      "gender": "Female",
+      "phone": "9876501002",
+      "city": "Delhi"
+    },
+    {
+      "_id": "P003",
+      "name": "Rahul Sharma",
+      "age": "28",
+      "gender": "Male",
+      "phone": "9876501003",
+      "city": "Gurugram"
+    },
+    {
+      "_id": "P004",
+      "name": "Priya Verma",
+      "age": 26,
+      "gender": "Female",
+      "phone": "9876501004",
+      "city": "Faridabad"
+    },
+    {
+      "_id": "P005",
+      "name": "Ishaan Gupta",
+      "age": 42,
+      "gender": "Male",
+      "phone": "9876501005",
+      "city": "Noida"
+    },
+    {
+      "_id": "P006",
+      "name": "Meera Nair",
+      "age": 35,
+      "gender": "Female",
+      "phone": "9876501006",
+      "city": "Gurugram"
+    },
+    {
+      "_id": "P007",
+      "name": "Kabir Malhotra",
+      "age": 19,
+      "gender": "Male",
+      "phone": "9876501007",
+      "city": "Delhi"
+    },
+    {
+      "_id": "P008",
+      "name": "Sara Khan",
+      "age": 29,
+      "gender": "Female",
+      "phone": "9876501008",
+      "city": "Gurugram"
+    },
+    {
+      "_id": "P009",
+      "name": "Vivaan Rao",
+      "age": 53,
+      "gender": "Male",
+      "phone": "9876501009",
+      "city": "Noida"
+    },
+    {
+      "_id": "P010",
+      "name": "Diya Bansal",
+      "age": 22,
+      "gender": "Female",
+      "phone": "9876501010",
+      "city": "Faridabad"
+    },
+    {
+      "_id": "P011",
+      "name": "Arjun Singh",
+      "age": 47,
+      "gender": "Male",
+      "phone": "9876501011",
+      "city": "Gurugram"
+    },
+    {
+      "_id": "P012",
+      "name": "Aisha Thomas",
+      "age": 38,
+      "gender": "Female",
+      "phone": "9876501012",
+      "city": "Delhi"
+    },
+    {
+      "_id": "P013",
+      "name": "Rohan Joshi",
+      "age": 33,
+      "gender": "Male",
+      "phone": "9876501013",
+      "city": "Noida"
+    },
+    {
+      "_id": "P014",
+      "name": "Kavya Iyer",
+      "age": 27,
+      "gender": "Female",
+      "phone": "9876501014",
+      "city": "Gurugram"
+    },
+    {
+      "_id": "P015",
+      "name": "Aditya Jain",
+      "age": 61,
+      "gender": "Male",
+      "phone": "9876501015",
+      "city": "Delhi"
+    },
+    {
+      "_id": "P016",
+      "name": "Nisha Reddy",
+      "age": 44,
+      "gender": "Female",
+      "phone": "9876501016",
+      "city": "Faridabad"
+    },
+    {
+      "_id": "P017",
+      "name": "Dev Khanna",
+      "age": 36,
+      "gender": "Male",
+      "phone": "9876501017",
+      "city": "Gurugram"
+    },
+    {
+      "_id": "P018",
+      "name": "Tara Das",
+      "age": 25,
+      "gender": "Female",
+      "phone": "9876501018",
+      "city": "Noida"
+    },
+    {
+      "_id": "P019",
+      "name": "Manav Sethi",
+      "age": 57,
+      "gender": "Male",
+      "phone": "9876501019",
+      "city": "Delhi"
+    },
+    {
+      "_id": "P020",
+      "name": "Ira Chawla",
+      "age": 30,
+      "gender": "Female",
+      "phone": "9876501020",
+      "city": null
+    }
+  ],
+  "doctors": [
+    {
+      "_id": "D001",
+      "name": "Dr. Amit Sharma",
+      "specialization": "Cardiology",
+      "experience_years": 12,
+      "consultation_fee_inr": 800
+    },
+    {
+      "_id": "D002",
+      "name": "Dr. Neha Kapoor",
+      "specialization": "Dermatology",
+      "experience_years": 8,
+      "consultation_fee_inr": 600
+    },
+    {
+      "_id": "D003",
+      "name": "Dr. Vikram Rao",
+      "specialization": "Orthopedics",
+      "experience_years": 15,
+      "consultation_fee_inr": 900
+    },
+    {
+      "_id": "D004",
+      "name": "Dr. Pooja Mehta",
+      "specialization": "Pediatrics",
+      "experience_years": 9,
+      "consultation_fee_inr": 700
+    },
+    {
+      "_id": "D005",
+      "name": "Dr. Sameer Khan",
+      "specialization": "Neurology",
+      "experience_years": 11,
+      "consultation_fee_inr": 1000
+    },
+    {
+      "_id": "D006",
+      "name": "Dr. Ritu Nair",
+      "specialization": "General Medicine",
+      "experience_years": 6,
+      "consultation_fee_inr": 500
+    },
+    {
+      "_id": "D007",
+      "name": "Dr. Karan Gupta",
+      "specialization": "ENT",
+      "experience_years": 10,
+      "consultation_fee_inr": 650
+    },
+    {
+      "_id": "D008",
+      "name": "Dr. Simran Iyer",
+      "specialization": "Gynecology",
+      "experience_years": 13,
+      "consultation_fee_inr": 850
+    }
+  ],
+  "appointments": [
+    {
+      "_id": "A001",
+      "patient_id": "P007",
+      "doctor_id": "D001",
+      "appointment_date": "2026-12-01T09:00:00.000Z",
+      "status": "Booked",
+      "payment_status": "Paid"
+    },
+    {
+      "_id": "A002",
+      "patient_id": "P014",
+      "doctor_id": "D002",
+      "appointment_date": "2026-12-02T10:00:00.000Z",
+      "status": "Completed",
+      "payment_status": "Pending"
+    },
+    {
+      "_id": "A003",
+      "patient_id": "P001",
+      "doctor_id": "D003",
+      "appointment_date": "2026-12-03T11:00:00.000Z",
+      "status": "booked",
+      "payment_status": "Refunded"
+    },
+    {
+      "_id": "A004",
+      "patient_id": "P008",
+      "doctor_id": "D004",
+      "appointment_date": "2026-12-04T12:00:00.000Z",
+      "status": "No-show",
+      "payment_status": "Paid"
+    },
+    {
+      "_id": "A005",
+      "patient_id": "P015",
+      "doctor_id": "D005",
+      "appointment_date": "2026-12-05T13:00:00.000Z",
+      "status": "Booked",
+      "payment_status": "Pending"
+    },
+    {
+      "_id": "A006",
+      "patient_id": "P002",
+      "doctor_id": "D006",
+      "appointment_date": "2026-12-06T14:00:00.000Z",
+      "status": "Completed",
+      "payment_status": "Refunded"
+    },
+    {
+      "_id": "A007",
+      "patient_id": "P009",
+      "doctor_id": "D007",
+      "appointment_date": "2026-12-07T15:00:00.000Z",
+      "status": "Cancelled",
+      "payment_status": "Paid"
+    },
+    {
+      "_id": "A008",
+      "patient_id": "P016",
+      "doctor_id": "D008",
+      "appointment_date": "2026-12-08T16:00:00.000Z",
+      "status": "No-show",
+      "payment_status": "Pending"
+    },
+    {
+      "_id": "A009",
+      "patient_id": "P003",
+      "doctor_id": "D001",
+      "appointment_date": "2026-12-09T09:00:00.000Z",
+      "status": "Booked",
+      "payment_status": "Refunded"
+    },
+    {
+      "_id": "A010",
+      "patient_id": "P010",
+      "doctor_id": "D002",
+      "appointment_date": "2026-12-10T10:00:00.000Z",
+      "status": "Completed",
+      "payment_status": "Paid"
+    },
+    {
+      "_id": "A011",
+      "patient_id": "P017",
+      "doctor_id": "D003",
+      "appointment_date": "2026-12-11T11:00:00.000Z",
+      "status": "Cancelled",
+      "payment_status": "Pending"
+    },
+    {
+      "_id": "A012",
+      "patient_id": "P004",
+      "doctor_id": "D004",
+      "appointment_date": "2026-12-12T12:00:00.000Z",
+      "status": "No-show",
+      "payment_status": "Refunded"
+    },
+    {
+      "_id": "A013",
+      "patient_id": "P011",
+      "doctor_id": "D005",
+      "appointment_date": "2026-12-13T13:00:00.000Z",
+      "status": "Booked",
+      "payment_status": "Paid"
+    },
+    {
+      "_id": "A014",
+      "patient_id": "P018",
+      "doctor_id": "D006",
+      "appointment_date": "2026-12-14T14:00:00.000Z",
+      "status": "Completed",
+      "payment_status": "Pending"
+    },
+    {
+      "_id": "A015",
+      "patient_id": "P005",
+      "doctor_id": "D007",
+      "appointment_date": "2026-12-15T15:00:00.000Z",
+      "status": "Cancelled",
+      "payment_status": "Refunded"
+    },
+    {
+      "_id": "A016",
+      "patient_id": "P012",
+      "doctor_id": "D008",
+      "appointment_date": "2026-12-16T16:00:00.000Z",
+      "status": "No-show",
+      "payment_status": "Paid"
+    },
+    {
+      "_id": "A017",
+      "patient_id": "P019",
+      "doctor_id": "D001",
+      "appointment_date": "2026-12-17T09:00:00.000Z",
+      "status": "Booked",
+      "payment_status": "Pending"
+    },
+    {
+      "_id": "A018",
+      "patient_id": "P006",
+      "doctor_id": "D002",
+      "appointment_date": "2026-12-18T10:00:00.000Z",
+      "status": "Completed",
+      "payment_status": "Refunded"
+    },
+    {
+      "_id": "A019",
+      "patient_id": "P013",
+      "doctor_id": "D003",
+      "appointment_date": "2026-12-19T11:00:00.000Z",
+      "status": "Cancelled",
+      "payment_status": "Paid"
+    },
+    {
+      "_id": "A020",
+      "patient_id": "P020",
+      "doctor_id": "D004",
+      "appointment_date": "2026-12-20T12:00:00.000Z",
+      "status": "No-show",
+      "payment_status": "Pending"
+    },
+    {
+      "_id": "A021",
+      "patient_id": "P007",
+      "doctor_id": "D005",
+      "appointment_date": "2026-12-01T13:00:00.000Z",
+      "status": "Booked",
+      "payment_status": "Refunded"
+    },
+    {
+      "_id": "A022",
+      "patient_id": "P014",
+      "doctor_id": "D006",
+      "appointment_date": "2026-12-02T14:00:00.000Z",
+      "status": "Completed",
+      "payment_status": "Paid"
+    },
+    {
+      "_id": "A023",
+      "patient_id": "P001",
+      "doctor_id": "D007",
+      "appointment_date": "2026-12-03T15:00:00.000Z",
+      "status": "Cancelled",
+      "payment_status": "Pending"
+    },
+    {
+      "_id": "A024",
+      "patient_id": "P008",
+      "doctor_id": "D008",
+      "appointment_date": "2026-12-04T16:00:00.000Z",
+      "status": "No-show",
+      "payment_status": "Refunded"
+    },
+    {
+      "_id": "A025",
+      "patient_id": "P015",
+      "doctor_id": "D001",
+      "appointment_date": "2026-12-05T09:00:00.000Z",
+      "status": "Booked",
+      "payment_status": "Paid"
+    },
+    {
+      "_id": "A026",
+      "patient_id": "P002",
+      "doctor_id": "D002",
+      "appointment_date": "2026-12-06T10:00:00.000Z",
+      "status": "Completed",
+      "payment_status": "Pending"
+    },
+    {
+      "_id": "A027",
+      "patient_id": "P009",
+      "doctor_id": "D003",
+      "appointment_date": "2026-12-07T11:00:00.000Z",
+      "status": "Cancelled",
+      "payment_status": "Refunded"
+    },
+    {
+      "_id": "A028",
+      "patient_id": "P016",
+      "doctor_id": "D004",
+      "appointment_date": "2026-12-08T12:00:00.000Z",
+      "status": "No-show",
+      "payment_status": "Paid"
+    },
+    {
+      "_id": "A029",
+      "patient_id": "P003",
+      "doctor_id": "D005",
+      "appointment_date": "2026-12-09T13:00:00.000Z",
+      "status": "Booked",
+      "payment_status": "Pending"
+    },
+    {
+      "_id": "A030",
+      "patient_id": "P010",
+      "doctor_id": "D006",
+      "appointment_date": "2026-12-10T14:00:00.000Z",
+      "status": "Completed",
+      "payment_status": "Refunded"
+    },
+    {
+      "_id": "A031",
+      "patient_id": "P017",
+      "doctor_id": "D007",
+      "appointment_date": "2026-12-11T15:00:00.000Z",
+      "status": "Cancelled",
+      "payment_status": "Paid"
+    },
+    {
+      "_id": "A032",
+      "patient_id": "P004",
+      "doctor_id": "D008",
+      "appointment_date": "2026-12-12T16:00:00.000Z",
+      "status": "No-show",
+      "payment_status": "Pending"
+    },
+    {
+      "_id": "A033",
+      "patient_id": "P011",
+      "doctor_id": "D001",
+      "appointment_date": "2026-12-13T09:00:00.000Z",
+      "status": "Booked",
+      "payment_status": "Refunded"
+    },
+    {
+      "_id": "A034",
+      "patient_id": "P018",
+      "doctor_id": "D002",
+      "appointment_date": "2026-12-14T10:00:00.000Z",
+      "status": "Completed",
+      "payment_status": "Paid"
+    },
+    {
+      "_id": "A035",
+      "patient_id": "P005",
+      "doctor_id": "D003",
+      "appointment_date": "2026-12-15T11:00:00.000Z",
+      "status": "Cancelled",
+      "payment_status": "Pending"
+    },
+    {
+      "_id": "A036",
+      "patient_id": "P012",
+      "doctor_id": "D004",
+      "appointment_date": "2026-12-16T12:00:00.000Z",
+      "status": "No-show",
+      "payment_status": "Refunded"
+    },
+    {
+      "_id": "A037",
+      "patient_id": "P019",
+      "doctor_id": "D005",
+      "appointment_date": "2026-12-17T13:00:00.000Z",
+      "status": "Booked",
+      "payment_status": "Paid"
+    },
+    {
+      "_id": "A038",
+      "patient_id": "P006",
+      "doctor_id": "D006",
+      "appointment_date": "2026-12-18T14:00:00.000Z",
+      "status": "Completed",
+      "payment_status": "Pending"
+    },
+    {
+      "_id": "A039",
+      "patient_id": "P013",
+      "doctor_id": "D007",
+      "appointment_date": "2026-12-19T15:00:00.000Z",
+      "status": "Cancelled",
+      "payment_status": "Refunded"
+    },
+    {
+      "_id": "A040",
+      "patient_id": "P020",
+      "doctor_id": "D099",
+      "appointment_date": "2026-12-20T16:00:00.000Z",
+      "status": "No-show",
+      "payment_status": "Paid"
+    },
+    {
+      "_id": "A001",
+      "patient_id": "P007",
+      "doctor_id": "D001",
+      "appointment_date": "2026-12-01T09:00:00.000Z",
+      "status": "Booked",
+      "payment_status": "Paid"
+    }
+  ]
+}

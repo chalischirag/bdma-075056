@@ -1,0 +1,18 @@
+collection,field,type,meaning,units_or_allowed_values,missing_allowed
+patients,_id,String,Unique patient identifier,P001-P020,No
+patients,name,String,Patient full name,Non-empty text,No
+patients,age,Number,Patient age,Years; integer 1-110,No
+patients,gender,String,Patient gender category,Male|Female|Other,No
+patients,phone,String,Fictional contact number,10-digit string,No
+patients,city,String,Patient city,Standard city name,Yes
+doctors,_id,String,Unique doctor identifier,D001-D008,No
+doctors,name,String,Doctor display name,Non-empty text,No
+doctors,specialization,String,Doctor specialty,Non-empty controlled category,No
+doctors,experience_years,Number,Professional experience,Years; integer 0-60,No
+doctors,consultation_fee_inr,Number,Consultation fee,INR; positive number,No
+appointments,_id,String,Unique appointment identifier,A001-A040,No
+appointments,patient_id,String,Patient reference,Must match patients._id,No
+appointments,doctor_id,String,Doctor reference,Must match doctors._id,No
+appointments,appointment_date,Date,Appointment date and time,UTC ISO-8601 timestamp / BSON Date,No
+appointments,status,String,Appointment state,Booked|Completed|Cancelled|No-show,No
+appointments,payment_status,String,Payment state,Paid|Pending|Refunded,No
