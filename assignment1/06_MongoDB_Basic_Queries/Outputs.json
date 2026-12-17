@@ -1,0 +1,439 @@
+{
+  "database": "ClinicDB",
+  "collection": "appointments_cleaned",
+  "source": "Actual MongoDB Atlas execution",
+  "results": [
+    {
+      "id": "Q01",
+      "documents": [
+        {
+          "appointmentId": "A0001",
+          "appointmentDate": {
+            "$date": "2026-11-18T00:00:00.000Z"
+          },
+          "appointmentStatus": "Completed"
+        },
+        {
+          "appointmentId": "A0002",
+          "appointmentDate": {
+            "$date": "2026-11-23T00:00:00.000Z"
+          },
+          "appointmentStatus": "Completed"
+        },
+        {
+          "appointmentId": "A0003",
+          "appointmentDate": {
+            "$date": "2026-11-04T00:00:00.000Z"
+          },
+          "appointmentStatus": "Completed"
+        },
+        {
+          "appointmentId": "A0004",
+          "appointmentDate": {
+            "$date": "2026-11-05T00:00:00.000Z"
+          },
+          "appointmentStatus": "Completed"
+        },
+        {
+          "appointmentId": "A0005",
+          "appointmentDate": {
+            "$date": "2026-11-18T00:00:00.000Z"
+          },
+          "appointmentStatus": "Completed"
+        }
+      ],
+      "queryResultsCount": 111,
+      "appliedLimits": []
+    },
+    {
+      "id": "Q02",
+      "documents": [
+        {
+          "appointmentId": "A0001",
+          "patient": {
+            "patientId": "P040"
+          },
+          "doctor": {
+            "doctorName": "Dr. Sameer Desai"
+          },
+          "consultationFee": 650
+        },
+        {
+          "appointmentId": "A0002",
+          "patient": {
+            "patientId": "P037"
+          },
+          "doctor": {
+            "doctorName": "Dr. Sameer Desai"
+          },
+          "consultationFee": 650
+        },
+        {
+          "appointmentId": "A0003",
+          "patient": {
+            "patientId": "P005"
+          },
+          "doctor": {
+            "doctorName": "Dr. Asha Menon"
+          },
+          "consultationFee": 500
+        },
+        {
+          "appointmentId": "A0004",
+          "patient": {
+            "patientId": "P021"
+          },
+          "doctor": {
+            "doctorName": "Dr. Kavita Bhatia"
+          },
+          "consultationFee": 800
+        },
+        {
+          "appointmentId": "A0005",
+          "patient": {
+            "patientId": "P036"
+          },
+          "doctor": {
+            "doctorName": "Dr. Leena Joshi"
+          },
+          "consultationFee": 750
+        }
+      ],
+      "queryResultsCount": 197,
+      "appliedLimits": []
+    },
+    {
+      "id": "Q03",
+      "documents": [
+        {
+          "appointmentId": "A0056",
+          "doctor": {
+            "doctorId": "D001"
+          },
+          "appointmentDate": {
+            "$date": "2026-11-25T00:00:00.000Z"
+          },
+          "appointmentTime": "09:00"
+        },
+        {
+          "appointmentId": "A0074",
+          "doctor": {
+            "doctorId": "D004"
+          },
+          "appointmentDate": {
+            "$date": "2026-11-25T00:00:00.000Z"
+          },
+          "appointmentTime": "09:00"
+        },
+        {
+          "appointmentId": "A0113",
+          "doctor": {
+            "doctorId": "D004"
+          },
+          "appointmentDate": {
+            "$date": "2026-11-25T00:00:00.000Z"
+          },
+          "appointmentTime": "11:00"
+        },
+        {
+          "appointmentId": "A0153",
+          "doctor": {
+            "doctorId": "D001"
+          },
+          "appointmentDate": {
+            "$date": "2026-11-25T00:00:00.000Z"
+          },
+          "appointmentTime": "12:00"
+        },
+        {
+          "appointmentId": "A0037",
+          "doctor": {
+            "doctorId": "D001"
+          },
+          "appointmentDate": {
+            "$date": "2026-11-25T00:00:00.000Z"
+          },
+          "appointmentTime": "14:00"
+        }
+      ],
+      "queryResultsCount": 43,
+      "appliedLimits": []
+    },
+    {
+      "id": "Q04",
+      "documents": [
+        {
+          "completedAppointments": 111
+        }
+      ],
+      "count": 1,
+      "appliedLimits": []
+    },
+    {
+      "id": "Q05",
+      "documents": [
+        {
+          "appointmentId": "A0087",
+          "patient": {
+            "patientId": "P006",
+            "patientName": "Isha Rao"
+          },
+          "doctor": {
+            "doctorName": "Dr. Leena Joshi"
+          },
+          "appointmentDate": {
+            "$date": "2026-11-05T00:00:00.000Z"
+          },
+          "appointmentStatus": "Completed"
+        },
+        {
+          "appointmentId": "A0159",
+          "patient": {
+            "patientId": "P006",
+            "patientName": "Isha Rao"
+          },
+          "doctor": {
+            "doctorName": "Dr. Kavita Bhatia"
+          },
+          "appointmentDate": {
+            "$date": "2026-11-15T00:00:00.000Z"
+          },
+          "appointmentStatus": "Completed"
+        },
+        {
+          "appointmentId": "A0101",
+          "patient": {
+            "patientId": "P006",
+            "patientName": "Isha Rao"
+          },
+          "doctor": {
+            "doctorName": "Dr. Raghav Sethi"
+          },
+          "appointmentDate": {
+            "$date": "2026-11-20T00:00:00.000Z"
+          },
+          "appointmentStatus": "Completed"
+        },
+        {
+          "appointmentId": "A0193",
+          "patient": {
+            "patientId": "P006",
+            "patientName": "Isha Rao"
+          },
+          "doctor": {
+            "doctorName": "Dr. Kavita Bhatia"
+          },
+          "appointmentDate": {
+            "$date": "2026-11-26T00:00:00.000Z"
+          },
+          "appointmentStatus": "Scheduled"
+        }
+      ],
+      "queryResultsCount": 4,
+      "appliedLimits": []
+    },
+    {
+      "id": "Q06",
+      "documents": [
+        {
+          "appointmentId": "A0193",
+          "patient": {
+            "patientId": "P006"
+          },
+          "doctor": {
+            "doctorName": "Dr. Kavita Bhatia"
+          },
+          "appointmentDate": {
+            "$date": "2026-11-26T00:00:00.000Z"
+          },
+          "appointmentTime": "09:30"
+        },
+        {
+          "appointmentId": "A0038",
+          "patient": {
+            "patientId": "P027"
+          },
+          "doctor": {
+            "doctorName": "Dr. Kavita Bhatia"
+          },
+          "appointmentDate": {
+            "$date": "2026-11-26T00:00:00.000Z"
+          },
+          "appointmentTime": "11:30"
+        },
+        {
+          "appointmentId": "A0066",
+          "patient": {
+            "patientId": "P009"
+          },
+          "doctor": {
+            "doctorName": "Dr. Kavita Bhatia"
+          },
+          "appointmentDate": {
+            "$date": "2026-11-26T00:00:00.000Z"
+          },
+          "appointmentTime": "16:30"
+        },
+        {
+          "appointmentId": "A0195",
+          "patient": {
+            "patientId": "P018"
+          },
+          "doctor": {
+            "doctorName": "Dr. Kavita Bhatia"
+          },
+          "appointmentDate": {
+            "$date": "2026-11-26T00:00:00.000Z"
+          },
+          "appointmentTime": "17:30"
+        },
+        {
+          "appointmentId": "A0050",
+          "patient": {
+            "patientId": "P019"
+          },
+          "doctor": {
+            "doctorName": "Dr. Kavita Bhatia"
+          },
+          "appointmentDate": {
+            "$date": "2026-11-27T00:00:00.000Z"
+          },
+          "appointmentTime": "12:30"
+        },
+        {
+          "appointmentId": "A0123",
+          "patient": {
+            "patientId": "P037"
+          },
+          "doctor": {
+            "doctorName": "Dr. Kavita Bhatia"
+          },
+          "appointmentDate": {
+            "$date": "2026-11-27T00:00:00.000Z"
+          },
+          "appointmentTime": "13:30"
+        },
+        {
+          "appointmentId": "A0044",
+          "patient": {
+            "patientId": "P032"
+          },
+          "doctor": {
+            "doctorName": "Dr. Kavita Bhatia"
+          },
+          "appointmentDate": {
+            "$date": "2026-11-28T00:00:00.000Z"
+          },
+          "appointmentTime": "10:30"
+        },
+        {
+          "appointmentId": "A0029",
+          "patient": {
+            "patientId": "P022"
+          },
+          "doctor": {
+            "doctorName": "Dr. Kavita Bhatia"
+          },
+          "appointmentDate": {
+            "$date": "2026-11-28T00:00:00.000Z"
+          },
+          "appointmentTime": "14:30"
+        },
+        {
+          "appointmentId": "A0071",
+          "patient": {
+            "patientId": "P019"
+          },
+          "doctor": {
+            "doctorName": "Dr. Kavita Bhatia"
+          },
+          "appointmentDate": {
+            "$date": "2026-11-30T00:00:00.000Z"
+          },
+          "appointmentTime": "13:00"
+        }
+      ],
+      "queryResultsCount": 9,
+      "appliedLimits": []
+    },
+    {
+      "id": "Q07",
+      "documents": [
+        {
+          "_id": {
+            "doctorId": "D001",
+            "doctorName": "Dr. Asha Menon",
+            "specialization": "General Medicine"
+          },
+          "totalAppointments": 40
+        },
+        {
+          "_id": {
+            "doctorId": "D002",
+            "doctorName": "Dr. Raghav Sethi",
+            "specialization": "Dermatology"
+          },
+          "totalAppointments": 40
+        },
+        {
+          "_id": {
+            "doctorId": "D003",
+            "doctorName": "Dr. Kavita Bhatia",
+            "specialization": "Orthopaedics"
+          },
+          "totalAppointments": 39
+        },
+        {
+          "_id": {
+            "doctorId": "D004",
+            "doctorName": "Dr. Sameer Desai",
+            "specialization": "ENT"
+          },
+          "totalAppointments": 39
+        },
+        {
+          "_id": {
+            "doctorId": "D005",
+            "doctorName": "Dr. Leena Joshi",
+            "specialization": "Ophthalmology"
+          },
+          "totalAppointments": 39
+        }
+      ],
+      "count": 5,
+      "appliedLimits": []
+    },
+    {
+      "id": "Q08",
+      "documents": [
+        {
+          "appointmentId": "A0030",
+          "consultationFee": 800,
+          "paymentMode": "UPI"
+        },
+        {
+          "appointmentId": "A0061",
+          "consultationFee": 800,
+          "paymentMode": "UPI"
+        },
+        {
+          "appointmentId": "A0068",
+          "consultationFee": 800,
+          "paymentMode": "UPI"
+        },
+        {
+          "appointmentId": "A0096",
+          "consultationFee": 800,
+          "paymentMode": "UPI"
+        },
+        {
+          "appointmentId": "A0102",
+          "consultationFee": 800,
+          "paymentMode": "UPI"
+        }
+      ],
+      "queryResultsCount": 28,
+      "appliedLimits": []
+    }
+  ]
+}

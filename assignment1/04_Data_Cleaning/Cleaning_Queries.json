@@ -1,0 +1,247 @@
+{
+  "database": "ClinicDB",
+  "source": "appointments_raw",
+  "destination": "appointments_cleaned",
+  "instructions": "Run the pipeline array below in the MongoDB Compass Aggregations text editor on appointments_raw, only when appointments_cleaned does not exist or is empty. The final $merge uses whenMatched: fail to prevent overwriting existing documents. Do not rerun into a populated destination.",
+  "pipeline": [
+    {
+      "$sort": {
+        "_id": 1
+      }
+    },
+    {
+      "$group": {
+        "_id": "$appointmentId",
+        "record": {
+          "$first": "$$ROOT"
+        }
+      }
+    },
+    {
+      "$replaceRoot": {
+        "newRoot": "$record"
+      }
+    },
+    {
+      "$set": {
+        "patient.age": {
+          "$ifNull": [
+            "$patient.age",
+            {
+              "$switch": {
+                "branches": [
+                  {
+                    "case": {
+                      "$eq": [
+                        "$patient.patientId",
+                        "P006"
+                      ]
+                    },
+                    "then": 40
+                  },
+                  {
+                    "case": {
+                      "$eq": [
+                        "$patient.patientId",
+                        "P011"
+                      ]
+                    },
+                    "then": 54
+                  },
+                  {
+                    "case": {
+                      "$eq": [
+                        "$patient.patientId",
+                        "P025"
+                      ]
+                    },
+                    "then": 27
+                  },
+                  {
+                    "case": {
+                      "$eq": [
+                        "$patient.patientId",
+                        "P036"
+                      ]
+                    },
+                    "then": 39
+                  }
+                ],
+                "default": null
+              }
+            }
+          ]
+        },
+        "patient.patientName": {
+          "$trim": {
+            "input": "$patient.patientName"
+          }
+        },
+        "doctor.doctorName": {
+          "$switch": {
+            "branches": [
+              {
+                "case": {
+                  "$and": [
+                    {
+                      "$eq": [
+                        "$doctor.doctorId",
+                        "D003"
+                      ]
+                    },
+                    {
+                      "$eq": [
+                        "$doctor.doctorName",
+                        "Dr. Kavita Bhatiax"
+                      ]
+                    }
+                  ]
+                },
+                "then": "Dr. Kavita Bhatia"
+              },
+              {
+                "case": {
+                  "$and": [
+                    {
+                      "$eq": [
+                        "$doctor.doctorId",
+                        "D004"
+                      ]
+                    },
+                    {
+                      "$eq": [
+                        "$doctor.doctorName",
+                        "Dr. Sameer Desaix"
+                      ]
+                    }
+                  ]
+                },
+                "then": "Dr. Sameer Desai"
+              }
+            ],
+            "default": "$doctor.doctorName"
+          }
+        },
+        "appointmentStatus": {
+          "$switch": {
+            "branches": [
+              {
+                "case": {
+                  "$eq": [
+                    "$appointmentStatus",
+                    "completed"
+                  ]
+                },
+                "then": "Completed"
+              },
+              {
+                "case": {
+                  "$eq": [
+                    "$appointmentStatus",
+                    "scheduled"
+                  ]
+                },
+                "then": "Scheduled"
+              }
+            ],
+            "default": "$appointmentStatus"
+          }
+        },
+        "appointmentDate": {
+          "$cond": [
+            {
+              "$eq": [
+                {
+                  "$type": "$appointmentDate"
+                },
+                "date"
+              ]
+            },
+            "$appointmentDate",
+            {
+              "$dateFromString": {
+                "dateString": "$appointmentDate",
+                "format": {
+                  "$cond": [
+                    {
+                      "$regexMatch": {
+                        "input": "$appointmentDate",
+                        "regex": "^[0-9]{2}/"
+                      }
+                    },
+                    "%d/%m/%Y",
+                    "%Y-%m-%d"
+                  ]
+                },
+                "timezone": "UTC"
+              }
+            }
+          ]
+        },
+        "consultationFee": {
+          "$let": {
+            "vars": {
+              "fee": {
+                "$toInt": "$consultationFee"
+              }
+            },
+            "in": {
+              "$cond": [
+                {
+                  "$lte": [
+                    "$$fee",
+                    0
+                  ]
+                },
+                {
+                  "$arrayElemAt": [
+                    [
+                      500,
+                      700,
+                      800,
+                      650,
+                      750
+                    ],
+                    {
+                      "$indexOfArray": [
+                        [
+                          "D001",
+                          "D002",
+                          "D003",
+                          "D004",
+                          "D005"
+                        ],
+                        "$doctor.doctorId"
+                      ]
+                    }
+                  ]
+                },
+                "$$fee"
+              ]
+            }
+          }
+        },
+        "paymentMode": {
+          "$cond": [
+            {
+              "$eq": [
+                "$paymentStatus",
+                "Unpaid"
+              ]
+            },
+            null,
+            "$paymentMode"
+          ]
+        }
+      }
+    },
+    {
+      "$merge": {
+        "into": "appointments_cleaned",
+        "on": "_id",
+        "whenMatched": "fail",
+        "whenNotMatched": "insert"
+      }
+    }
+  ]
+}

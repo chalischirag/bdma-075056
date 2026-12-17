@@ -1,0 +1,2030 @@
+{
+  "database": "ClinicDB",
+  "collection": "appointments_raw",
+  "instructions": "In MongoDB Compass go to Aggregations, select the text/pipeline editor and paste each pipeline array individually. Run in the listed order. Read-only; repeat the same pipelines on appointments_cleaned after cleaning.",
+  "queries": [
+    {
+      "id": "V01-V12",
+      "pipeline": [
+        {
+          "$set": {
+            "parsedDate": {
+              "$switch": {
+                "branches": [
+                  {
+                    "case": {
+                      "$eq": [
+                        {
+                          "$type": "$appointmentDate"
+                        },
+                        "date"
+                      ]
+                    },
+                    "then": "$appointmentDate"
+                  },
+                  {
+                    "case": {
+                      "$eq": [
+                        {
+                          "$type": "$appointmentDate"
+                        },
+                        "string"
+                      ]
+                    },
+                    "then": {
+                      "$dateFromString": {
+                        "dateString": "$appointmentDate",
+                        "format": {
+                          "$cond": [
+                            {
+                              "$regexMatch": {
+                                "input": {
+                                  "$convert": {
+                                    "input": "$appointmentDate",
+                                    "to": "string",
+                                    "onError": "",
+                                    "onNull": ""
+                                  }
+                                },
+                                "regex": "^[0-9]{2}/"
+                              }
+                            },
+                            "%d/%m/%Y",
+                            "%Y-%m-%d"
+                          ]
+                        },
+                        "timezone": "UTC",
+                        "onError": null,
+                        "onNull": null
+                      }
+                    }
+                  }
+                ],
+                "default": null
+              }
+            },
+            "numericFee": {
+              "$convert": {
+                "input": "$consultationFee",
+                "to": "double",
+                "onError": null,
+                "onNull": null
+              }
+            }
+          }
+        },
+        {
+          "$facet": {
+            "V01_scope": [
+              {
+                "$group": {
+                  "_id": null,
+                  "records": {
+                    "$sum": 1
+                  },
+                  "appointmentIds": {
+                    "$addToSet": "$appointmentId"
+                  },
+                  "patients": {
+                    "$addToSet": "$patient.patientId"
+                  },
+                  "doctors": {
+                    "$addToSet": "$doctor.doctorId"
+                  },
+                  "earliest": {
+                    "$min": "$parsedDate"
+                  },
+                  "latest": {
+                    "$max": "$parsedDate"
+                  },
+                  "days": {
+                    "$addToSet": "$parsedDate"
+                  }
+                }
+              },
+              {
+                "$project": {
+                  "_id": 0,
+                  "records": 1,
+                  "uniqueAppointments": {
+                    "$size": "$appointmentIds"
+                  },
+                  "uniquePatients": {
+                    "$size": "$patients"
+                  },
+                  "uniqueDoctors": {
+                    "$size": "$doctors"
+                  },
+                  "earliest": 1,
+                  "latest": 1,
+                  "coveredDays": {
+                    "$size": {
+                      "$setDifference": [
+                        "$days",
+                        [
+                          null
+                        ]
+                      ]
+                    }
+                  }
+                }
+              }
+            ],
+            "V02_duplicates": [
+              {
+                "$group": {
+                  "_id": "$appointmentId",
+                  "count": {
+                    "$sum": 1
+                  },
+                  "versions": {
+                    "$addToSet": {
+                      "patient": "$patient",
+                      "doctor": "$doctor",
+                      "appointmentDate": "$appointmentDate",
+                      "appointmentTime": "$appointmentTime",
+                      "appointmentStatus": "$appointmentStatus",
+                      "visitType": "$visitType",
+                      "consultationFee": "$consultationFee",
+                      "paymentStatus": "$paymentStatus",
+                      "paymentMode": "$paymentMode"
+                    }
+                  }
+                }
+              },
+              {
+                "$match": {
+                  "count": {
+                    "$gt": 1
+                  }
+                }
+              },
+              {
+                "$project": {
+                  "count": 1,
+                  "distinctVersions": {
+                    "$size": "$versions"
+                  },
+                  "extraCopies": {
+                    "$subtract": [
+                      "$count",
+                      1
+                    ]
+                  }
+                }
+              },
+              {
+                "$sort": {
+                  "_id": 1
+                }
+              }
+            ],
+            "V03_missing": [
+              {
+                "$group": {
+                  "_id": null,
+                  "appointmentId": {
+                    "$sum": {
+                      "$cond": [
+                        {
+                          "$eq": [
+                            {
+                              "$ifNull": [
+                                "$appointmentId",
+                                null
+                              ]
+                            },
+                            null
+                          ]
+                        },
+                        1,
+                        0
+                      ]
+                    }
+                  },
+                  "patient_patientId": {
+                    "$sum": {
+                      "$cond": [
+                        {
+                          "$eq": [
+                            {
+                              "$ifNull": [
+                                "$patient.patientId",
+                                null
+                              ]
+                            },
+                            null
+                          ]
+                        },
+                        1,
+                        0
+                      ]
+                    }
+                  },
+                  "patient_patientName": {
+                    "$sum": {
+                      "$cond": [
+                        {
+                          "$eq": [
+                            {
+                              "$ifNull": [
+                                "$patient.patientName",
+                                null
+                              ]
+                            },
+                            null
+                          ]
+                        },
+                        1,
+                        0
+                      ]
+                    }
+                  },
+                  "patient_age": {
+                    "$sum": {
+                      "$cond": [
+                        {
+                          "$eq": [
+                            {
+                              "$ifNull": [
+                                "$patient.age",
+                                null
+                              ]
+                            },
+                            null
+                          ]
+                        },
+                        1,
+                        0
+                      ]
+                    }
+                  },
+                  "patient_gender": {
+                    "$sum": {
+                      "$cond": [
+                        {
+                          "$eq": [
+                            {
+                              "$ifNull": [
+                                "$patient.gender",
+                                null
+                              ]
+                            },
+                            null
+                          ]
+                        },
+                        1,
+                        0
+                      ]
+                    }
+                  },
+                  "doctor_doctorId": {
+                    "$sum": {
+                      "$cond": [
+                        {
+                          "$eq": [
+                            {
+                              "$ifNull": [
+                                "$doctor.doctorId",
+                                null
+                              ]
+                            },
+                            null
+                          ]
+                        },
+                        1,
+                        0
+                      ]
+                    }
+                  },
+                  "doctor_doctorName": {
+                    "$sum": {
+                      "$cond": [
+                        {
+                          "$eq": [
+                            {
+                              "$ifNull": [
+                                "$doctor.doctorName",
+                                null
+                              ]
+                            },
+                            null
+                          ]
+                        },
+                        1,
+                        0
+                      ]
+                    }
+                  },
+                  "doctor_specialization": {
+                    "$sum": {
+                      "$cond": [
+                        {
+                          "$eq": [
+                            {
+                              "$ifNull": [
+                                "$doctor.specialization",
+                                null
+                              ]
+                            },
+                            null
+                          ]
+                        },
+                        1,
+                        0
+                      ]
+                    }
+                  },
+                  "appointmentDate": {
+                    "$sum": {
+                      "$cond": [
+                        {
+                          "$eq": [
+                            {
+                              "$ifNull": [
+                                "$appointmentDate",
+                                null
+                              ]
+                            },
+                            null
+                          ]
+                        },
+                        1,
+                        0
+                      ]
+                    }
+                  },
+                  "appointmentTime": {
+                    "$sum": {
+                      "$cond": [
+                        {
+                          "$eq": [
+                            {
+                              "$ifNull": [
+                                "$appointmentTime",
+                                null
+                              ]
+                            },
+                            null
+                          ]
+                        },
+                        1,
+                        0
+                      ]
+                    }
+                  },
+                  "appointmentStatus": {
+                    "$sum": {
+                      "$cond": [
+                        {
+                          "$eq": [
+                            {
+                              "$ifNull": [
+                                "$appointmentStatus",
+                                null
+                              ]
+                            },
+                            null
+                          ]
+                        },
+                        1,
+                        0
+                      ]
+                    }
+                  },
+                  "visitType": {
+                    "$sum": {
+                      "$cond": [
+                        {
+                          "$eq": [
+                            {
+                              "$ifNull": [
+                                "$visitType",
+                                null
+                              ]
+                            },
+                            null
+                          ]
+                        },
+                        1,
+                        0
+                      ]
+                    }
+                  },
+                  "consultationFee": {
+                    "$sum": {
+                      "$cond": [
+                        {
+                          "$eq": [
+                            {
+                              "$ifNull": [
+                                "$consultationFee",
+                                null
+                              ]
+                            },
+                            null
+                          ]
+                        },
+                        1,
+                        0
+                      ]
+                    }
+                  },
+                  "paymentStatus": {
+                    "$sum": {
+                      "$cond": [
+                        {
+                          "$eq": [
+                            {
+                              "$ifNull": [
+                                "$paymentStatus",
+                                null
+                              ]
+                            },
+                            null
+                          ]
+                        },
+                        1,
+                        0
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "$project": {
+                  "_id": 0
+                }
+              }
+            ],
+            "type_appointmentId": [
+              {
+                "$group": {
+                  "_id": {
+                    "$type": "$appointmentId"
+                  },
+                  "count": {
+                    "$sum": 1
+                  }
+                }
+              },
+              {
+                "$sort": {
+                  "_id": 1
+                }
+              }
+            ],
+            "type_patient_patientId": [
+              {
+                "$group": {
+                  "_id": {
+                    "$type": "$patient.patientId"
+                  },
+                  "count": {
+                    "$sum": 1
+                  }
+                }
+              },
+              {
+                "$sort": {
+                  "_id": 1
+                }
+              }
+            ],
+            "type_patient_patientName": [
+              {
+                "$group": {
+                  "_id": {
+                    "$type": "$patient.patientName"
+                  },
+                  "count": {
+                    "$sum": 1
+                  }
+                }
+              },
+              {
+                "$sort": {
+                  "_id": 1
+                }
+              }
+            ],
+            "type_patient_age": [
+              {
+                "$group": {
+                  "_id": {
+                    "$type": "$patient.age"
+                  },
+                  "count": {
+                    "$sum": 1
+                  }
+                }
+              },
+              {
+                "$sort": {
+                  "_id": 1
+                }
+              }
+            ],
+            "type_patient_gender": [
+              {
+                "$group": {
+                  "_id": {
+                    "$type": "$patient.gender"
+                  },
+                  "count": {
+                    "$sum": 1
+                  }
+                }
+              },
+              {
+                "$sort": {
+                  "_id": 1
+                }
+              }
+            ],
+            "type_doctor_doctorId": [
+              {
+                "$group": {
+                  "_id": {
+                    "$type": "$doctor.doctorId"
+                  },
+                  "count": {
+                    "$sum": 1
+                  }
+                }
+              },
+              {
+                "$sort": {
+                  "_id": 1
+                }
+              }
+            ],
+            "type_doctor_doctorName": [
+              {
+                "$group": {
+                  "_id": {
+                    "$type": "$doctor.doctorName"
+                  },
+                  "count": {
+                    "$sum": 1
+                  }
+                }
+              },
+              {
+                "$sort": {
+                  "_id": 1
+                }
+              }
+            ],
+            "type_doctor_specialization": [
+              {
+                "$group": {
+                  "_id": {
+                    "$type": "$doctor.specialization"
+                  },
+                  "count": {
+                    "$sum": 1
+                  }
+                }
+              },
+              {
+                "$sort": {
+                  "_id": 1
+                }
+              }
+            ],
+            "type_appointmentDate": [
+              {
+                "$group": {
+                  "_id": {
+                    "$type": "$appointmentDate"
+                  },
+                  "count": {
+                    "$sum": 1
+                  }
+                }
+              },
+              {
+                "$sort": {
+                  "_id": 1
+                }
+              }
+            ],
+            "type_appointmentTime": [
+              {
+                "$group": {
+                  "_id": {
+                    "$type": "$appointmentTime"
+                  },
+                  "count": {
+                    "$sum": 1
+                  }
+                }
+              },
+              {
+                "$sort": {
+                  "_id": 1
+                }
+              }
+            ],
+            "type_appointmentStatus": [
+              {
+                "$group": {
+                  "_id": {
+                    "$type": "$appointmentStatus"
+                  },
+                  "count": {
+                    "$sum": 1
+                  }
+                }
+              },
+              {
+                "$sort": {
+                  "_id": 1
+                }
+              }
+            ],
+            "type_visitType": [
+              {
+                "$group": {
+                  "_id": {
+                    "$type": "$visitType"
+                  },
+                  "count": {
+                    "$sum": 1
+                  }
+                }
+              },
+              {
+                "$sort": {
+                  "_id": 1
+                }
+              }
+            ],
+            "type_consultationFee": [
+              {
+                "$group": {
+                  "_id": {
+                    "$type": "$consultationFee"
+                  },
+                  "count": {
+                    "$sum": 1
+                  }
+                }
+              },
+              {
+                "$sort": {
+                  "_id": 1
+                }
+              }
+            ],
+            "type_paymentStatus": [
+              {
+                "$group": {
+                  "_id": {
+                    "$type": "$paymentStatus"
+                  },
+                  "count": {
+                    "$sum": 1
+                  }
+                }
+              },
+              {
+                "$sort": {
+                  "_id": 1
+                }
+              }
+            ],
+            "type_paymentMode": [
+              {
+                "$group": {
+                  "_id": {
+                    "$type": "$paymentMode"
+                  },
+                  "count": {
+                    "$sum": 1
+                  }
+                }
+              },
+              {
+                "$sort": {
+                  "_id": 1
+                }
+              }
+            ],
+            "type_patient": [
+              {
+                "$group": {
+                  "_id": {
+                    "$type": "$patient"
+                  },
+                  "count": {
+                    "$sum": 1
+                  }
+                }
+              },
+              {
+                "$sort": {
+                  "_id": 1
+                }
+              }
+            ],
+            "type_doctor": [
+              {
+                "$group": {
+                  "_id": {
+                    "$type": "$doctor"
+                  },
+                  "count": {
+                    "$sum": 1
+                  }
+                }
+              },
+              {
+                "$sort": {
+                  "_id": 1
+                }
+              }
+            ],
+            "type__id": [
+              {
+                "$group": {
+                  "_id": {
+                    "$type": "$_id"
+                  },
+                  "count": {
+                    "$sum": 1
+                  }
+                }
+              },
+              {
+                "$sort": {
+                  "_id": 1
+                }
+              }
+            ],
+            "V05_validity": [
+              {
+                "$group": {
+                  "_id": null,
+                  "invalidAppointmentId": {
+                    "$sum": {
+                      "$cond": [
+                        {
+                          "$not": [
+                            {
+                              "$regexMatch": {
+                                "input": {
+                                  "$convert": {
+                                    "input": "$appointmentId",
+                                    "to": "string",
+                                    "onError": "",
+                                    "onNull": ""
+                                  }
+                                },
+                                "regex": "^A[0-9]{4}$"
+                              }
+                            }
+                          ]
+                        },
+                        1,
+                        0
+                      ]
+                    }
+                  },
+                  "invalidPatientId": {
+                    "$sum": {
+                      "$cond": [
+                        {
+                          "$not": [
+                            {
+                              "$in": [
+                                "$patient.patientId",
+                                [
+                                  "P001",
+                                  "P002",
+                                  "P003",
+                                  "P004",
+                                  "P005",
+                                  "P006",
+                                  "P007",
+                                  "P008",
+                                  "P009",
+                                  "P010",
+                                  "P011",
+                                  "P012",
+                                  "P013",
+                                  "P014",
+                                  "P015",
+                                  "P016",
+                                  "P017",
+                                  "P018",
+                                  "P019",
+                                  "P020",
+                                  "P021",
+                                  "P022",
+                                  "P023",
+                                  "P024",
+                                  "P025",
+                                  "P026",
+                                  "P027",
+                                  "P028",
+                                  "P029",
+                                  "P030",
+                                  "P031",
+                                  "P032",
+                                  "P033",
+                                  "P034",
+                                  "P035",
+                                  "P036",
+                                  "P037",
+                                  "P038",
+                                  "P039",
+                                  "P040"
+                                ]
+                              ]
+                            }
+                          ]
+                        },
+                        1,
+                        0
+                      ]
+                    }
+                  },
+                  "invalidDoctorId": {
+                    "$sum": {
+                      "$cond": [
+                        {
+                          "$not": [
+                            {
+                              "$in": [
+                                "$doctor.doctorId",
+                                [
+                                  "D001",
+                                  "D002",
+                                  "D003",
+                                  "D004",
+                                  "D005"
+                                ]
+                              ]
+                            }
+                          ]
+                        },
+                        1,
+                        0
+                      ]
+                    }
+                  },
+                  "ageNotIntegerWhenPresent": {
+                    "$sum": {
+                      "$cond": [
+                        {
+                          "$and": [
+                            {
+                              "$not": [
+                                {
+                                  "$eq": [
+                                    {
+                                      "$ifNull": [
+                                        "$patient.age",
+                                        null
+                                      ]
+                                    },
+                                    null
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "$not": [
+                                {
+                                  "$in": [
+                                    {
+                                      "$type": "$patient.age"
+                                    },
+                                    [
+                                      "int",
+                                      "long"
+                                    ]
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        1,
+                        0
+                      ]
+                    }
+                  },
+                  "ageOutOfRange": {
+                    "$sum": {
+                      "$cond": [
+                        {
+                          "$and": [
+                            {
+                              "$in": [
+                                {
+                                  "$type": "$patient.age"
+                                },
+                                [
+                                  "int",
+                                  "long",
+                                  "double",
+                                  "decimal"
+                                ]
+                              ]
+                            },
+                            {
+                              "$or": [
+                                {
+                                  "$lt": [
+                                    "$patient.age",
+                                    18
+                                  ]
+                                },
+                                {
+                                  "$gt": [
+                                    "$patient.age",
+                                    75
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        1,
+                        0
+                      ]
+                    }
+                  },
+                  "invalidGender": {
+                    "$sum": {
+                      "$cond": [
+                        {
+                          "$not": [
+                            {
+                              "$in": [
+                                "$patient.gender",
+                                [
+                                  "Male",
+                                  "Female",
+                                  "Other"
+                                ]
+                              ]
+                            }
+                          ]
+                        },
+                        1,
+                        0
+                      ]
+                    }
+                  },
+                  "invalidSpecialization": {
+                    "$sum": {
+                      "$cond": [
+                        {
+                          "$not": [
+                            {
+                              "$in": [
+                                "$doctor.specialization",
+                                [
+                                  "General Medicine",
+                                  "Dermatology",
+                                  "Orthopaedics",
+                                  "ENT",
+                                  "Ophthalmology"
+                                ]
+                              ]
+                            }
+                          ]
+                        },
+                        1,
+                        0
+                      ]
+                    }
+                  },
+                  "invalidStatus": {
+                    "$sum": {
+                      "$cond": [
+                        {
+                          "$not": [
+                            {
+                              "$in": [
+                                "$appointmentStatus",
+                                [
+                                  "Completed",
+                                  "Cancelled",
+                                  "No-show",
+                                  "Scheduled"
+                                ]
+                              ]
+                            }
+                          ]
+                        },
+                        1,
+                        0
+                      ]
+                    }
+                  },
+                  "invalidVisitType": {
+                    "$sum": {
+                      "$cond": [
+                        {
+                          "$not": [
+                            {
+                              "$in": [
+                                "$visitType",
+                                [
+                                  "New",
+                                  "Follow-up"
+                                ]
+                              ]
+                            }
+                          ]
+                        },
+                        1,
+                        0
+                      ]
+                    }
+                  },
+                  "invalidPaymentStatus": {
+                    "$sum": {
+                      "$cond": [
+                        {
+                          "$not": [
+                            {
+                              "$in": [
+                                "$paymentStatus",
+                                [
+                                  "Paid",
+                                  "Unpaid"
+                                ]
+                              ]
+                            }
+                          ]
+                        },
+                        1,
+                        0
+                      ]
+                    }
+                  },
+                  "invalidPaymentMode": {
+                    "$sum": {
+                      "$cond": [
+                        {
+                          "$or": [
+                            {
+                              "$eq": [
+                                {
+                                  "$type": "$paymentMode"
+                                },
+                                "missing"
+                              ]
+                            },
+                            {
+                              "$not": [
+                                {
+                                  "$in": [
+                                    "$paymentMode",
+                                    [
+                                      "cash",
+                                      "UPI",
+                                      "card",
+                                      null
+                                    ]
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        1,
+                        0
+                      ]
+                    }
+                  },
+                  "unpaidWithMode": {
+                    "$sum": {
+                      "$cond": [
+                        {
+                          "$and": [
+                            {
+                              "$eq": [
+                                "$paymentStatus",
+                                "Unpaid"
+                              ]
+                            },
+                            {
+                              "$not": [
+                                {
+                                  "$eq": [
+                                    {
+                                      "$ifNull": [
+                                        "$paymentMode",
+                                        null
+                                      ]
+                                    },
+                                    null
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        1,
+                        0
+                      ]
+                    }
+                  },
+                  "paidWithoutMode": {
+                    "$sum": {
+                      "$cond": [
+                        {
+                          "$and": [
+                            {
+                              "$eq": [
+                                "$paymentStatus",
+                                "Paid"
+                              ]
+                            },
+                            {
+                              "$eq": [
+                                {
+                                  "$ifNull": [
+                                    "$paymentMode",
+                                    null
+                                  ]
+                                },
+                                null
+                              ]
+                            }
+                          ]
+                        },
+                        1,
+                        0
+                      ]
+                    }
+                  },
+                  "paidNonCompleted": {
+                    "$sum": {
+                      "$cond": [
+                        {
+                          "$and": [
+                            {
+                              "$eq": [
+                                "$paymentStatus",
+                                "Paid"
+                              ]
+                            },
+                            {
+                              "$ne": [
+                                {
+                                  "$toLower": {
+                                    "$convert": {
+                                      "input": "$appointmentStatus",
+                                      "to": "string",
+                                      "onError": "",
+                                      "onNull": ""
+                                    }
+                                  }
+                                },
+                                "completed"
+                              ]
+                            }
+                          ]
+                        },
+                        1,
+                        0
+                      ]
+                    }
+                  },
+                  "feeWrongType": {
+                    "$sum": {
+                      "$cond": [
+                        {
+                          "$not": [
+                            {
+                              "$in": [
+                                {
+                                  "$type": "$consultationFee"
+                                },
+                                [
+                                  "int",
+                                  "long"
+                                ]
+                              ]
+                            }
+                          ]
+                        },
+                        1,
+                        0
+                      ]
+                    }
+                  },
+                  "feeNonPositive": {
+                    "$sum": {
+                      "$cond": [
+                        {
+                          "$and": [
+                            {
+                              "$ne": [
+                                "$numericFee",
+                                null
+                              ]
+                            },
+                            {
+                              "$lte": [
+                                "$numericFee",
+                                0
+                              ]
+                            }
+                          ]
+                        },
+                        1,
+                        0
+                      ]
+                    }
+                  },
+                  "feeUnparseable": {
+                    "$sum": {
+                      "$cond": [
+                        {
+                          "$eq": [
+                            "$numericFee",
+                            null
+                          ]
+                        },
+                        1,
+                        0
+                      ]
+                    }
+                  },
+                  "feeDoctorMismatch": {
+                    "$sum": {
+                      "$cond": [
+                        {
+                          "$and": [
+                            {
+                              "$in": [
+                                "$doctor.doctorId",
+                                [
+                                  "D001",
+                                  "D002",
+                                  "D003",
+                                  "D004",
+                                  "D005"
+                                ]
+                              ]
+                            },
+                            {
+                              "$ne": [
+                                "$numericFee",
+                                {
+                                  "$arrayElemAt": [
+                                    [
+                                      500,
+                                      700,
+                                      800,
+                                      650,
+                                      750
+                                    ],
+                                    {
+                                      "$indexOfArray": [
+                                        [
+                                          "D001",
+                                          "D002",
+                                          "D003",
+                                          "D004",
+                                          "D005"
+                                        ],
+                                        "$doctor.doctorId"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        1,
+                        0
+                      ]
+                    }
+                  },
+                  "dateWrongType": {
+                    "$sum": {
+                      "$cond": [
+                        {
+                          "$ne": [
+                            {
+                              "$type": "$appointmentDate"
+                            },
+                            "date"
+                          ]
+                        },
+                        1,
+                        0
+                      ]
+                    }
+                  },
+                  "dateUnparseable": {
+                    "$sum": {
+                      "$cond": [
+                        {
+                          "$eq": [
+                            "$parsedDate",
+                            null
+                          ]
+                        },
+                        1,
+                        0
+                      ]
+                    }
+                  },
+                  "dateOutOfScope": {
+                    "$sum": {
+                      "$cond": [
+                        {
+                          "$and": [
+                            {
+                              "$ne": [
+                                "$parsedDate",
+                                null
+                              ]
+                            },
+                            {
+                              "$or": [
+                                {
+                                  "$lt": [
+                                    "$parsedDate",
+                                    {
+                                      "$dateFromString": {
+                                        "dateString": "2026-11-01",
+                                        "format": "%Y-%m-%d",
+                                        "timezone": "UTC"
+                                      }
+                                    }
+                                  ]
+                                },
+                                {
+                                  "$gte": [
+                                    "$parsedDate",
+                                    {
+                                      "$dateFromString": {
+                                        "dateString": "2026-12-01",
+                                        "format": "%Y-%m-%d",
+                                        "timezone": "UTC"
+                                      }
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        1,
+                        0
+                      ]
+                    }
+                  },
+                  "invalidTime": {
+                    "$sum": {
+                      "$cond": [
+                        {
+                          "$not": [
+                            {
+                              "$regexMatch": {
+                                "input": {
+                                  "$convert": {
+                                    "input": "$appointmentTime",
+                                    "to": "string",
+                                    "onError": "",
+                                    "onNull": ""
+                                  }
+                                },
+                                "regex": "^(09|1[0-7]):(00|30)$"
+                              }
+                            }
+                          ]
+                        },
+                        1,
+                        0
+                      ]
+                    }
+                  },
+                  "statusDateMismatch": {
+                    "$sum": {
+                      "$cond": [
+                        {
+                          "$and": [
+                            {
+                              "$ne": [
+                                "$parsedDate",
+                                null
+                              ]
+                            },
+                            {
+                              "$ne": [
+                                {
+                                  "$gt": [
+                                    "$parsedDate",
+                                    {
+                                      "$dateFromString": {
+                                        "dateString": "2026-11-24",
+                                        "format": "%Y-%m-%d",
+                                        "timezone": "UTC"
+                                      }
+                                    }
+                                  ]
+                                },
+                                {
+                                  "$eq": [
+                                    {
+                                      "$toLower": {
+                                        "$convert": {
+                                          "input": "$appointmentStatus",
+                                          "to": "string",
+                                          "onError": "",
+                                          "onNull": ""
+                                        }
+                                      }
+                                    },
+                                    "scheduled"
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        1,
+                        0
+                      ]
+                    }
+                  },
+                  "patientNameWhitespace": {
+                    "$sum": {
+                      "$cond": [
+                        {
+                          "$ne": [
+                            {
+                              "$convert": {
+                                "input": "$patient.patientName",
+                                "to": "string",
+                                "onError": "",
+                                "onNull": ""
+                              }
+                            },
+                            {
+                              "$trim": {
+                                "input": {
+                                  "$convert": {
+                                    "input": "$patient.patientName",
+                                    "to": "string",
+                                    "onError": "",
+                                    "onNull": ""
+                                  }
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        1,
+                        0
+                      ]
+                    }
+                  },
+                  "blankPatientName": {
+                    "$sum": {
+                      "$cond": [
+                        {
+                          "$eq": [
+                            {
+                              "$trim": {
+                                "input": {
+                                  "$convert": {
+                                    "input": "$patient.patientName",
+                                    "to": "string",
+                                    "onError": "",
+                                    "onNull": ""
+                                  }
+                                }
+                              }
+                            },
+                            ""
+                          ]
+                        },
+                        1,
+                        0
+                      ]
+                    }
+                  },
+                  "blankDoctorName": {
+                    "$sum": {
+                      "$cond": [
+                        {
+                          "$eq": [
+                            {
+                              "$trim": {
+                                "input": {
+                                  "$convert": {
+                                    "input": "$doctor.doctorName",
+                                    "to": "string",
+                                    "onError": "",
+                                    "onNull": ""
+                                  }
+                                }
+                              }
+                            },
+                            ""
+                          ]
+                        },
+                        1,
+                        0
+                      ]
+                    }
+                  },
+                  "doctorNameWhitespace": {
+                    "$sum": {
+                      "$cond": [
+                        {
+                          "$ne": [
+                            {
+                              "$convert": {
+                                "input": "$doctor.doctorName",
+                                "to": "string",
+                                "onError": "",
+                                "onNull": ""
+                              }
+                            },
+                            {
+                              "$trim": {
+                                "input": {
+                                  "$convert": {
+                                    "input": "$doctor.doctorName",
+                                    "to": "string",
+                                    "onError": "",
+                                    "onNull": ""
+                                  }
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        1,
+                        0
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "$project": {
+                  "_id": 0
+                }
+              }
+            ],
+            "V06_patientConsistency": [
+              {
+                "$group": {
+                  "_id": "$patient.patientId",
+                  "patientName": {
+                    "$addToSet": "$patient.patientName"
+                  },
+                  "age": {
+                    "$addToSet": "$patient.age"
+                  },
+                  "gender": {
+                    "$addToSet": "$patient.gender"
+                  }
+                }
+              },
+              {
+                "$project": {
+                  "patientName": {
+                    "$setDifference": [
+                      "$patientName",
+                      [
+                        null
+                      ]
+                    ]
+                  },
+                  "age": {
+                    "$setDifference": [
+                      "$age",
+                      [
+                        null
+                      ]
+                    ]
+                  },
+                  "gender": {
+                    "$setDifference": [
+                      "$gender",
+                      [
+                        null
+                      ]
+                    ]
+                  }
+                }
+              },
+              {
+                "$match": {
+                  "$expr": {
+                    "$or": [
+                      {
+                        "$gt": [
+                          {
+                            "$size": "$patientName"
+                          },
+                          1
+                        ]
+                      },
+                      {
+                        "$gt": [
+                          {
+                            "$size": "$age"
+                          },
+                          1
+                        ]
+                      },
+                      {
+                        "$gt": [
+                          {
+                            "$size": "$gender"
+                          },
+                          1
+                        ]
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "$sort": {
+                  "_id": 1
+                }
+              }
+            ],
+            "V07_doctorConsistency": [
+              {
+                "$group": {
+                  "_id": "$doctor.doctorId",
+                  "doctorName": {
+                    "$addToSet": "$doctor.doctorName"
+                  },
+                  "specialization": {
+                    "$addToSet": "$doctor.specialization"
+                  }
+                }
+              },
+              {
+                "$project": {
+                  "doctorName": {
+                    "$setDifference": [
+                      "$doctorName",
+                      [
+                        null
+                      ]
+                    ]
+                  },
+                  "specialization": {
+                    "$setDifference": [
+                      "$specialization",
+                      [
+                        null
+                      ]
+                    ]
+                  }
+                }
+              },
+              {
+                "$match": {
+                  "$expr": {
+                    "$or": [
+                      {
+                        "$gt": [
+                          {
+                            "$size": "$doctorName"
+                          },
+                          1
+                        ]
+                      },
+                      {
+                        "$gt": [
+                          {
+                            "$size": "$specialization"
+                          },
+                          1
+                        ]
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "$sort": {
+                  "_id": 1
+                }
+              }
+            ],
+            "V08_doctorSlotClashes": [
+              {
+                "$group": {
+                  "_id": {
+                    "id": "$doctor.doctorId",
+                    "date": "$parsedDate",
+                    "time": "$appointmentTime"
+                  },
+                  "appointments": {
+                    "$addToSet": "$appointmentId"
+                  }
+                }
+              },
+              {
+                "$match": {
+                  "$expr": {
+                    "$gt": [
+                      {
+                        "$size": "$appointments"
+                      },
+                      1
+                    ]
+                  }
+                }
+              }
+            ],
+            "V09_patientSlotClashes": [
+              {
+                "$group": {
+                  "_id": {
+                    "id": "$patient.patientId",
+                    "date": "$parsedDate",
+                    "time": "$appointmentTime"
+                  },
+                  "appointments": {
+                    "$addToSet": "$appointmentId"
+                  }
+                }
+              },
+              {
+                "$match": {
+                  "$expr": {
+                    "$gt": [
+                      {
+                        "$size": "$appointments"
+                      },
+                      1
+                    ]
+                  }
+                }
+              }
+            ],
+            "V10_paymentMode": [
+              {
+                "$group": {
+                  "_id": "$paymentMode",
+                  "count": {
+                    "$sum": 1
+                  }
+                }
+              },
+              {
+                "$sort": {
+                  "_id": 1
+                }
+              }
+            ],
+            "V11_status": [
+              {
+                "$group": {
+                  "_id": "$appointmentStatus",
+                  "count": {
+                    "$sum": 1
+                  }
+                }
+              },
+              {
+                "$sort": {
+                  "_id": 1
+                }
+              }
+            ],
+            "V12_coverage": [
+              {
+                "$group": {
+                  "_id": null,
+                  "records": {
+                    "$sum": 1
+                  },
+                  "patientAgePresent": {
+                    "$sum": {
+                      "$cond": [
+                        {
+                          "$not": [
+                            {
+                              "$eq": [
+                                {
+                                  "$ifNull": [
+                                    "$patient.age",
+                                    null
+                                  ]
+                                },
+                                null
+                              ]
+                            }
+                          ]
+                        },
+                        1,
+                        0
+                      ]
+                    }
+                  },
+                  "paidRecords": {
+                    "$sum": {
+                      "$cond": [
+                        {
+                          "$eq": [
+                            "$paymentStatus",
+                            "Paid"
+                          ]
+                        },
+                        1,
+                        0
+                      ]
+                    }
+                  },
+                  "paidRecordsWithMode": {
+                    "$sum": {
+                      "$cond": [
+                        {
+                          "$and": [
+                            {
+                              "$eq": [
+                                "$paymentStatus",
+                                "Paid"
+                              ]
+                            },
+                            {
+                              "$in": [
+                                "$paymentMode",
+                                [
+                                  "cash",
+                                  "UPI",
+                                  "card"
+                                ]
+                              ]
+                            }
+                          ]
+                        },
+                        1,
+                        0
+                      ]
+                    }
+                  },
+                  "parseableDate": {
+                    "$sum": {
+                      "$cond": [
+                        {
+                          "$ne": [
+                            "$parsedDate",
+                            null
+                          ]
+                        },
+                        1,
+                        0
+                      ]
+                    }
+                  },
+                  "parseableFee": {
+                    "$sum": {
+                      "$cond": [
+                        {
+                          "$ne": [
+                            "$numericFee",
+                            null
+                          ]
+                        },
+                        1,
+                        0
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "$project": {
+                  "_id": 0
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "V13-V14",
+      "pipeline": [
+        {
+          "$facet": {
+            "V13_ageRecovery": [
+              {
+                "$group": {
+                  "_id": "$patient.patientId",
+                  "ages": {
+                    "$addToSet": "$patient.age"
+                  },
+                  "missingAgeAppointments": {
+                    "$push": {
+                      "$cond": [
+                        {
+                          "$eq": [
+                            {
+                              "$ifNull": [
+                                "$patient.age",
+                                null
+                              ]
+                            },
+                            null
+                          ]
+                        },
+                        "$appointmentId",
+                        null
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "$project": {
+                  "validAges": {
+                    "$setDifference": [
+                      "$ages",
+                      [
+                        null
+                      ]
+                    ]
+                  },
+                  "missingAgeAppointments": {
+                    "$setDifference": [
+                      "$missingAgeAppointments",
+                      [
+                        null
+                      ]
+                    ]
+                  }
+                }
+              },
+              {
+                "$match": {
+                  "$expr": {
+                    "$gt": [
+                      {
+                        "$size": "$missingAgeAppointments"
+                      },
+                      0
+                    ]
+                  }
+                }
+              },
+              {
+                "$sort": {
+                  "_id": 1
+                }
+              }
+            ],
+            "V14_doctorNameFrequency": [
+              {
+                "$group": {
+                  "_id": {
+                    "doctorId": "$doctor.doctorId",
+                    "doctorName": "$doctor.doctorName"
+                  },
+                  "appointmentIds": {
+                    "$addToSet": "$appointmentId"
+                  }
+                }
+              },
+              {
+                "$project": {
+                  "_id": 0,
+                  "doctorId": "$_id.doctorId",
+                  "doctorName": "$_id.doctorName",
+                  "uniqueAppointments": {
+                    "$size": "$appointmentIds"
+                  }
+                }
+              },
+              {
+                "$sort": {
+                  "doctorId": 1,
+                  "uniqueAppointments": -1,
+                  "doctorName": 1
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,314 @@
+{
+  "database": "ClinicDB",
+  "collection": "appointments_cleaned",
+  "validation": "Repeat exactly V01\u2013V14 from Validation_Queries.json on appointments_cleaned",
+  "results": [
+    {
+      "id": "V01-V12",
+      "documents": [
+        {
+          "V01_scope": [
+            {
+              "records": 197,
+              "earliest": {
+                "$date": "2026-11-01T00:00:00.000Z"
+              },
+              "latest": {
+                "$date": "2026-11-30T00:00:00.000Z"
+              },
+              "uniqueAppointments": 197,
+              "uniquePatients": 40,
+              "uniqueDoctors": 5,
+              "coveredDays": 30
+            }
+          ],
+          "V02_duplicates": [],
+          "V03_missing": [
+            {
+              "appointmentId": 0,
+              "patient_patientId": 0,
+              "patient_patientName": 0,
+              "patient_age": 0,
+              "patient_gender": 0,
+              "doctor_doctorId": 0,
+              "doctor_doctorName": 0,
+              "doctor_specialization": 0,
+              "appointmentDate": 0,
+              "appointmentTime": 0,
+              "appointmentStatus": 0,
+              "visitType": 0,
+              "consultationFee": 0,
+              "paymentStatus": 0
+            }
+          ],
+          "type_appointmentId": [
+            {
+              "_id": "string",
+              "count": 197
+            }
+          ],
+          "type_patient_patientId": [
+            {
+              "_id": "string",
+              "count": 197
+            }
+          ],
+          "type_patient_patientName": [
+            {
+              "_id": "string",
+              "count": 197
+            }
+          ],
+          "type_patient_age": [
+            {
+              "_id": "int",
+              "count": 197
+            }
+          ],
+          "type_patient_gender": [
+            {
+              "_id": "string",
+              "count": 197
+            }
+          ],
+          "type_doctor_doctorId": [
+            {
+              "_id": "string",
+              "count": 197
+            }
+          ],
+          "type_doctor_doctorName": [
+            {
+              "_id": "string",
+              "count": 197
+            }
+          ],
+          "type_doctor_specialization": [
+            {
+              "_id": "string",
+              "count": 197
+            }
+          ],
+          "type_appointmentDate": [
+            {
+              "_id": "date",
+              "count": 197
+            }
+          ],
+          "type_appointmentTime": [
+            {
+              "_id": "string",
+              "count": 197
+            }
+          ],
+          "type_appointmentStatus": [
+            {
+              "_id": "string",
+              "count": 197
+            }
+          ],
+          "type_visitType": [
+            {
+              "_id": "string",
+              "count": 197
+            }
+          ],
+          "type_consultationFee": [
+            {
+              "_id": "int",
+              "count": 197
+            }
+          ],
+          "type_paymentStatus": [
+            {
+              "_id": "string",
+              "count": 197
+            }
+          ],
+          "type_paymentMode": [
+            {
+              "_id": "null",
+              "count": 97
+            },
+            {
+              "_id": "string",
+              "count": 100
+            }
+          ],
+          "type_patient": [
+            {
+              "_id": "object",
+              "count": 197
+            }
+          ],
+          "type_doctor": [
+            {
+              "_id": "object",
+              "count": 197
+            }
+          ],
+          "type__id": [
+            {
+              "_id": "objectId",
+              "count": 197
+            }
+          ],
+          "V05_validity": [
+            {
+              "invalidAppointmentId": 0,
+              "invalidPatientId": 0,
+              "invalidDoctorId": 0,
+              "ageNotIntegerWhenPresent": 0,
+              "ageOutOfRange": 0,
+              "invalidGender": 0,
+              "invalidSpecialization": 0,
+              "invalidStatus": 0,
+              "invalidVisitType": 0,
+              "invalidPaymentStatus": 0,
+              "invalidPaymentMode": 0,
+              "unpaidWithMode": 0,
+              "paidWithoutMode": 0,
+              "paidNonCompleted": 0,
+              "feeWrongType": 0,
+              "feeNonPositive": 0,
+              "feeUnparseable": 0,
+              "feeDoctorMismatch": 0,
+              "dateWrongType": 0,
+              "dateUnparseable": 0,
+              "dateOutOfScope": 0,
+              "invalidTime": 0,
+              "statusDateMismatch": 0,
+              "patientNameWhitespace": 0,
+              "blankPatientName": 0,
+              "blankDoctorName": 0,
+              "doctorNameWhitespace": 0
+            }
+          ],
+          "V06_patientConsistency": [],
+          "V07_doctorConsistency": [],
+          "V08_doctorSlotClashes": [],
+          "V09_patientSlotClashes": [],
+          "V10_paymentMode": [
+            {
+              "_id": null,
+              "count": 97
+            },
+            {
+              "_id": "UPI",
+              "count": 40
+            },
+            {
+              "_id": "card",
+              "count": 34
+            },
+            {
+              "_id": "cash",
+              "count": 26
+            }
+          ],
+          "V11_status": [
+            {
+              "_id": "Cancelled",
+              "count": 23
+            },
+            {
+              "_id": "Completed",
+              "count": 111
+            },
+            {
+              "_id": "No-show",
+              "count": 20
+            },
+            {
+              "_id": "Scheduled",
+              "count": 43
+            }
+          ],
+          "V12_coverage": [
+            {
+              "records": 197,
+              "patientAgePresent": 197,
+              "paidRecords": 100,
+              "paidRecordsWithMode": 100,
+              "parseableDate": 197,
+              "parseableFee": 197
+            }
+          ]
+        }
+      ],
+      "count": 1,
+      "appliedLimits": []
+    },
+    {
+      "id": "V13-V14",
+      "documents": [
+        {
+          "V13_ageRecovery": [],
+          "V14_doctorNameFrequency": [
+            {
+              "doctorId": "D001",
+              "doctorName": "Dr. Asha Menon",
+              "uniqueAppointments": 40
+            },
+            {
+              "doctorId": "D002",
+              "doctorName": "Dr. Raghav Sethi",
+              "uniqueAppointments": 40
+            },
+            {
+              "doctorId": "D003",
+              "doctorName": "Dr. Kavita Bhatia",
+              "uniqueAppointments": 39
+            },
+            {
+              "doctorId": "D004",
+              "doctorName": "Dr. Sameer Desai",
+              "uniqueAppointments": 39
+            },
+            {
+              "doctorId": "D005",
+              "doctorName": "Dr. Leena Joshi",
+              "uniqueAppointments": 39
+            }
+          ]
+        }
+      ],
+      "count": 1,
+      "appliedLimits": []
+    }
+  ],
+  "rawReconciliation": {
+    "collection": "appointments_raw",
+    "pipeline": [
+      {
+        "$count": "totalRecords"
+      }
+    ],
+    "output": [
+      {
+        "totalRecords": 200
+      }
+    ]
+  },
+  "cleaningWriteResult": {
+    "documents": [],
+    "count": "indeterminate",
+    "appliedLimits": []
+  },
+  "export": {
+    "pipeline": [
+      {
+        "$sort": {
+          "appointmentId": 1
+        }
+      },
+      {
+        "$project": {
+          "_id": 0
+        }
+      }
+    ],
+    "note": "Exported in four sorted batches with skip/limit. MongoDB-generated _id excluded; a new one is generated when imported elsewhere.",
+    "records": 197
+  }
+}

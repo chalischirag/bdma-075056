@@ -1,0 +1,195 @@
+{
+  "database": "ClinicDB",
+  "collection": "appointments_cleaned",
+  "instructions": "Find: paste filter into Compass Filter, projection into Project, sort into Sort, and use Limit as specified. Aggregate: paste pipeline array into Aggregations text editor. Find queryResultsCount is the total matching before limit; documents are the returned rows.",
+  "queries": [
+    {
+      "id": "Q01",
+      "title": "Find completed appointments (filter)",
+      "method": "find",
+      "args": {
+        "filter": {
+          "appointmentStatus": "Completed"
+        },
+        "projection": {
+          "_id": 0,
+          "appointmentId": 1,
+          "appointmentStatus": 1,
+          "appointmentDate": 1
+        },
+        "sort": {
+          "appointmentId": 1
+        },
+        "limit": 5
+      },
+      "note": "Shows the first five matching documents by ID; not the total."
+    },
+    {
+      "id": "Q02",
+      "title": "Show selected fields (projection)",
+      "method": "find",
+      "args": {
+        "filter": {},
+        "projection": {
+          "_id": 0,
+          "appointmentId": 1,
+          "patient.patientId": 1,
+          "doctor.doctorName": 1,
+          "consultationFee": 1
+        },
+        "sort": {
+          "appointmentId": 1
+        },
+        "limit": 5
+      },
+      "note": "Only requested fields are displayed; _id is hidden."
+    },
+    {
+      "id": "Q03",
+      "title": "Sort upcoming appointments chronologically",
+      "method": "find",
+      "args": {
+        "filter": {
+          "appointmentStatus": "Scheduled"
+        },
+        "projection": {
+          "_id": 0,
+          "appointmentId": 1,
+          "appointmentDate": 1,
+          "appointmentTime": 1,
+          "doctor.doctorId": 1
+        },
+        "sort": {
+          "appointmentDate": 1,
+          "appointmentTime": 1,
+          "appointmentId": 1
+        },
+        "limit": 5
+      },
+      "note": "Scheduled relative to the simulated 24-Nov snapshot; first five by date/time."
+    },
+    {
+      "id": "Q04",
+      "title": "Count completed appointments",
+      "method": "aggregate",
+      "args": {
+        "pipeline": [
+          {
+            "$match": {
+              "appointmentStatus": "Completed"
+            }
+          },
+          {
+            "$count": "completedAppointments"
+          }
+        ]
+      },
+      "note": "Count all matching documents without a limit."
+    },
+    {
+      "id": "Q05",
+      "title": "Retrieve appointment history of patient P006",
+      "method": "find",
+      "args": {
+        "filter": {
+          "patient.patientId": "P006"
+        },
+        "projection": {
+          "_id": 0,
+          "appointmentId": 1,
+          "appointmentDate": 1,
+          "patient.patientId": 1,
+          "patient.patientName": 1,
+          "doctor.doctorName": 1,
+          "appointmentStatus": 1
+        },
+        "sort": {
+          "appointmentDate": 1,
+          "appointmentTime": 1,
+          "appointmentId": 1
+        },
+        "limit": 50
+      },
+      "note": "Dot notation reads the embedded patient identity; no lookup required."
+    },
+    {
+      "id": "Q06",
+      "title": "Find scheduled appointments for doctor D003",
+      "method": "find",
+      "args": {
+        "filter": {
+          "doctor.doctorId": "D003",
+          "appointmentStatus": "Scheduled"
+        },
+        "projection": {
+          "_id": 0,
+          "appointmentId": 1,
+          "appointmentDate": 1,
+          "appointmentTime": 1,
+          "doctor.doctorName": 1,
+          "patient.patientId": 1
+        },
+        "sort": {
+          "appointmentDate": 1,
+          "appointmentTime": 1,
+          "appointmentId": 1
+        },
+        "limit": 50
+      },
+      "note": "Two filters select the requested doctor and status, with patient information embedded."
+    },
+    {
+      "id": "Q07",
+      "title": "Count appointments by doctor and specialty",
+      "method": "aggregate",
+      "args": {
+        "pipeline": [
+          {
+            "$group": {
+              "_id": {
+                "doctorId": "$doctor.doctorId",
+                "doctorName": "$doctor.doctorName",
+                "specialization": "$doctor.specialization"
+              },
+              "totalAppointments": {
+                "$sum": 1
+              }
+            }
+          },
+          {
+            "$sort": {
+              "_id.doctorId": 1
+            }
+          }
+        ]
+      },
+      "note": "Uses embedded fields to group by doctor; sum reconciles to 197."
+    },
+    {
+      "id": "Q08",
+      "title": "Find paid UPI appointments with fee at least INR 700",
+      "method": "find",
+      "args": {
+        "filter": {
+          "paymentMode": "UPI",
+          "paymentStatus": "Paid",
+          "consultationFee": {
+            "$gte": 700
+          }
+        },
+        "projection": {
+          "_id": 0,
+          "appointmentId": 1,
+          "consultationFee": 1,
+          "paymentMode": 1
+        },
+        "sort": {
+          "consultationFee": -1,
+          "appointmentId": 1
+        },
+        "limit": 5
+      },
+      "note": "Compound filter includes a numeric comparison and a nominal payment category; displays first five."
+    }
+  ]
+}

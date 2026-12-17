@@ -1,0 +1,4592 @@
+[
+  {
+    "appointmentId": "A0179",
+    "patient": {
+      "patientId": "P011",
+      "patientName": "Ishaan Verma",
+      "gender": "Male"
+    },
+    "doctor": {
+      "doctorId": "D005",
+      "doctorName": "Dr. Leena Joshi",
+      "specialization": "Ophthalmology"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-20T00:00:00.000Z"
+    },
+    "appointmentTime": "13:00",
+    "appointmentStatus": "Completed",
+    "visitType": "New",
+    "consultationFee": 750,
+    "paymentStatus": "Paid",
+    "paymentMode": "UPI"
+  },
+  {
+    "appointmentId": "A0111",
+    "patient": {
+      "patientId": "P010",
+      "patientName": "Riya Gupta",
+      "age": 28,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D005",
+      "doctorName": "Dr. Leena Joshi",
+      "specialization": "Ophthalmology"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-02T00:00:00.000Z"
+    },
+    "appointmentTime": "09:30",
+    "appointmentStatus": "Completed",
+    "visitType": "New",
+    "consultationFee": 750,
+    "paymentStatus": "Paid",
+    "paymentMode": "card"
+  },
+  {
+    "appointmentId": "A0082",
+    "patient": {
+      "patientId": "P015",
+      "patientName": "Rohan Kapoor",
+      "age": 25,
+      "gender": "Male"
+    },
+    "doctor": {
+      "doctorId": "D004",
+      "doctorName": "Dr. Sameer Desai",
+      "specialization": "ENT"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-06T00:00:00.000Z"
+    },
+    "appointmentTime": "10:30",
+    "appointmentStatus": "Completed",
+    "visitType": "New",
+    "consultationFee": 650,
+    "paymentStatus": "Paid",
+    "paymentMode": "cash"
+  },
+  {
+    "appointmentId": "A0116",
+    "patient": {
+      "patientId": "P025",
+      "patientName": "Siddharth Sharma",
+      "age": 27,
+      "gender": "Male"
+    },
+    "doctor": {
+      "doctorId": "D005",
+      "doctorName": "Dr. Leena Joshi",
+      "specialization": "Ophthalmology"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-13T00:00:00.000Z"
+    },
+    "appointmentTime": "10:00",
+    "appointmentStatus": "Completed",
+    "visitType": "New",
+    "consultationFee": 750,
+    "paymentStatus": "Paid",
+    "paymentMode": "cash"
+  },
+  {
+    "appointmentId": "A0127",
+    "patient": {
+      "patientId": "P031",
+      "patientName": "Yash Kapoor",
+      "age": 61,
+      "gender": "Male"
+    },
+    "doctor": {
+      "doctorId": "D005",
+      "doctorName": "Dr. Leena Joshi",
+      "specialization": "Ophthalmology"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-15T00:00:00.000Z"
+    },
+    "appointmentTime": "11:00",
+    "appointmentStatus": "Completed",
+    "visitType": "New",
+    "consultationFee": 750,
+    "paymentStatus": "Paid",
+    "paymentMode": "card"
+  },
+  {
+    "appointmentId": "A0173",
+    "patient": {
+      "patientId": "P020",
+      "patientName": "Priya Singh",
+      "age": 48,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D005",
+      "doctorName": "Dr. Leena Joshi",
+      "specialization": "Ophthalmology"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-24T00:00:00.000Z"
+    },
+    "appointmentTime": "11:00",
+    "appointmentStatus": "Completed",
+    "visitType": "Follow-up",
+    "consultationFee": 750,
+    "paymentStatus": "Paid",
+    "paymentMode": "card"
+  },
+  {
+    "appointmentId": "A0123",
+    "patient": {
+      "patientId": "P037",
+      "patientName": "Samar Mehta",
+      "age": 41,
+      "gender": "Male"
+    },
+    "doctor": {
+      "doctorId": "D003",
+      "doctorName": "Dr. Kavita Bhatia",
+      "specialization": "Orthopaedics"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-27T00:00:00.000Z"
+    },
+    "appointmentTime": "13:30",
+    "appointmentStatus": "Scheduled",
+    "visitType": "Follow-up",
+    "consultationFee": 800,
+    "paymentStatus": "Unpaid",
+    "paymentMode": "cash"
+  },
+  {
+    "appointmentId": "A0150",
+    "patient": {
+      "patientId": "P014",
+      "patientName": "Tara Rao",
+      "age": 60,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D004",
+      "doctorName": "Dr. Sameer Desai",
+      "specialization": "ENT"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-11T00:00:00.000Z"
+    },
+    "appointmentTime": "13:30",
+    "appointmentStatus": "Cancelled",
+    "visitType": "New",
+    "consultationFee": 650,
+    "paymentStatus": "Unpaid",
+    "paymentMode": null
+  },
+  {
+    "appointmentId": "A0101",
+    "patient": {
+      "patientId": "P006",
+      "patientName": "Isha Rao",
+      "age": 40,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D002",
+      "doctorName": "Dr. Raghav Sethi",
+      "specialization": "Dermatology"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-20T00:00:00.000Z"
+    },
+    "appointmentTime": "13:30",
+    "appointmentStatus": "Completed",
+    "visitType": "New",
+    "consultationFee": 700,
+    "paymentStatus": "Paid",
+    "paymentMode": "UPI"
+  },
+  {
+    "appointmentId": "A0088",
+    "patient": {
+      "patientId": "P027",
+      "patientName": "Dev Verma",
+      "age": 74,
+      "gender": "Male"
+    },
+    "doctor": {
+      "doctorId": "D003",
+      "doctorName": "Dr. Kavita Bhatia",
+      "specialization": "Orthopaedics"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-20T00:00:00.000Z"
+    },
+    "appointmentTime": "15:30",
+    "appointmentStatus": "Cancelled",
+    "visitType": "New",
+    "consultationFee": 800,
+    "paymentStatus": "Unpaid",
+    "paymentMode": null
+  },
+  {
+    "appointmentId": "A0164",
+    "patient": {
+      "patientId": "P036",
+      "patientName": "Rhea Singh",
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D004",
+      "doctorName": "Dr. Sameer Desai",
+      "specialization": "ENT"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-06T00:00:00.000Z"
+    },
+    "appointmentTime": "12:00",
+    "appointmentStatus": "Completed",
+    "visitType": "Follow-up",
+    "consultationFee": 650,
+    "paymentStatus": "Paid",
+    "paymentMode": "card"
+  },
+  {
+    "appointmentId": "A0018",
+    "patient": {
+      "patientId": "P031",
+      "patientName": "Yash Kapoor",
+      "age": 61,
+      "gender": "Male"
+    },
+    "doctor": {
+      "doctorId": "D002",
+      "doctorName": "Dr. Raghav Sethi",
+      "specialization": "Dermatology"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-15T00:00:00.000Z"
+    },
+    "appointmentTime": "15:30",
+    "appointmentStatus": "Completed",
+    "visitType": "Follow-up",
+    "consultationFee": 700,
+    "paymentStatus": "Paid",
+    "paymentMode": "cash"
+  },
+  {
+    "appointmentId": "A0125",
+    "patient": {
+      "patientId": "P004",
+      "patientName": "Ananya Singh",
+      "age": 46,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D005",
+      "doctorName": "Dr. Leena Joshi",
+      "specialization": "Ophthalmology"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-30T00:00:00.000Z"
+    },
+    "appointmentTime": "17:30",
+    "appointmentStatus": "Scheduled",
+    "visitType": "Follow-up",
+    "consultationFee": 750,
+    "paymentStatus": "Unpaid",
+    "paymentMode": "UPI"
+  },
+  {
+    "appointmentId": "A0010",
+    "patient": {
+      "patientId": "P034",
+      "patientName": "Maya Gupta",
+      "age": 36,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D004",
+      "doctorName": "Dr. Sameer Desai",
+      "specialization": "ENT"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-11T00:00:00.000Z"
+    },
+    "appointmentTime": "14:30",
+    "appointmentStatus": "Completed",
+    "visitType": "New",
+    "consultationFee": 650,
+    "paymentStatus": "Paid",
+    "paymentMode": "card"
+  },
+  {
+    "appointmentId": "A0072",
+    "patient": {
+      "patientId": "P023",
+      "patientName": "Ritvik Kapoor",
+      "age": 54,
+      "gender": "Male"
+    },
+    "doctor": {
+      "doctorId": "D004",
+      "doctorName": "Dr. Sameer Desai",
+      "specialization": "ENT"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-19T00:00:00.000Z"
+    },
+    "appointmentTime": "12:00",
+    "appointmentStatus": "No-show",
+    "visitType": "New",
+    "consultationFee": 650,
+    "paymentStatus": "Unpaid",
+    "paymentMode": null
+  },
+  {
+    "appointmentId": "A0136",
+    "patient": {
+      "patientId": "P038",
+      "patientName": "Kriti Rao",
+      "age": 66,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D001",
+      "doctorName": "Dr. Asha Menon",
+      "specialization": "General Medicine"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-27T00:00:00.000Z"
+    },
+    "appointmentTime": "15:30",
+    "appointmentStatus": "Scheduled",
+    "visitType": "New",
+    "consultationFee": 500,
+    "paymentStatus": "Unpaid",
+    "paymentMode": null
+  },
+  {
+    "appointmentId": "A0128",
+    "patient": {
+      "patientId": "P015",
+      "patientName": "Rohan Kapoor",
+      "age": 25,
+      "gender": "Male"
+    },
+    "doctor": {
+      "doctorId": "D004",
+      "doctorName": "Dr. Sameer Desai",
+      "specialization": "ENT"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-22T00:00:00.000Z"
+    },
+    "appointmentTime": "09:30",
+    "appointmentStatus": "Completed",
+    "visitType": "Follow-up",
+    "consultationFee": 650,
+    "paymentStatus": "Paid",
+    "paymentMode": "UPI"
+  },
+  {
+    "appointmentId": "A0095",
+    "patient": {
+      "patientId": "P002",
+      "patientName": "Diya Gupta",
+      "age": 68,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D003",
+      "doctorName": "Dr. Kavita Bhatia",
+      "specialization": "Orthopaedics"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-16T00:00:00.000Z"
+    },
+    "appointmentTime": "09:00",
+    "appointmentStatus": "Completed",
+    "visitType": "Follow-up",
+    "consultationFee": 800,
+    "paymentStatus": "Unpaid",
+    "paymentMode": null
+  },
+  {
+    "appointmentId": "A0151",
+    "patient": {
+      "patientId": "P013",
+      "patientName": "Reyansh Mehta",
+      "age": 69,
+      "gender": "Male"
+    },
+    "doctor": {
+      "doctorId": "D001",
+      "doctorName": "Dr. Asha Menon",
+      "specialization": "General Medicine"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-13T00:00:00.000Z"
+    },
+    "appointmentTime": "09:30",
+    "appointmentStatus": "completed",
+    "visitType": "New",
+    "consultationFee": 500,
+    "paymentStatus": "Paid",
+    "paymentMode": "card"
+  },
+  {
+    "appointmentId": "A0132",
+    "patient": {
+      "patientId": "P017",
+      "patientName": "Dhruv Sharma",
+      "age": 40,
+      "gender": "Male"
+    },
+    "doctor": {
+      "doctorId": "D005",
+      "doctorName": "Dr. Leena Joshi",
+      "specialization": "Ophthalmology"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-23T00:00:00.000Z"
+    },
+    "appointmentTime": "17:30",
+    "appointmentStatus": "Cancelled",
+    "visitType": "New",
+    "consultationFee": 750,
+    "paymentStatus": "Unpaid",
+    "paymentMode": null
+  },
+  {
+    "appointmentId": "A0032",
+    "patient": {
+      "patientId": "P009",
+      "patientName": "Kabir Sharma",
+      "age": 47,
+      "gender": "Male"
+    },
+    "doctor": {
+      "doctorId": "D002",
+      "doctorName": "Dr. Raghav Sethi",
+      "specialization": "Dermatology"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-02T00:00:00.000Z"
+    },
+    "appointmentTime": "17:00",
+    "appointmentStatus": "Completed",
+    "visitType": "New",
+    "consultationFee": -700,
+    "paymentStatus": "Paid",
+    "paymentMode": "UPI"
+  },
+  {
+    "appointmentId": "A0031",
+    "patient": {
+      "patientId": "P025",
+      "patientName": "Siddharth Sharma",
+      "age": 27,
+      "gender": "Male"
+    },
+    "doctor": {
+      "doctorId": "D004",
+      "doctorName": "Dr. Sameer Desai",
+      "specialization": "ENT"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-05T00:00:00.000Z"
+    },
+    "appointmentTime": "10:00",
+    "appointmentStatus": "Cancelled",
+    "visitType": "New",
+    "consultationFee": 650,
+    "paymentStatus": "Unpaid",
+    "paymentMode": null
+  },
+  {
+    "appointmentId": "A0080",
+    "patient": {
+      "patientId": "P011",
+      "patientName": "Ishaan Verma",
+      "age": 54,
+      "gender": "Male"
+    },
+    "doctor": {
+      "doctorId": "D004",
+      "doctorName": "Dr. Sameer Desai",
+      "specialization": "ENT"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-11T00:00:00.000Z"
+    },
+    "appointmentTime": "11:00",
+    "appointmentStatus": "Completed",
+    "visitType": "New",
+    "consultationFee": "650",
+    "paymentStatus": "Paid",
+    "paymentMode": "UPI"
+  },
+  {
+    "appointmentId": "A0189",
+    "patient": {
+      "patientId": "P007",
+      "patientName": "Aditya Kapoor",
+      "age": 23,
+      "gender": "Male"
+    },
+    "doctor": {
+      "doctorId": "D002",
+      "doctorName": "Dr. Raghav Sethi",
+      "specialization": "Dermatology"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-28T00:00:00.000Z"
+    },
+    "appointmentTime": "15:30",
+    "appointmentStatus": "Scheduled",
+    "visitType": "New",
+    "consultationFee": 700,
+    "paymentStatus": "Unpaid",
+    "paymentMode": null
+  },
+  {
+    "appointmentId": "A0131",
+    "patient": {
+      "patientId": "P035",
+      "patientName": "Akash Verma",
+      "age": 32,
+      "gender": "Male"
+    },
+    "doctor": {
+      "doctorId": "D003",
+      "doctorName": "Dr. Kavita Bhatia",
+      "specialization": "Orthopaedics"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-09T00:00:00.000Z"
+    },
+    "appointmentTime": "12:00",
+    "appointmentStatus": "Completed",
+    "visitType": "New",
+    "consultationFee": 800,
+    "paymentStatus": "Paid",
+    "paymentMode": "UPI"
+  },
+  {
+    "appointmentId": "A0186",
+    "patient": {
+      "patientId": "P003",
+      "patientName": "Vivaan Verma",
+      "age": 66,
+      "gender": "Male"
+    },
+    "doctor": {
+      "doctorId": "D001",
+      "doctorName": "Dr. Asha Menon",
+      "specialization": "General Medicine"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-21T00:00:00.000Z"
+    },
+    "appointmentTime": "13:30",
+    "appointmentStatus": "Completed",
+    "visitType": "New",
+    "consultationFee": 500,
+    "paymentStatus": "Paid",
+    "paymentMode": "UPI"
+  },
+  {
+    "appointmentId": "A0039",
+    "patient": {
+      "patientId": "P038",
+      "patientName": "Kriti Rao",
+      "age": 66,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D002",
+      "doctorName": "Dr. Raghav Sethi",
+      "specialization": "Dermatology"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-10T00:00:00.000Z"
+    },
+    "appointmentTime": "12:30",
+    "appointmentStatus": "Completed",
+    "visitType": "New",
+    "consultationFee": 700,
+    "paymentStatus": "Paid",
+    "paymentMode": "card"
+  },
+  {
+    "appointmentId": "A0178",
+    "patient": {
+      "patientId": "P018",
+      "patientName": "Aditi Gupta",
+      "age": 42,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D005",
+      "doctorName": "Dr. Leena Joshi",
+      "specialization": "Ophthalmology"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-24T00:00:00.000Z"
+    },
+    "appointmentTime": "17:00",
+    "appointmentStatus": "No-show",
+    "visitType": "New",
+    "consultationFee": 750,
+    "paymentStatus": "Unpaid",
+    "paymentMode": null
+  },
+  {
+    "appointmentId": "A0191",
+    "patient": {
+      "patientId": "P034",
+      "patientName": "Maya Gupta",
+      "age": 36,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D005",
+      "doctorName": "Dr. Leena Joshi",
+      "specialization": "Ophthalmology"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-19T00:00:00.000Z"
+    },
+    "appointmentTime": "17:00",
+    "appointmentStatus": "No-show",
+    "visitType": "New",
+    "consultationFee": 750,
+    "paymentStatus": "Unpaid",
+    "paymentMode": null
+  },
+  {
+    "appointmentId": "A0042",
+    "patient": {
+      "patientId": "P003",
+      "patientName": "Vivaan Verma",
+      "age": 66,
+      "gender": "Male"
+    },
+    "doctor": {
+      "doctorId": "D001",
+      "doctorName": "Dr. Asha Menon",
+      "specialization": "General Medicine"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-05T00:00:00.000Z"
+    },
+    "appointmentTime": "12:30",
+    "appointmentStatus": "No-show",
+    "visitType": "New",
+    "consultationFee": 500,
+    "paymentStatus": "Unpaid",
+    "paymentMode": null
+  },
+  {
+    "appointmentId": "A0188",
+    "patient": {
+      "patientId": "P013",
+      "patientName": "Reyansh Mehta",
+      "age": 69,
+      "gender": "Male"
+    },
+    "doctor": {
+      "doctorId": "D001",
+      "doctorName": "Dr. Asha Menon",
+      "specialization": "General Medicine"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-08T00:00:00.000Z"
+    },
+    "appointmentTime": "17:00",
+    "appointmentStatus": "Cancelled",
+    "visitType": "New",
+    "consultationFee": 500,
+    "paymentStatus": "Unpaid",
+    "paymentMode": null
+  },
+  {
+    "appointmentId": "A0168",
+    "patient": {
+      "patientId": "P025",
+      "patientName": "Siddharth Sharma",
+      "age": null,
+      "gender": "Male"
+    },
+    "doctor": {
+      "doctorId": "D001",
+      "doctorName": "Dr. Asha Menon",
+      "specialization": "General Medicine"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-04T00:00:00.000Z"
+    },
+    "appointmentTime": "14:30",
+    "appointmentStatus": "Completed",
+    "visitType": "New",
+    "consultationFee": 500,
+    "paymentStatus": "Unpaid",
+    "paymentMode": null
+  },
+  {
+    "appointmentId": "A0030",
+    "patient": {
+      "patientId": "P012",
+      "patientName": "Sanya Singh",
+      "age": 32,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D003",
+      "doctorName": "Dr. Kavita Bhatia",
+      "specialization": "Orthopaedics"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-23T00:00:00.000Z"
+    },
+    "appointmentTime": "17:00",
+    "appointmentStatus": "Completed",
+    "visitType": "Follow-up",
+    "consultationFee": -800,
+    "paymentStatus": "Paid",
+    "paymentMode": "UPI"
+  },
+  {
+    "appointmentId": "A0027",
+    "patient": {
+      "patientId": "P012",
+      "patientName": "Sanya Singh",
+      "age": 32,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D004",
+      "doctorName": "Dr. Sameer Desai",
+      "specialization": "ENT"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-05T00:00:00.000Z"
+    },
+    "appointmentTime": "16:30",
+    "appointmentStatus": "Completed",
+    "visitType": "Follow-up",
+    "consultationFee": 650,
+    "paymentStatus": "Paid",
+    "paymentMode": "card"
+  },
+  {
+    "appointmentId": "A0161",
+    "patient": {
+      "patientId": "P035",
+      "patientName": "Akash Verma",
+      "age": 32,
+      "gender": "Male"
+    },
+    "doctor": {
+      "doctorId": "D005",
+      "doctorName": "Dr. Leena Joshi",
+      "specialization": "Ophthalmology"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-13T00:00:00.000Z"
+    },
+    "appointmentTime": "09:30",
+    "appointmentStatus": "No-show",
+    "visitType": "New",
+    "consultationFee": 750,
+    "paymentStatus": "Unpaid",
+    "paymentMode": null
+  },
+  {
+    "appointmentId": "A0092",
+    "patient": {
+      "patientId": "P001",
+      "patientName": "Aarav Sharma",
+      "age": 48,
+      "gender": "Male"
+    },
+    "doctor": {
+      "doctorId": "D001",
+      "doctorName": "Dr. Asha Menon",
+      "specialization": "General Medicine"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-24T00:00:00.000Z"
+    },
+    "appointmentTime": "09:30",
+    "appointmentStatus": "completed",
+    "visitType": "New",
+    "consultationFee": 500,
+    "paymentStatus": "Unpaid",
+    "paymentMode": null
+  },
+  {
+    "appointmentId": "A0089",
+    "patient": {
+      "patientId": "P019",
+      "patientName": "Kunal Verma",
+      "age": 59,
+      "gender": "Male"
+    },
+    "doctor": {
+      "doctorId": "D001",
+      "doctorName": "Dr. Asha Menon",
+      "specialization": "General Medicine"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-25T00:00:00.000Z"
+    },
+    "appointmentTime": "16:30",
+    "appointmentStatus": "Scheduled",
+    "visitType": "New",
+    "consultationFee": 500,
+    "paymentStatus": "Unpaid",
+    "paymentMode": null
+  },
+  {
+    "appointmentId": "A0040",
+    "patient": {
+      "patientId": "P031",
+      "patientName": "Yash Kapoor",
+      "age": 61,
+      "gender": "Male"
+    },
+    "doctor": {
+      "doctorId": "D004",
+      "doctorName": "Dr. Sameer Desai",
+      "specialization": "ENT"
+    },
+    "appointmentDate": "10/11/2026",
+    "appointmentTime": "11:00",
+    "appointmentStatus": "No-show",
+    "visitType": "New",
+    "consultationFee": 650,
+    "paymentStatus": "Unpaid",
+    "paymentMode": null
+  },
+  {
+    "appointmentId": "A0035",
+    "patient": {
+      "patientId": "P022",
+      "patientName": "Neha Rao",
+      "age": 51,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D004",
+      "doctorName": "Dr. Sameer Desai",
+      "specialization": "ENT"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-05T00:00:00.000Z"
+    },
+    "appointmentTime": "15:00",
+    "appointmentStatus": "No-show",
+    "visitType": "New",
+    "consultationFee": 650,
+    "paymentStatus": "Unpaid",
+    "paymentMode": null
+  },
+  {
+    "appointmentId": "A0002",
+    "patient": {
+      "patientId": "P037",
+      "patientName": "Samar Mehta",
+      "age": 41,
+      "gender": "Male"
+    },
+    "doctor": {
+      "doctorId": "D004",
+      "doctorName": "Dr. Sameer Desai",
+      "specialization": "ENT"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-23T00:00:00.000Z"
+    },
+    "appointmentTime": "16:00",
+    "appointmentStatus": "Completed",
+    "visitType": "New",
+    "consultationFee": 650,
+    "paymentStatus": "Paid",
+    "paymentMode": "cash"
+  },
+  {
+    "appointmentId": "A0023",
+    "patient": {
+      "patientId": "P013",
+      "patientName": "Reyansh Mehta",
+      "age": 69,
+      "gender": "Male"
+    },
+    "doctor": {
+      "doctorId": "D002",
+      "doctorName": "Dr. Raghav Sethi",
+      "specialization": "Dermatology"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-09T00:00:00.000Z"
+    },
+    "appointmentTime": "12:30",
+    "appointmentStatus": "Completed",
+    "visitType": "New",
+    "consultationFee": 700,
+    "paymentStatus": "Paid",
+    "paymentMode": "UPI"
+  },
+  {
+    "appointmentId": "A0133",
+    "patient": {
+      "patientId": "P034",
+      "patientName": "Maya Gupta",
+      "age": 36,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D002",
+      "doctorName": "Dr. Raghav Sethi",
+      "specialization": "Dermatology"
+    },
+    "appointmentDate": "11/11/2026",
+    "appointmentTime": "17:30",
+    "appointmentStatus": "Completed",
+    "visitType": "New",
+    "consultationFee": 700,
+    "paymentStatus": "Paid",
+    "paymentMode": "cash"
+  },
+  {
+    "appointmentId": "A0017",
+    "patient": {
+      "patientId": "P032",
+      "patientName": "Sara Jain",
+      "age": 19,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D002",
+      "doctorName": "Dr. Raghav Sethi",
+      "specialization": "Dermatology"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-17T00:00:00.000Z"
+    },
+    "appointmentTime": "12:30",
+    "appointmentStatus": "Completed",
+    "visitType": "New",
+    "consultationFee": 700,
+    "paymentStatus": "Paid",
+    "paymentMode": "card"
+  },
+  {
+    "appointmentId": "A0034",
+    "patient": {
+      "patientId": "P040",
+      "patientName": "Ira Jain",
+      "age": 32,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D003",
+      "doctorName": "Dr. Kavita Bhatia",
+      "specialization": "Orthopaedics"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-21T00:00:00.000Z"
+    },
+    "appointmentTime": "14:30",
+    "appointmentStatus": "Cancelled",
+    "visitType": "New",
+    "consultationFee": 800,
+    "paymentStatus": "Unpaid",
+    "paymentMode": null
+  },
+  {
+    "appointmentId": "A0033",
+    "patient": {
+      "patientId": "P005",
+      "patientName": "Arjun Mehta",
+      "age": 66,
+      "gender": "Male"
+    },
+    "doctor": {
+      "doctorId": "D005",
+      "doctorName": "Dr. Leena Joshi",
+      "specialization": "Ophthalmology"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-25T00:00:00.000Z"
+    },
+    "appointmentTime": "15:30",
+    "appointmentStatus": "Scheduled",
+    "visitType": "New",
+    "consultationFee": 750,
+    "paymentStatus": "Unpaid",
+    "paymentMode": null
+  },
+  {
+    "appointmentId": "A0047",
+    "patient": {
+      "patientId": "P001",
+      "patientName": "Aarav Sharma",
+      "age": 48,
+      "gender": "Male"
+    },
+    "doctor": {
+      "doctorId": "D002",
+      "doctorName": "Dr. Raghav Sethi",
+      "specialization": "Dermatology"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-16T00:00:00.000Z"
+    },
+    "appointmentTime": "16:30",
+    "appointmentStatus": "Cancelled",
+    "visitType": "New",
+    "consultationFee": 700,
+    "paymentStatus": "Unpaid",
+    "paymentMode": null
+  },
+  {
+    "appointmentId": "A0041",
+    "patient": {
+      "patientId": "P014",
+      "patientName": "Tara Rao",
+      "age": 60,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D002",
+      "doctorName": "Dr. Raghav Sethi",
+      "specialization": "Dermatology"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-28T00:00:00.000Z"
+    },
+    "appointmentTime": "17:30",
+    "appointmentStatus": "Scheduled",
+    "visitType": "New",
+    "consultationFee": 700,
+    "paymentStatus": "Unpaid",
+    "paymentMode": null
+  },
+  {
+    "appointmentId": "A0015",
+    "patient": {
+      "patientId": "P020",
+      "patientName": "Priya Singh",
+      "age": 48,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D001",
+      "doctorName": "Dr. Asha Menon",
+      "specialization": "General Medicine"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-22T00:00:00.000Z"
+    },
+    "appointmentTime": "09:30",
+    "appointmentStatus": "Completed",
+    "visitType": "New",
+    "consultationFee": 500,
+    "paymentStatus": "Paid",
+    "paymentMode": "UPI"
+  },
+  {
+    "appointmentId": "A0110",
+    "patient": {
+      "patientId": "P012",
+      "patientName": "Sanya Singh",
+      "age": 32,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D002",
+      "doctorName": "Dr. Raghav Sethi",
+      "specialization": "Dermatology"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-17T00:00:00.000Z"
+    },
+    "appointmentTime": "17:00",
+    "appointmentStatus": "Completed",
+    "visitType": "New",
+    "consultationFee": 700,
+    "paymentStatus": "Paid",
+    "paymentMode": "card"
+  },
+  {
+    "appointmentId": "A0172",
+    "patient": {
+      "patientId": "P028",
+      "patientName": "Anika Singh",
+      "age": 34,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D002",
+      "doctorName": "Dr. Raghav Sethi",
+      "specialization": "Dermatology"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-16T00:00:00.000Z"
+    },
+    "appointmentTime": "15:00",
+    "appointmentStatus": "Cancelled",
+    "visitType": "New",
+    "consultationFee": 700,
+    "paymentStatus": "Unpaid",
+    "paymentMode": null
+  },
+  {
+    "appointmentId": "A0087",
+    "patient": {
+      "patientId": "P006",
+      "patientName": "Isha Rao",
+      "age": 40,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D005",
+      "doctorName": "Dr. Leena Joshi",
+      "specialization": "Ophthalmology"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-05T00:00:00.000Z"
+    },
+    "appointmentTime": "16:00",
+    "appointmentStatus": "Completed",
+    "visitType": "New",
+    "consultationFee": 750,
+    "paymentStatus": "Paid",
+    "paymentMode": "card"
+  },
+  {
+    "appointmentId": "A0113",
+    "patient": {
+      "patientId": "P004",
+      "patientName": "Ananya Singh",
+      "age": 46,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D004",
+      "doctorName": "Dr. Sameer Desai",
+      "specialization": "ENT"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-25T00:00:00.000Z"
+    },
+    "appointmentTime": "11:00",
+    "appointmentStatus": "Scheduled",
+    "visitType": "New",
+    "consultationFee": 650,
+    "paymentStatus": "Unpaid",
+    "paymentMode": null
+  },
+  {
+    "appointmentId": "A0085",
+    "patient": {
+      "patientId": "P029",
+      "patientName": "Manav Mehta",
+      "age": 47,
+      "gender": "Male"
+    },
+    "doctor": {
+      "doctorId": "D002",
+      "doctorName": "Dr. Raghav Sethi",
+      "specialization": "Dermatology"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-26T00:00:00.000Z"
+    },
+    "appointmentTime": "17:30",
+    "appointmentStatus": "Scheduled",
+    "visitType": "New",
+    "consultationFee": 700,
+    "paymentStatus": "Unpaid",
+    "paymentMode": null
+  },
+  {
+    "appointmentId": "A0016",
+    "patient": {
+      "patientId": "P013",
+      "patientName": "Reyansh Mehta",
+      "age": 69,
+      "gender": "Male"
+    },
+    "doctor": {
+      "doctorId": "D005",
+      "doctorName": "Dr. Leena Joshi",
+      "specialization": "Ophthalmology"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-11T00:00:00.000Z"
+    },
+    "appointmentTime": "12:30",
+    "appointmentStatus": "Completed",
+    "visitType": "New",
+    "consultationFee": 750,
+    "paymentStatus": "Paid",
+    "paymentMode": "UPI"
+  },
+  {
+    "appointmentId": "A0130",
+    "patient": {
+      "patientId": "P008",
+      "patientName": "Meera Jain",
+      "age": 40,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D003",
+      "doctorName": "Dr. Kavita Bhatia",
+      "specialization": "Orthopaedics"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-10T00:00:00.000Z"
+    },
+    "appointmentTime": "10:00",
+    "appointmentStatus": "Completed",
+    "visitType": "New",
+    "consultationFee": 800,
+    "paymentStatus": "Paid",
+    "paymentMode": "UPI"
+  },
+  {
+    "appointmentId": "A0197",
+    "patient": {
+      "patientId": "P016",
+      "patientName": "Naina Jain",
+      "age": 71,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D005",
+      "doctorName": "Dr. Leena Joshi",
+      "specialization": "Ophthalmology"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-12T00:00:00.000Z"
+    },
+    "appointmentTime": "13:30",
+    "appointmentStatus": "Completed",
+    "visitType": "New",
+    "consultationFee": 750,
+    "paymentStatus": "Unpaid",
+    "paymentMode": null
+  },
+  {
+    "appointmentId": "A0187",
+    "patient": {
+      "patientId": "P037",
+      "patientName": " Samar Mehta ",
+      "age": 41,
+      "gender": "Male"
+    },
+    "doctor": {
+      "doctorId": "D003",
+      "doctorName": "Dr. Kavita Bhatia",
+      "specialization": "Orthopaedics"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-11T00:00:00.000Z"
+    },
+    "appointmentTime": "17:00",
+    "appointmentStatus": "Completed",
+    "visitType": "New",
+    "consultationFee": 800,
+    "paymentStatus": "Paid",
+    "paymentMode": "card"
+  },
+  {
+    "appointmentId": "A0112",
+    "patient": {
+      "patientId": "P026",
+      "patientName": "Avni Gupta",
+      "age": 42,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D002",
+      "doctorName": "Dr. Raghav Sethi",
+      "specialization": "Dermatology"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-03T00:00:00.000Z"
+    },
+    "appointmentTime": "09:00",
+    "appointmentStatus": "Completed",
+    "visitType": "New",
+    "consultationFee": 700,
+    "paymentStatus": "Paid",
+    "paymentMode": "UPI"
+  },
+  {
+    "appointmentId": "A0051",
+    "patient": {
+      "patientId": "P030",
+      "patientName": "Pooja Rao",
+      "age": 18,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D004",
+      "doctorName": "Dr. Sameer Desai",
+      "specialization": "ENT"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-16T00:00:00.000Z"
+    },
+    "appointmentTime": "17:30",
+    "appointmentStatus": "Completed",
+    "visitType": "New",
+    "consultationFee": 650,
+    "paymentStatus": "Unpaid",
+    "paymentMode": null
+  },
+  {
+    "appointmentId": "A0190",
+    "patient": {
+      "patientId": "P005",
+      "patientName": "Arjun Mehta",
+      "age": 66,
+      "gender": "Male"
+    },
+    "doctor": {
+      "doctorId": "D004",
+      "doctorName": "Dr. Sameer Desai",
+      "specialization": "ENT"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-10T00:00:00.000Z"
+    },
+    "appointmentTime": "12:00",
+    "appointmentStatus": "Completed",
+    "visitType": "Follow-up",
+    "consultationFee": 650,
+    "paymentStatus": "Paid",
+    "paymentMode": "UPI"
+  },
+  {
+    "appointmentId": "A0016",
+    "patient": {
+      "patientId": "P013",
+      "patientName": "Reyansh Mehta",
+      "age": 69,
+      "gender": "Male"
+    },
+    "doctor": {
+      "doctorId": "D005",
+      "doctorName": "Dr. Leena Joshi",
+      "specialization": "Ophthalmology"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-11T00:00:00.000Z"
+    },
+    "appointmentTime": "12:30",
+    "appointmentStatus": "Completed",
+    "visitType": "New",
+    "consultationFee": 750,
+    "paymentStatus": "Paid",
+    "paymentMode": "UPI"
+  },
+  {
+    "appointmentId": "A0024",
+    "patient": {
+      "patientId": "P014",
+      "patientName": "Tara Rao",
+      "age": 60,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D005",
+      "doctorName": "Dr. Leena Joshi",
+      "specialization": "Ophthalmology"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-12T00:00:00.000Z"
+    },
+    "appointmentTime": "16:00",
+    "appointmentStatus": "Completed",
+    "visitType": "New",
+    "consultationFee": 750,
+    "paymentStatus": "Paid",
+    "paymentMode": "UPI"
+  },
+  {
+    "appointmentId": "A0102",
+    "patient": {
+      "patientId": "P002",
+      "patientName": "Diya Gupta",
+      "age": 68,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D003",
+      "doctorName": "Dr. Kavita Bhatia",
+      "specialization": "Orthopaedics"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-13T00:00:00.000Z"
+    },
+    "appointmentTime": "14:30",
+    "appointmentStatus": "Completed",
+    "visitType": "New",
+    "consultationFee": 800,
+    "paymentStatus": "Paid",
+    "paymentMode": "UPI"
+  },
+  {
+    "appointmentId": "A0025",
+    "patient": {
+      "patientId": "P031",
+      "patientName": "Yash Kapoor",
+      "age": 61,
+      "gender": "Male"
+    },
+    "doctor": {
+      "doctorId": "D002",
+      "doctorName": "Dr. Raghav Sethi",
+      "specialization": "Dermatology"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-21T00:00:00.000Z"
+    },
+    "appointmentTime": "13:30",
+    "appointmentStatus": "Completed",
+    "visitType": "Follow-up",
+    "consultationFee": 700,
+    "paymentStatus": "Paid",
+    "paymentMode": "UPI"
+  },
+  {
+    "appointmentId": "A0122",
+    "patient": {
+      "patientId": "P035",
+      "patientName": "Akash Verma",
+      "age": 32,
+      "gender": "Male"
+    },
+    "doctor": {
+      "doctorId": "D001",
+      "doctorName": "Dr. Asha Menon",
+      "specialization": "General Medicine"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-09T00:00:00.000Z"
+    },
+    "appointmentTime": "10:30",
+    "appointmentStatus": "Cancelled",
+    "visitType": "New",
+    "consultationFee": 500,
+    "paymentStatus": "Unpaid",
+    "paymentMode": null
+  },
+  {
+    "appointmentId": "A0162",
+    "patient": {
+      "patientId": "P009",
+      "patientName": "Kabir Sharma",
+      "age": 47,
+      "gender": "Male"
+    },
+    "doctor": {
+      "doctorId": "D002",
+      "doctorName": "Dr. Raghav Sethi",
+      "specialization": "Dermatology"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-10T00:00:00.000Z"
+    },
+    "appointmentTime": "10:30",
+    "appointmentStatus": "Completed",
+    "visitType": "Follow-up",
+    "consultationFee": 700,
+    "paymentStatus": "Paid",
+    "paymentMode": "UPI"
+  },
+  {
+    "appointmentId": "A0120",
+    "patient": {
+      "patientId": "P025",
+      "patientName": "Siddharth Sharma",
+      "age": 27,
+      "gender": "Male"
+    },
+    "doctor": {
+      "doctorId": "D001",
+      "doctorName": "Dr. Asha Menon",
+      "specialization": "General Medicine"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-18T00:00:00.000Z"
+    },
+    "appointmentTime": "10:30",
+    "appointmentStatus": "Cancelled",
+    "visitType": "Follow-up",
+    "consultationFee": 500,
+    "paymentStatus": "Unpaid",
+    "paymentMode": null
+  },
+  {
+    "appointmentId": "A0073",
+    "patient": {
+      "patientId": "P018",
+      "patientName": "Aditi Gupta",
+      "age": 42,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D003",
+      "doctorName": "Dr. Kavita Bhatia",
+      "specialization": "Orthopaedics"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-24T00:00:00.000Z"
+    },
+    "appointmentTime": "09:30",
+    "appointmentStatus": "No-show",
+    "visitType": "Follow-up",
+    "consultationFee": 800,
+    "paymentStatus": "Unpaid",
+    "paymentMode": null
+  },
+  {
+    "appointmentId": "A0012",
+    "patient": {
+      "patientId": "P027",
+      "patientName": "Dev Verma",
+      "age": 74,
+      "gender": "Male"
+    },
+    "doctor": {
+      "doctorId": "D005",
+      "doctorName": "Dr. Leena Joshi",
+      "specialization": "Ophthalmology"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-22T00:00:00.000Z"
+    },
+    "appointmentTime": "10:30",
+    "appointmentStatus": "Completed",
+    "visitType": "New",
+    "consultationFee": 750,
+    "paymentStatus": "Paid",
+    "paymentMode": "cash"
+  },
+  {
+    "appointmentId": "A0104",
+    "patient": {
+      "patientId": "P031",
+      "patientName": " Yash Kapoor ",
+      "age": 61,
+      "gender": "Male"
+    },
+    "doctor": {
+      "doctorId": "D003",
+      "doctorName": "Dr. Kavita Bhatia",
+      "specialization": "Orthopaedics"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-19T00:00:00.000Z"
+    },
+    "appointmentTime": "10:00",
+    "appointmentStatus": "Completed",
+    "visitType": "New",
+    "consultationFee": 800,
+    "paymentStatus": "Paid",
+    "paymentMode": "UPI"
+  },
+  {
+    "appointmentId": "A0052",
+    "patient": {
+      "patientId": "P040",
+      "patientName": "Ira Jain",
+      "age": 32,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D005",
+      "doctorName": "Dr. Leena Joshi",
+      "specialization": "Ophthalmology"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-05T00:00:00.000Z"
+    },
+    "appointmentTime": "15:00",
+    "appointmentStatus": "Completed",
+    "visitType": "New",
+    "consultationFee": 750,
+    "paymentStatus": "Paid",
+    "paymentMode": "cash"
+  },
+  {
+    "appointmentId": "A0147",
+    "patient": {
+      "patientId": "P022",
+      "patientName": "Neha Rao",
+      "age": 51,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D004",
+      "doctorName": "Dr. Sameer Desai",
+      "specialization": "ENT"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-29T00:00:00.000Z"
+    },
+    "appointmentTime": "15:00",
+    "appointmentStatus": "Scheduled",
+    "visitType": "Follow-up",
+    "consultationFee": 650,
+    "paymentStatus": "Unpaid",
+    "paymentMode": null
+  },
+  {
+    "appointmentId": "A0050",
+    "patient": {
+      "patientId": "P019",
+      "patientName": "Kunal Verma",
+      "age": 59,
+      "gender": "Male"
+    },
+    "doctor": {
+      "doctorId": "D003",
+      "doctorName": "Dr. Kavita Bhatia",
+      "specialization": "Orthopaedics"
+    },
+    "appointmentDate": "2026-11-27",
+    "appointmentTime": "12:30",
+    "appointmentStatus": "Scheduled",
+    "visitType": "New",
+    "consultationFee": 800,
+    "paymentStatus": "Unpaid",
+    "paymentMode": null
+  },
+  {
+    "appointmentId": "A0021",
+    "patient": {
+      "patientId": "P015",
+      "patientName": "Rohan Kapoor",
+      "age": 25,
+      "gender": "Male"
+    },
+    "doctor": {
+      "doctorId": "D004",
+      "doctorName": "Dr. Sameer Desai",
+      "specialization": "ENT"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-27T00:00:00.000Z"
+    },
+    "appointmentTime": "10:00",
+    "appointmentStatus": "scheduled",
+    "visitType": "Follow-up",
+    "consultationFee": 650,
+    "paymentStatus": "Unpaid",
+    "paymentMode": null
+  },
+  {
+    "appointmentId": "A0134",
+    "patient": {
+      "patientId": "P028",
+      "patientName": "Anika Singh",
+      "age": 34,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D003",
+      "doctorName": "Dr. Kavita Bhatia",
+      "specialization": "Orthopaedics"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-12T00:00:00.000Z"
+    },
+    "appointmentTime": "10:00",
+    "appointmentStatus": "Completed",
+    "visitType": "New",
+    "consultationFee": 800,
+    "paymentStatus": "Paid",
+    "paymentMode": "card"
+  },
+  {
+    "appointmentId": "A0074",
+    "patient": {
+      "patientId": "P030",
+      "patientName": "Pooja Rao",
+      "age": 18,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D004",
+      "doctorName": "Dr. Sameer Desai",
+      "specialization": "ENT"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-25T00:00:00.000Z"
+    },
+    "appointmentTime": "09:00",
+    "appointmentStatus": "Scheduled",
+    "visitType": "Follow-up",
+    "consultationFee": 650,
+    "paymentStatus": "Unpaid",
+    "paymentMode": null
+  },
+  {
+    "appointmentId": "A0084",
+    "patient": {
+      "patientId": "P007",
+      "patientName": "Aditya Kapoor",
+      "age": 23,
+      "gender": "Male"
+    },
+    "doctor": {
+      "doctorId": "D002",
+      "doctorName": "Dr. Raghav Sethi",
+      "specialization": "Dermatology"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-29T00:00:00.000Z"
+    },
+    "appointmentTime": "11:30",
+    "appointmentStatus": "Scheduled",
+    "visitType": "New",
+    "consultationFee": 700,
+    "paymentStatus": "Unpaid",
+    "paymentMode": null
+  },
+  {
+    "appointmentId": "A0065",
+    "patient": {
+      "patientId": "P021",
+      "patientName": "Varun Mehta",
+      "age": 60,
+      "gender": "Male"
+    },
+    "doctor": {
+      "doctorId": "D002",
+      "doctorName": "Dr. Raghav Sethi",
+      "specialization": "Dermatology"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-15T00:00:00.000Z"
+    },
+    "appointmentTime": "16:30",
+    "appointmentStatus": "Completed",
+    "visitType": "New",
+    "consultationFee": 700,
+    "paymentStatus": "Paid",
+    "paymentMode": "UPI"
+  },
+  {
+    "appointmentId": "A0171",
+    "patient": {
+      "patientId": "P036",
+      "patientName": "Rhea Singh",
+      "age": 39,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D002",
+      "doctorName": "Dr. Raghav Sethi",
+      "specialization": "Dermatology"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-01T00:00:00.000Z"
+    },
+    "appointmentTime": "09:00",
+    "appointmentStatus": "Completed",
+    "visitType": "New",
+    "consultationFee": 700,
+    "paymentStatus": "Paid",
+    "paymentMode": "cash"
+  },
+  {
+    "appointmentId": "A0056",
+    "patient": {
+      "patientId": "P017",
+      "patientName": "Dhruv Sharma",
+      "age": 40,
+      "gender": "Male"
+    },
+    "doctor": {
+      "doctorId": "D001",
+      "doctorName": "Dr. Asha Menon",
+      "specialization": "General Medicine"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-25T00:00:00.000Z"
+    },
+    "appointmentTime": "09:00",
+    "appointmentStatus": "Scheduled",
+    "visitType": "New",
+    "consultationFee": 500,
+    "paymentStatus": "Unpaid",
+    "paymentMode": null
+  },
+  {
+    "appointmentId": "A0108",
+    "patient": {
+      "patientId": "P021",
+      "patientName": "Varun Mehta",
+      "age": 60,
+      "gender": "Male"
+    },
+    "doctor": {
+      "doctorId": "D002",
+      "doctorName": "Dr. Raghav Sethi",
+      "specialization": "Dermatology"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-22T00:00:00.000Z"
+    },
+    "appointmentTime": "17:30",
+    "appointmentStatus": "Cancelled",
+    "visitType": "Follow-up",
+    "consultationFee": 700,
+    "paymentStatus": "Unpaid",
+    "paymentMode": null
+  },
+  {
+    "appointmentId": "A0153",
+    "patient": {
+      "patientId": "P035",
+      "patientName": "Akash Verma",
+      "age": 32,
+      "gender": "Male"
+    },
+    "doctor": {
+      "doctorId": "D001",
+      "doctorName": "Dr. Asha Menon",
+      "specialization": "General Medicine"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-25T00:00:00.000Z"
+    },
+    "appointmentTime": "12:00",
+    "appointmentStatus": "Scheduled",
+    "visitType": "New",
+    "consultationFee": 500,
+    "paymentStatus": "Unpaid",
+    "paymentMode": null
+  },
+  {
+    "appointmentId": "A0106",
+    "patient": {
+      "patientId": "P001",
+      "patientName": "Aarav Sharma",
+      "age": 48,
+      "gender": "Male"
+    },
+    "doctor": {
+      "doctorId": "D004",
+      "doctorName": "Dr. Sameer Desai",
+      "specialization": "ENT"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-21T00:00:00.000Z"
+    },
+    "appointmentTime": "13:30",
+    "appointmentStatus": "No-show",
+    "visitType": "New",
+    "consultationFee": 650,
+    "paymentStatus": "Unpaid",
+    "paymentMode": null
+  },
+  {
+    "appointmentId": "A0013",
+    "patient": {
+      "patientId": "P001",
+      "patientName": "Aarav Sharma",
+      "age": 48,
+      "gender": "Male"
+    },
+    "doctor": {
+      "doctorId": "D002",
+      "doctorName": "Dr. Raghav Sethi",
+      "specialization": "Dermatology"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-22T00:00:00.000Z"
+    },
+    "appointmentTime": "10:00",
+    "appointmentStatus": "Completed",
+    "visitType": "New",
+    "consultationFee": 700,
+    "paymentStatus": "Paid",
+    "paymentMode": "card"
+  },
+  {
+    "appointmentId": "A0038",
+    "patient": {
+      "patientId": "P027",
+      "patientName": "Dev Verma",
+      "age": 74,
+      "gender": "Male"
+    },
+    "doctor": {
+      "doctorId": "D003",
+      "doctorName": "Dr. Kavita Bhatia",
+      "specialization": "Orthopaedics"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-26T00:00:00.000Z"
+    },
+    "appointmentTime": "11:30",
+    "appointmentStatus": "Scheduled",
+    "visitType": "Follow-up",
+    "consultationFee": "800",
+    "paymentStatus": "Unpaid",
+    "paymentMode": null
+  },
+  {
+    "appointmentId": "A0076",
+    "patient": {
+      "patientId": "P033",
+      "patientName": "Nikhil Sharma",
+      "age": 57,
+      "gender": "Male"
+    },
+    "doctor": {
+      "doctorId": "D001",
+      "doctorName": "Dr. Asha Menon",
+      "specialization": "General Medicine"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-03T00:00:00.000Z"
+    },
+    "appointmentTime": "09:00",
+    "appointmentStatus": "Completed",
+    "visitType": "New",
+    "consultationFee": 500,
+    "paymentStatus": "Paid",
+    "paymentMode": "card"
+  },
+  {
+    "appointmentId": "A0044",
+    "patient": {
+      "patientId": "P032",
+      "patientName": "Sara Jain",
+      "age": 19,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D003",
+      "doctorName": "Dr. Kavita Bhatia",
+      "specialization": "Orthopaedics"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-28T00:00:00.000Z"
+    },
+    "appointmentTime": "10:30",
+    "appointmentStatus": "Scheduled",
+    "visitType": "New",
+    "consultationFee": 800,
+    "paymentStatus": "Unpaid",
+    "paymentMode": null
+  },
+  {
+    "appointmentId": "A0078",
+    "patient": {
+      "patientId": "P012",
+      "patientName": "Sanya Singh",
+      "age": 32,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D003",
+      "doctorName": "Dr. Kavita Bhatia",
+      "specialization": "Orthopaedics"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-18T00:00:00.000Z"
+    },
+    "appointmentTime": "13:00",
+    "appointmentStatus": "Completed",
+    "visitType": "New",
+    "consultationFee": 800,
+    "paymentStatus": "Paid",
+    "paymentMode": "cash"
+  },
+  {
+    "appointmentId": "A0043",
+    "patient": {
+      "patientId": "P004",
+      "patientName": "Ananya Singh",
+      "age": 46,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D005",
+      "doctorName": "Dr. Leena Joshi",
+      "specialization": "Ophthalmology"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-09T00:00:00.000Z"
+    },
+    "appointmentTime": "14:00",
+    "appointmentStatus": "Completed",
+    "visitType": "New",
+    "consultationFee": 750,
+    "paymentStatus": "Paid",
+    "paymentMode": "card"
+  },
+  {
+    "appointmentId": "A0138",
+    "patient": {
+      "patientId": "P029",
+      "patientName": "Manav Mehta",
+      "age": 47,
+      "gender": "Male"
+    },
+    "doctor": {
+      "doctorId": "D005",
+      "doctorName": "Dr. Leena Joshi",
+      "specialization": "Ophthalmology"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-17T00:00:00.000Z"
+    },
+    "appointmentTime": "14:30",
+    "appointmentStatus": "Completed",
+    "visitType": "New",
+    "consultationFee": 750,
+    "paymentStatus": "Paid",
+    "paymentMode": "cash"
+  },
+  {
+    "appointmentId": "A0098",
+    "patient": {
+      "patientId": "P010",
+      "patientName": "Riya Gupta",
+      "age": 28,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D002",
+      "doctorName": "Dr. Raghav Sethi",
+      "specialization": "Dermatology"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-17T00:00:00.000Z"
+    },
+    "appointmentTime": "13:30",
+    "appointmentStatus": "No-show",
+    "visitType": "New",
+    "consultationFee": 700,
+    "paymentStatus": "Unpaid",
+    "paymentMode": null
+  },
+  {
+    "appointmentId": "A0119",
+    "patient": {
+      "patientId": "P018",
+      "patientName": "Aditi Gupta",
+      "age": 42,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D003",
+      "doctorName": "Dr. Kavita Bhatia",
+      "specialization": "Orthopaedics"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-18T00:00:00.000Z"
+    },
+    "appointmentTime": "17:00",
+    "appointmentStatus": "Completed",
+    "visitType": "Follow-up",
+    "consultationFee": 800,
+    "paymentStatus": "Unpaid",
+    "paymentMode": null
+  },
+  {
+    "appointmentId": "A0109",
+    "patient": {
+      "patientId": "P036",
+      "patientName": "Rhea Singh",
+      "age": 39,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D003",
+      "doctorName": "Dr. Kavita Bhatia",
+      "specialization": "Orthopaedics"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-02T00:00:00.000Z"
+    },
+    "appointmentTime": "10:30",
+    "appointmentStatus": "Completed",
+    "visitType": "New",
+    "consultationFee": 800,
+    "paymentStatus": "Paid",
+    "paymentMode": "cash"
+  },
+  {
+    "appointmentId": "A0003",
+    "patient": {
+      "patientId": "P005",
+      "patientName": "Arjun Mehta",
+      "age": 66,
+      "gender": "Male"
+    },
+    "doctor": {
+      "doctorId": "D001",
+      "doctorName": "Dr. Asha Menon",
+      "specialization": "General Medicine"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-04T00:00:00.000Z"
+    },
+    "appointmentTime": "13:00",
+    "appointmentStatus": "Completed",
+    "visitType": "New",
+    "consultationFee": 500,
+    "paymentStatus": "Unpaid",
+    "paymentMode": null
+  },
+  {
+    "appointmentId": "A0079",
+    "patient": {
+      "patientId": "P008",
+      "patientName": "Meera Jain",
+      "age": 40,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D004",
+      "doctorName": "Dr. Sameer Desai",
+      "specialization": "ENT"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-26T00:00:00.000Z"
+    },
+    "appointmentTime": "11:30",
+    "appointmentStatus": "Scheduled",
+    "visitType": "New",
+    "consultationFee": 650,
+    "paymentStatus": "Unpaid",
+    "paymentMode": null
+  },
+  {
+    "appointmentId": "A0107",
+    "patient": {
+      "patientId": "P027",
+      "patientName": "Dev Verma",
+      "age": 74,
+      "gender": "Male"
+    },
+    "doctor": {
+      "doctorId": "D003",
+      "doctorName": "Dr. Kavita Bhatia",
+      "specialization": "Orthopaedics"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-24T00:00:00.000Z"
+    },
+    "appointmentTime": "14:00",
+    "appointmentStatus": "Completed",
+    "visitType": "New",
+    "consultationFee": 800,
+    "paymentStatus": "Paid",
+    "paymentMode": "card"
+  },
+  {
+    "appointmentId": "A0167",
+    "patient": {
+      "patientId": "P038",
+      "patientName": "Kriti Rao",
+      "age": 66,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D004",
+      "doctorName": "Dr. Sameer Desai",
+      "specialization": "ENT"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-08T00:00:00.000Z"
+    },
+    "appointmentTime": "09:30",
+    "appointmentStatus": "Completed",
+    "visitType": "Follow-up",
+    "consultationFee": 650,
+    "paymentStatus": "Paid",
+    "paymentMode": "UPI"
+  },
+  {
+    "appointmentId": "A0001",
+    "patient": {
+      "patientId": "P040",
+      "patientName": "Ira Jain",
+      "age": 32,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D004",
+      "doctorName": "Dr. Sameer Desai",
+      "specialization": "ENT"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-18T00:00:00.000Z"
+    },
+    "appointmentTime": "17:00",
+    "appointmentStatus": "Completed",
+    "visitType": "Follow-up",
+    "consultationFee": 650,
+    "paymentStatus": "Paid",
+    "paymentMode": "card"
+  },
+  {
+    "appointmentId": "A0185",
+    "patient": {
+      "patientId": "P022",
+      "patientName": "Neha Rao",
+      "age": 51,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D004",
+      "doctorName": "Dr. Sameer Desai",
+      "specialization": "ENT"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-15T00:00:00.000Z"
+    },
+    "appointmentTime": "12:00",
+    "appointmentStatus": "Completed",
+    "visitType": "New",
+    "consultationFee": 650,
+    "paymentStatus": "Paid",
+    "paymentMode": "cash"
+  },
+  {
+    "appointmentId": "A0152",
+    "patient": {
+      "patientId": "P003",
+      "patientName": "Vivaan Verma",
+      "age": 66,
+      "gender": "Male"
+    },
+    "doctor": {
+      "doctorId": "D003",
+      "doctorName": "Dr. Kavita Bhatia",
+      "specialization": "Orthopaedics"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-13T00:00:00.000Z"
+    },
+    "appointmentTime": "15:30",
+    "appointmentStatus": "Cancelled",
+    "visitType": "New",
+    "consultationFee": 800,
+    "paymentStatus": "Unpaid",
+    "paymentMode": null
+  },
+  {
+    "appointmentId": "A0086",
+    "patient": {
+      "patientId": "P014",
+      "patientName": "Tara Rao",
+      "age": 60,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D002",
+      "doctorName": "Dr. Raghav Sethi",
+      "specialization": "Dermatology"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-24T00:00:00.000Z"
+    },
+    "appointmentTime": "11:00",
+    "appointmentStatus": "No-show",
+    "visitType": "New",
+    "consultationFee": 700,
+    "paymentStatus": "Unpaid",
+    "paymentMode": null
+  },
+  {
+    "appointmentId": "A0081",
+    "patient": {
+      "patientId": "P016",
+      "patientName": "Naina Jain",
+      "age": 71,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D002",
+      "doctorName": "Dr. Raghav Sethi",
+      "specialization": "Dermatology"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-05T00:00:00.000Z"
+    },
+    "appointmentTime": "13:00",
+    "appointmentStatus": "Completed",
+    "visitType": "New",
+    "consultationFee": 700,
+    "paymentStatus": "Paid",
+    "paymentMode": "card"
+  },
+  {
+    "appointmentId": "A0011",
+    "patient": {
+      "patientId": "P029",
+      "patientName": "Manav Mehta",
+      "age": 47,
+      "gender": "Male"
+    },
+    "doctor": {
+      "doctorId": "D004",
+      "doctorName": "Dr. Sameer Desai",
+      "specialization": "ENT"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-29T00:00:00.000Z"
+    },
+    "appointmentTime": "11:00",
+    "appointmentStatus": "Scheduled",
+    "visitType": "Follow-up",
+    "consultationFee": 650,
+    "paymentStatus": "Unpaid",
+    "paymentMode": null
+  },
+  {
+    "appointmentId": "A0135",
+    "patient": {
+      "patientId": "P007",
+      "patientName": "Aditya Kapoor",
+      "age": 23,
+      "gender": "Male"
+    },
+    "doctor": {
+      "doctorId": "D003",
+      "doctorName": "Dr. Kavita Bhatia",
+      "specialization": "Orthopaedics"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-06T00:00:00.000Z"
+    },
+    "appointmentTime": "15:30",
+    "appointmentStatus": "Completed",
+    "visitType": "Follow-up",
+    "consultationFee": 800,
+    "paymentStatus": "Paid",
+    "paymentMode": "card"
+  },
+  {
+    "appointmentId": "A0061",
+    "patient": {
+      "patientId": "P037",
+      "patientName": "Samar Mehta",
+      "age": 41,
+      "gender": "Male"
+    },
+    "doctor": {
+      "doctorId": "D003",
+      "doctorName": "Dr. Kavita Bhatia",
+      "specialization": "Orthopaedics"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-19T00:00:00.000Z"
+    },
+    "appointmentTime": "17:00",
+    "appointmentStatus": "Completed",
+    "visitType": "Follow-up",
+    "consultationFee": 800,
+    "paymentStatus": "Paid",
+    "paymentMode": "UPI"
+  },
+  {
+    "appointmentId": "A0058",
+    "patient": {
+      "patientId": "P010",
+      "patientName": "Riya Gupta",
+      "age": 28,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D001",
+      "doctorName": "Dr. Asha Menon",
+      "specialization": "General Medicine"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-11T00:00:00.000Z"
+    },
+    "appointmentTime": "13:00",
+    "appointmentStatus": "Completed",
+    "visitType": "New",
+    "consultationFee": "500",
+    "paymentStatus": "Paid",
+    "paymentMode": "card"
+  },
+  {
+    "appointmentId": "A0180",
+    "patient": {
+      "patientId": "P011",
+      "patientName": "Ishaan Verma",
+      "age": 54,
+      "gender": "Male"
+    },
+    "doctor": {
+      "doctorId": "D002",
+      "doctorName": "Dr. Raghav Sethi",
+      "specialization": "Dermatology"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-22T00:00:00.000Z"
+    },
+    "appointmentTime": "14:30",
+    "appointmentStatus": "Completed",
+    "visitType": "New",
+    "consultationFee": 700,
+    "paymentStatus": "Unpaid",
+    "paymentMode": null
+  },
+  {
+    "appointmentId": "A0121",
+    "patient": {
+      "patientId": "P029",
+      "patientName": "Manav Mehta",
+      "age": 47,
+      "gender": "Male"
+    },
+    "doctor": {
+      "doctorId": "D001",
+      "doctorName": "Dr. Asha Menon",
+      "specialization": "General Medicine"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-30T00:00:00.000Z"
+    },
+    "appointmentTime": "14:30",
+    "appointmentStatus": "Scheduled",
+    "visitType": "New",
+    "consultationFee": 500,
+    "paymentStatus": "Unpaid",
+    "paymentMode": null
+  },
+  {
+    "appointmentId": "A0060",
+    "patient": {
+      "patientId": "P020",
+      "patientName": "Priya Singh",
+      "age": 48,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D005",
+      "doctorName": "Dr. Leena Joshi",
+      "specialization": "Ophthalmology"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-03T00:00:00.000Z"
+    },
+    "appointmentTime": "13:00",
+    "appointmentStatus": "Completed",
+    "visitType": "New",
+    "consultationFee": 750,
+    "paymentStatus": "Paid",
+    "paymentMode": "UPI"
+  },
+  {
+    "appointmentId": "A0067",
+    "patient": {
+      "patientId": "P037",
+      "patientName": "Samar Mehta",
+      "age": 41,
+      "gender": "Male"
+    },
+    "doctor": {
+      "doctorId": "D003",
+      "doctorName": "Dr. Kavita Bhatia",
+      "specialization": "Orthopaedics"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-10T00:00:00.000Z"
+    },
+    "appointmentTime": "09:00",
+    "appointmentStatus": "Cancelled",
+    "visitType": "New",
+    "consultationFee": 800,
+    "paymentStatus": "Unpaid",
+    "paymentMode": null
+  },
+  {
+    "appointmentId": "A0141",
+    "patient": {
+      "patientId": "P024",
+      "patientName": "Kavya Jain",
+      "age": 53,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D005",
+      "doctorName": "Dr. Leena Joshi",
+      "specialization": "Ophthalmology"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-03T00:00:00.000Z"
+    },
+    "appointmentTime": "10:00",
+    "appointmentStatus": "Completed",
+    "visitType": "New",
+    "consultationFee": 750,
+    "paymentStatus": "Paid",
+    "paymentMode": "cash"
+  },
+  {
+    "appointmentId": "A0170",
+    "patient": {
+      "patientId": "P009",
+      "patientName": "Kabir Sharma",
+      "age": 47,
+      "gender": "Male"
+    },
+    "doctor": {
+      "doctorId": "D002",
+      "doctorName": "Dr. Raghav Sethi",
+      "specialization": "Dermatology"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-19T00:00:00.000Z"
+    },
+    "appointmentTime": "09:00",
+    "appointmentStatus": "Completed",
+    "visitType": "Follow-up",
+    "consultationFee": 700,
+    "paymentStatus": "Paid",
+    "paymentMode": "UPI"
+  },
+  {
+    "appointmentId": "A0156",
+    "patient": {
+      "patientId": "P002",
+      "patientName": "Diya Gupta",
+      "age": 68,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D004",
+      "doctorName": "Dr. Sameer Desai",
+      "specialization": "ENT"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-22T00:00:00.000Z"
+    },
+    "appointmentTime": "14:30",
+    "appointmentStatus": "Completed",
+    "visitType": "New",
+    "consultationFee": 650,
+    "paymentStatus": "Paid",
+    "paymentMode": "card"
+  },
+  {
+    "appointmentId": "A0028",
+    "patient": {
+      "patientId": "P021",
+      "patientName": "Varun Mehta",
+      "age": 60,
+      "gender": "Male"
+    },
+    "doctor": {
+      "doctorId": "D001",
+      "doctorName": "Dr. Asha Menon",
+      "specialization": "General Medicine"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-01T00:00:00.000Z"
+    },
+    "appointmentTime": "09:00",
+    "appointmentStatus": "Cancelled",
+    "visitType": "New",
+    "consultationFee": 500,
+    "paymentStatus": "Unpaid",
+    "paymentMode": null
+  },
+  {
+    "appointmentId": "A0099",
+    "patient": {
+      "patientId": "P034",
+      "patientName": "Maya Gupta",
+      "age": 36,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D005",
+      "doctorName": "Dr. Leena Joshi",
+      "specialization": "Ophthalmology"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-21T00:00:00.000Z"
+    },
+    "appointmentTime": "15:30",
+    "appointmentStatus": "Completed",
+    "visitType": "New",
+    "consultationFee": 750,
+    "paymentStatus": "Paid",
+    "paymentMode": "card"
+  },
+  {
+    "appointmentId": "A0149",
+    "patient": {
+      "patientId": "P030",
+      "patientName": "Pooja Rao",
+      "age": 18,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D002",
+      "doctorName": "Dr. Raghav Sethi",
+      "specialization": "Dermatology"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-18T00:00:00.000Z"
+    },
+    "appointmentTime": "10:30",
+    "appointmentStatus": "completed",
+    "visitType": "New",
+    "consultationFee": 700,
+    "paymentStatus": "Paid",
+    "paymentMode": "cash"
+  },
+  {
+    "appointmentId": "A0160",
+    "patient": {
+      "patientId": "P029",
+      "patientName": "Manav Mehta",
+      "age": 47,
+      "gender": "Male"
+    },
+    "doctor": {
+      "doctorId": "D004",
+      "doctorName": "Dr. Sameer Desai",
+      "specialization": "ENT"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-17T00:00:00.000Z"
+    },
+    "appointmentTime": "09:00",
+    "appointmentStatus": "Completed",
+    "visitType": "New",
+    "consultationFee": 650,
+    "paymentStatus": "Paid",
+    "paymentMode": "UPI"
+  },
+  {
+    "appointmentId": "A0069",
+    "patient": {
+      "patientId": "P017",
+      "patientName": "Dhruv Sharma",
+      "age": 40,
+      "gender": "Male"
+    },
+    "doctor": {
+      "doctorId": "D001",
+      "doctorName": "Dr. Asha Menon",
+      "specialization": "General Medicine"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-27T00:00:00.000Z"
+    },
+    "appointmentTime": "17:00",
+    "appointmentStatus": "Scheduled",
+    "visitType": "New",
+    "consultationFee": 500,
+    "paymentStatus": "Unpaid",
+    "paymentMode": null
+  },
+  {
+    "appointmentId": "A0097",
+    "patient": {
+      "patientId": "P030",
+      "patientName": "Pooja Rao",
+      "age": 18,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D001",
+      "doctorName": "Dr. Asha Menon",
+      "specialization": "General Medicine"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-27T00:00:00.000Z"
+    },
+    "appointmentTime": "10:00",
+    "appointmentStatus": "Scheduled",
+    "visitType": "Follow-up",
+    "consultationFee": 500,
+    "paymentStatus": "Unpaid",
+    "paymentMode": null
+  },
+  {
+    "appointmentId": "A0114",
+    "patient": {
+      "patientId": "P005",
+      "patientName": "Arjun Mehta",
+      "age": 66,
+      "gender": "Male"
+    },
+    "doctor": {
+      "doctorId": "D001",
+      "doctorName": "Dr. Asha Menon",
+      "specialization": "General Medicine"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-06T00:00:00.000Z"
+    },
+    "appointmentTime": "13:00",
+    "appointmentStatus": "Completed",
+    "visitType": "Follow-up",
+    "consultationFee": 500,
+    "paymentStatus": "Paid",
+    "paymentMode": "cash"
+  },
+  {
+    "appointmentId": "A0115",
+    "patient": {
+      "patientId": "P012",
+      "patientName": "Sanya Singh",
+      "age": 32,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D004",
+      "doctorName": "Dr. Sameer Desai",
+      "specialization": "ENT"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-02T00:00:00.000Z"
+    },
+    "appointmentTime": "14:00",
+    "appointmentStatus": "Completed",
+    "visitType": "New",
+    "consultationFee": 650,
+    "paymentStatus": "Paid",
+    "paymentMode": "cash"
+  },
+  {
+    "appointmentId": "A0105",
+    "patient": {
+      "patientId": "P020",
+      "patientName": "Priya Singh",
+      "age": 48,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D002",
+      "doctorName": "Dr. Raghav Sethi",
+      "specialization": "Dermatology"
+    },
+    "appointmentDate": "2026-11-05",
+    "appointmentTime": "11:30",
+    "appointmentStatus": "No-show",
+    "visitType": "New",
+    "consultationFee": 700,
+    "paymentStatus": "Unpaid",
+    "paymentMode": null
+  },
+  {
+    "appointmentId": "A0157",
+    "patient": {
+      "patientId": "P007",
+      "patientName": "Aditya Kapoor",
+      "age": 23,
+      "gender": "Male"
+    },
+    "doctor": {
+      "doctorId": "D004",
+      "doctorName": "Dr. Sameer Desai",
+      "specialization": "ENT"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-16T00:00:00.000Z"
+    },
+    "appointmentTime": "09:00",
+    "appointmentStatus": "No-show",
+    "visitType": "New",
+    "consultationFee": 650,
+    "paymentStatus": "Unpaid",
+    "paymentMode": null
+  },
+  {
+    "appointmentId": "A0026",
+    "patient": {
+      "patientId": "P014",
+      "patientName": "Tara Rao",
+      "age": 60,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D004",
+      "doctorName": "Dr. Sameer Desai",
+      "specialization": "ENT"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-21T00:00:00.000Z"
+    },
+    "appointmentTime": "09:00",
+    "appointmentStatus": "Completed",
+    "visitType": "New",
+    "consultationFee": 650,
+    "paymentStatus": "Paid",
+    "paymentMode": "cash"
+  },
+  {
+    "appointmentId": "A0194",
+    "patient": {
+      "patientId": "P017",
+      "patientName": "Dhruv Sharma",
+      "age": 40,
+      "gender": "Male"
+    },
+    "doctor": {
+      "doctorId": "D003",
+      "doctorName": "Dr. Kavita Bhatia",
+      "specialization": "Orthopaedics"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-23T00:00:00.000Z"
+    },
+    "appointmentTime": "16:30",
+    "appointmentStatus": "Completed",
+    "visitType": "Follow-up",
+    "consultationFee": 800,
+    "paymentStatus": "Paid",
+    "paymentMode": "cash"
+  },
+  {
+    "appointmentId": "A0054",
+    "patient": {
+      "patientId": "P007",
+      "patientName": "Aditya Kapoor",
+      "age": 23,
+      "gender": "Male"
+    },
+    "doctor": {
+      "doctorId": "D003",
+      "doctorName": "Dr. Kavita Bhatia",
+      "specialization": "Orthopaedics"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-01T00:00:00.000Z"
+    },
+    "appointmentTime": "14:00",
+    "appointmentStatus": "Completed",
+    "visitType": "New",
+    "consultationFee": 800,
+    "paymentStatus": "Paid",
+    "paymentMode": "card"
+  },
+  {
+    "appointmentId": "A0057",
+    "patient": {
+      "patientId": "P032",
+      "patientName": "Sara Jain",
+      "age": 19,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D001",
+      "doctorName": "Dr. Asha Menon",
+      "specialization": "General Medicine"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-29T00:00:00.000Z"
+    },
+    "appointmentTime": "11:30",
+    "appointmentStatus": "Scheduled",
+    "visitType": "Follow-up",
+    "consultationFee": 500,
+    "paymentStatus": "Unpaid",
+    "paymentMode": null
+  },
+  {
+    "appointmentId": "A0103",
+    "patient": {
+      "patientId": "P018",
+      "patientName": "Aditi Gupta",
+      "age": 42,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D003",
+      "doctorName": "Dr. Kavita Bhatiax",
+      "specialization": "Orthopaedics"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-04T00:00:00.000Z"
+    },
+    "appointmentTime": "10:30",
+    "appointmentStatus": "Completed",
+    "visitType": "New",
+    "consultationFee": 800,
+    "paymentStatus": "Paid",
+    "paymentMode": "card"
+  },
+  {
+    "appointmentId": "A0165",
+    "patient": {
+      "patientId": "P013",
+      "patientName": "Reyansh Mehta",
+      "age": 69,
+      "gender": "Male"
+    },
+    "doctor": {
+      "doctorId": "D005",
+      "doctorName": "Dr. Leena Joshi",
+      "specialization": "Ophthalmology"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-11T00:00:00.000Z"
+    },
+    "appointmentTime": "13:30",
+    "appointmentStatus": "completed",
+    "visitType": "Follow-up",
+    "consultationFee": 750,
+    "paymentStatus": "Paid",
+    "paymentMode": "UPI"
+  },
+  {
+    "appointmentId": "A0096",
+    "patient": {
+      "patientId": "P012",
+      "patientName": "Sanya Singh",
+      "age": 32,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D003",
+      "doctorName": "Dr. Kavita Bhatia",
+      "specialization": "Orthopaedics"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-20T00:00:00.000Z"
+    },
+    "appointmentTime": "17:30",
+    "appointmentStatus": "Completed",
+    "visitType": "Follow-up",
+    "consultationFee": 800,
+    "paymentStatus": "Paid",
+    "paymentMode": "UPI"
+  },
+  {
+    "appointmentId": "A0100",
+    "patient": {
+      "patientId": "P026",
+      "patientName": "Avni Gupta",
+      "age": 42,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D005",
+      "doctorName": "Dr. Leena Joshi",
+      "specialization": "Ophthalmology"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-03T00:00:00.000Z"
+    },
+    "appointmentTime": "14:00",
+    "appointmentStatus": "Completed",
+    "visitType": "New",
+    "consultationFee": 750,
+    "paymentStatus": "Paid",
+    "paymentMode": "cash"
+  },
+  {
+    "appointmentId": "A0019",
+    "patient": {
+      "patientId": "P002",
+      "patientName": "Diya Gupta",
+      "age": 68,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D005",
+      "doctorName": "Dr. Leena Joshi",
+      "specialization": "Ophthalmology"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-29T00:00:00.000Z"
+    },
+    "appointmentTime": "11:00",
+    "appointmentStatus": "Scheduled",
+    "visitType": "New",
+    "consultationFee": 750,
+    "paymentStatus": "Unpaid",
+    "paymentMode": null
+  },
+  {
+    "appointmentId": "A0117",
+    "patient": {
+      "patientId": "P036",
+      "patientName": "Rhea Singh",
+      "age": 39,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D001",
+      "doctorName": "Dr. Asha Menon",
+      "specialization": "General Medicine"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-01T00:00:00.000Z"
+    },
+    "appointmentTime": "11:00",
+    "appointmentStatus": "Completed",
+    "visitType": "New",
+    "consultationFee": 500,
+    "paymentStatus": "Paid",
+    "paymentMode": "UPI"
+  },
+  {
+    "appointmentId": "A0091",
+    "patient": {
+      "patientId": "P020",
+      "patientName": "Priya Singh",
+      "age": 48,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D004",
+      "doctorName": "Dr. Sameer Desai",
+      "specialization": "ENT"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-29T00:00:00.000Z"
+    },
+    "appointmentTime": "11:30",
+    "appointmentStatus": "Scheduled",
+    "visitType": "New",
+    "consultationFee": 650,
+    "paymentStatus": "Unpaid",
+    "paymentMode": null
+  },
+  {
+    "appointmentId": "A0070",
+    "patient": {
+      "patientId": "P039",
+      "patientName": "Aman Kapoor",
+      "age": 53,
+      "gender": "Other"
+    },
+    "doctor": {
+      "doctorId": "D004",
+      "doctorName": "Dr. Sameer Desaix",
+      "specialization": "ENT"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-17T00:00:00.000Z"
+    },
+    "appointmentTime": "15:30",
+    "appointmentStatus": "No-show",
+    "visitType": "Follow-up",
+    "consultationFee": 650,
+    "paymentStatus": "Unpaid",
+    "paymentMode": null
+  },
+  {
+    "appointmentId": "A0045",
+    "patient": {
+      "patientId": "P036",
+      "patientName": "Rhea Singh",
+      "age": 39,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D004",
+      "doctorName": "Dr. Sameer Desai",
+      "specialization": "ENT"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-02T00:00:00.000Z"
+    },
+    "appointmentTime": "13:30",
+    "appointmentStatus": "Completed",
+    "visitType": "New",
+    "consultationFee": 650,
+    "paymentStatus": "Paid",
+    "paymentMode": "cash"
+  },
+  {
+    "appointmentId": "A0137",
+    "patient": {
+      "patientId": "P032",
+      "patientName": "Sara Jain",
+      "age": 19,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D001",
+      "doctorName": "Dr. Asha Menon",
+      "specialization": "General Medicine"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-07T00:00:00.000Z"
+    },
+    "appointmentTime": "09:30",
+    "appointmentStatus": "Completed",
+    "visitType": "New",
+    "consultationFee": 500,
+    "paymentStatus": "Unpaid",
+    "paymentMode": null
+  },
+  {
+    "appointmentId": "A0182",
+    "patient": {
+      "patientId": "P039",
+      "patientName": "Aman Kapoor",
+      "age": 53,
+      "gender": "Other"
+    },
+    "doctor": {
+      "doctorId": "D004",
+      "doctorName": "Dr. Sameer Desai",
+      "specialization": "ENT"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-12T00:00:00.000Z"
+    },
+    "appointmentTime": "16:00",
+    "appointmentStatus": "No-show",
+    "visitType": "Follow-up",
+    "consultationFee": 650,
+    "paymentStatus": "Unpaid",
+    "paymentMode": null
+  },
+  {
+    "appointmentId": "A0006",
+    "patient": {
+      "patientId": "P016",
+      "patientName": "Naina Jain",
+      "age": 71,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D003",
+      "doctorName": "Dr. Kavita Bhatia",
+      "specialization": "Orthopaedics"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-15T00:00:00.000Z"
+    },
+    "appointmentTime": "16:00",
+    "appointmentStatus": "Cancelled",
+    "visitType": "New",
+    "consultationFee": 800,
+    "paymentStatus": "Unpaid",
+    "paymentMode": null
+  },
+  {
+    "appointmentId": "A0062",
+    "patient": {
+      "patientId": "P038",
+      "patientName": "Kriti Rao",
+      "age": 66,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D001",
+      "doctorName": "Dr. Asha Menon",
+      "specialization": "General Medicine"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-27T00:00:00.000Z"
+    },
+    "appointmentTime": "09:00",
+    "appointmentStatus": "Scheduled",
+    "visitType": "New",
+    "consultationFee": 500,
+    "paymentStatus": "Unpaid",
+    "paymentMode": null
+  },
+  {
+    "appointmentId": "A0029",
+    "patient": {
+      "patientId": "P022",
+      "patientName": "Neha Rao",
+      "age": 51,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D003",
+      "doctorName": "Dr. Kavita Bhatia",
+      "specialization": "Orthopaedics"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-28T00:00:00.000Z"
+    },
+    "appointmentTime": "14:30",
+    "appointmentStatus": "Scheduled",
+    "visitType": "New",
+    "consultationFee": 800,
+    "paymentStatus": "Unpaid",
+    "paymentMode": null
+  },
+  {
+    "appointmentId": "A0053",
+    "patient": {
+      "patientId": "P033",
+      "patientName": "Nikhil Sharma",
+      "age": 57,
+      "gender": "Male"
+    },
+    "doctor": {
+      "doctorId": "D002",
+      "doctorName": "Dr. Raghav Sethi",
+      "specialization": "Dermatology"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-03T00:00:00.000Z"
+    },
+    "appointmentTime": "15:30",
+    "appointmentStatus": "Completed",
+    "visitType": "New",
+    "consultationFee": 700,
+    "paymentStatus": "Paid",
+    "paymentMode": "card"
+  },
+  {
+    "appointmentId": "A0129",
+    "patient": {
+      "patientId": "P011",
+      "patientName": "Ishaan Verma",
+      "age": 54,
+      "gender": "Male"
+    },
+    "doctor": {
+      "doctorId": "D002",
+      "doctorName": "Dr. Raghav Sethi",
+      "specialization": "Dermatology"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-20T00:00:00.000Z"
+    },
+    "appointmentTime": "11:30",
+    "appointmentStatus": "Cancelled",
+    "visitType": "New",
+    "consultationFee": -700,
+    "paymentStatus": "Unpaid",
+    "paymentMode": null
+  },
+  {
+    "appointmentId": "A0184",
+    "patient": {
+      "patientId": "P025",
+      "patientName": "Siddharth Sharma",
+      "age": 27,
+      "gender": "Male"
+    },
+    "doctor": {
+      "doctorId": "D005",
+      "doctorName": "Dr. Leena Joshi",
+      "specialization": "Ophthalmology"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-26T00:00:00.000Z"
+    },
+    "appointmentTime": "09:30",
+    "appointmentStatus": "Scheduled",
+    "visitType": "Follow-up",
+    "consultationFee": 750,
+    "paymentStatus": "Unpaid",
+    "paymentMode": null
+  },
+  {
+    "appointmentId": "A0005",
+    "patient": {
+      "patientId": "P036",
+      "patientName": "Rhea Singh",
+      "age": 39,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D005",
+      "doctorName": "Dr. Leena Joshi",
+      "specialization": "Ophthalmology"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-18T00:00:00.000Z"
+    },
+    "appointmentTime": "16:00",
+    "appointmentStatus": "Completed",
+    "visitType": "New",
+    "consultationFee": 750,
+    "paymentStatus": "Paid",
+    "paymentMode": "cash"
+  },
+  {
+    "appointmentId": "A0083",
+    "patient": {
+      "patientId": "P005",
+      "patientName": "Arjun Mehta",
+      "age": 66,
+      "gender": "Male"
+    },
+    "doctor": {
+      "doctorId": "D003",
+      "doctorName": "Dr. Kavita Bhatia",
+      "specialization": "Orthopaedics"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-05T00:00:00.000Z"
+    },
+    "appointmentTime": "15:00",
+    "appointmentStatus": "Cancelled",
+    "visitType": "New",
+    "consultationFee": "800",
+    "paymentStatus": "Unpaid",
+    "paymentMode": null
+  },
+  {
+    "appointmentId": "A0037",
+    "patient": {
+      "patientId": "P008",
+      "patientName": "Meera Jain",
+      "age": 40,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D001",
+      "doctorName": "Dr. Asha Menon",
+      "specialization": "General Medicine"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-25T00:00:00.000Z"
+    },
+    "appointmentTime": "14:00",
+    "appointmentStatus": "Scheduled",
+    "visitType": "New",
+    "consultationFee": 500,
+    "paymentStatus": "Unpaid",
+    "paymentMode": null
+  },
+  {
+    "appointmentId": "A0139",
+    "patient": {
+      "patientId": "P023",
+      "patientName": "Ritvik Kapoor",
+      "age": 54,
+      "gender": "Male"
+    },
+    "doctor": {
+      "doctorId": "D005",
+      "doctorName": "Dr. Leena Joshi",
+      "specialization": "Ophthalmology"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-11T00:00:00.000Z"
+    },
+    "appointmentTime": "15:00",
+    "appointmentStatus": "No-show",
+    "visitType": "New",
+    "consultationFee": 750,
+    "paymentStatus": "Unpaid",
+    "paymentMode": null
+  },
+  {
+    "appointmentId": "A0177",
+    "patient": {
+      "patientId": "P039",
+      "patientName": "Aman Kapoor",
+      "age": 53,
+      "gender": "Other"
+    },
+    "doctor": {
+      "doctorId": "D004",
+      "doctorName": "Dr. Sameer Desai",
+      "specialization": "ENT"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-07T00:00:00.000Z"
+    },
+    "appointmentTime": "16:00",
+    "appointmentStatus": "Completed",
+    "visitType": "New",
+    "consultationFee": 650,
+    "paymentStatus": "Paid",
+    "paymentMode": "UPI"
+  },
+  {
+    "appointmentId": "A0196",
+    "patient": {
+      "patientId": "P039",
+      "patientName": "Aman Kapoor",
+      "age": 53,
+      "gender": "Other"
+    },
+    "doctor": {
+      "doctorId": "D001",
+      "doctorName": "Dr. Asha Menon",
+      "specialization": "General Medicine"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-21T00:00:00.000Z"
+    },
+    "appointmentTime": "14:00",
+    "appointmentStatus": "Completed",
+    "visitType": "New",
+    "consultationFee": 500,
+    "paymentStatus": "Paid",
+    "paymentMode": "cash"
+  },
+  {
+    "appointmentId": "A0066",
+    "patient": {
+      "patientId": "P009",
+      "patientName": "Kabir Sharma",
+      "age": 47,
+      "gender": "Male"
+    },
+    "doctor": {
+      "doctorId": "D003",
+      "doctorName": "Dr. Kavita Bhatia",
+      "specialization": "Orthopaedics"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-26T00:00:00.000Z"
+    },
+    "appointmentTime": "16:30",
+    "appointmentStatus": "Scheduled",
+    "visitType": "New",
+    "consultationFee": 800,
+    "paymentStatus": "Unpaid",
+    "paymentMode": null
+  },
+  {
+    "appointmentId": "A0126",
+    "patient": {
+      "patientId": "P020",
+      "patientName": "Priya Singh",
+      "age": 48,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D002",
+      "doctorName": "Dr. Raghav Sethi",
+      "specialization": "Dermatology"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-30T00:00:00.000Z"
+    },
+    "appointmentTime": "16:30",
+    "appointmentStatus": "Scheduled",
+    "visitType": "New",
+    "consultationFee": 700,
+    "paymentStatus": "Unpaid",
+    "paymentMode": null
+  },
+  {
+    "appointmentId": "A0166",
+    "patient": {
+      "patientId": "P010",
+      "patientName": "Riya Gupta",
+      "age": 28,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D005",
+      "doctorName": "Dr. Leena Joshi",
+      "specialization": "Ophthalmology"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-30T00:00:00.000Z"
+    },
+    "appointmentTime": "17:00",
+    "appointmentStatus": "Scheduled",
+    "visitType": "Follow-up",
+    "consultationFee": 750,
+    "paymentStatus": "Unpaid",
+    "paymentMode": null
+  },
+  {
+    "appointmentId": "A0140",
+    "patient": {
+      "patientId": "P016",
+      "patientName": "Naina Jain",
+      "age": 71,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D002",
+      "doctorName": "Dr. Raghav Sethi",
+      "specialization": "Dermatology"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-09T00:00:00.000Z"
+    },
+    "appointmentTime": "11:30",
+    "appointmentStatus": "Completed",
+    "visitType": "Follow-up",
+    "consultationFee": 700,
+    "paymentStatus": "Paid",
+    "paymentMode": "UPI"
+  },
+  {
+    "appointmentId": "A0036",
+    "patient": {
+      "patientId": "P029",
+      "patientName": "Manav Mehta",
+      "age": 47,
+      "gender": "Male"
+    },
+    "doctor": {
+      "doctorId": "D002",
+      "doctorName": "Dr. Raghav Sethi",
+      "specialization": "Dermatology"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-06T00:00:00.000Z"
+    },
+    "appointmentTime": "09:00",
+    "appointmentStatus": "Cancelled",
+    "visitType": "New",
+    "consultationFee": 700,
+    "paymentStatus": "Unpaid",
+    "paymentMode": null
+  },
+  {
+    "appointmentId": "A0077",
+    "patient": {
+      "patientId": "P022",
+      "patientName": "Neha Rao",
+      "age": 51,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D002",
+      "doctorName": "Dr. Raghav Sethi",
+      "specialization": "Dermatology"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-17T00:00:00.000Z"
+    },
+    "appointmentTime": "09:30",
+    "appointmentStatus": "Completed",
+    "visitType": "New",
+    "consultationFee": 700,
+    "paymentStatus": "Paid",
+    "paymentMode": "UPI"
+  },
+  {
+    "appointmentId": "A0192",
+    "patient": {
+      "patientId": "P030",
+      "patientName": "Pooja Rao",
+      "age": 18,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D001",
+      "doctorName": "Dr. Asha Menon",
+      "specialization": "General Medicine"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-14T00:00:00.000Z"
+    },
+    "appointmentTime": "16:00",
+    "appointmentStatus": "Completed",
+    "visitType": "New",
+    "consultationFee": 500,
+    "paymentStatus": "Paid",
+    "paymentMode": "cash"
+  },
+  {
+    "appointmentId": "A0176",
+    "patient": {
+      "patientId": "P033",
+      "patientName": "Nikhil Sharma",
+      "age": 57,
+      "gender": "Male"
+    },
+    "doctor": {
+      "doctorId": "D002",
+      "doctorName": "Dr. Raghav Sethi",
+      "specialization": "Dermatology"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-01T00:00:00.000Z"
+    },
+    "appointmentTime": "13:00",
+    "appointmentStatus": "No-show",
+    "visitType": "New",
+    "consultationFee": 700,
+    "paymentStatus": "Unpaid",
+    "paymentMode": null
+  },
+  {
+    "appointmentId": "A0093",
+    "patient": {
+      "patientId": "P022",
+      "patientName": "Neha Rao",
+      "age": 51,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D001",
+      "doctorName": "Dr. Asha Menon",
+      "specialization": "General Medicine"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-08T00:00:00.000Z"
+    },
+    "appointmentTime": "10:00",
+    "appointmentStatus": "Completed",
+    "visitType": "New",
+    "consultationFee": 500,
+    "paymentStatus": "Paid",
+    "paymentMode": "UPI"
+  },
+  {
+    "appointmentId": "A0155",
+    "patient": {
+      "patientId": "P031",
+      "patientName": "Yash Kapoor",
+      "age": 61,
+      "gender": "Male"
+    },
+    "doctor": {
+      "doctorId": "D002",
+      "doctorName": "Dr. Raghav Sethi",
+      "specialization": "Dermatology"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-30T00:00:00.000Z"
+    },
+    "appointmentTime": "14:00",
+    "appointmentStatus": "Scheduled",
+    "visitType": "Follow-up",
+    "consultationFee": 700,
+    "paymentStatus": "Unpaid",
+    "paymentMode": null
+  },
+  {
+    "appointmentId": "A0124",
+    "patient": {
+      "patientId": "P019",
+      "patientName": "Kunal Verma",
+      "age": 59,
+      "gender": "Male"
+    },
+    "doctor": {
+      "doctorId": "D002",
+      "doctorName": "Dr. Raghav Sethi",
+      "specialization": "Dermatology"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-15T00:00:00.000Z"
+    },
+    "appointmentTime": "10:30",
+    "appointmentStatus": "Completed",
+    "visitType": "New",
+    "consultationFee": 700,
+    "paymentStatus": "Unpaid",
+    "paymentMode": null
+  },
+  {
+    "appointmentId": "A0169",
+    "patient": {
+      "patientId": "P005",
+      "patientName": "Arjun Mehta",
+      "age": 66,
+      "gender": "Male"
+    },
+    "doctor": {
+      "doctorId": "D004",
+      "doctorName": "Dr. Sameer Desai",
+      "specialization": "ENT"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-05T00:00:00.000Z"
+    },
+    "appointmentTime": "09:30",
+    "appointmentStatus": "Completed",
+    "visitType": "New",
+    "consultationFee": 650,
+    "paymentStatus": "Paid",
+    "paymentMode": "cash"
+  },
+  {
+    "appointmentId": "A0059",
+    "patient": {
+      "patientId": "P032",
+      "patientName": "Sara Jain",
+      "age": 19,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D004",
+      "doctorName": "Dr. Sameer Desai",
+      "specialization": "ENT"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-06T00:00:00.000Z"
+    },
+    "appointmentTime": "16:30",
+    "appointmentStatus": "No-show",
+    "visitType": "New",
+    "consultationFee": 650,
+    "paymentStatus": "Unpaid",
+    "paymentMode": null
+  },
+  {
+    "appointmentId": "A0148",
+    "patient": {
+      "patientId": "P031",
+      "patientName": "Yash Kapoor",
+      "age": 61,
+      "gender": "Male"
+    },
+    "doctor": {
+      "doctorId": "D002",
+      "doctorName": "Dr. Raghav Sethi",
+      "specialization": "Dermatology"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-11T00:00:00.000Z"
+    },
+    "appointmentTime": "09:00",
+    "appointmentStatus": "Completed",
+    "visitType": "New",
+    "consultationFee": 700,
+    "paymentStatus": "Paid",
+    "paymentMode": "UPI"
+  },
+  {
+    "appointmentId": "A0002",
+    "patient": {
+      "patientId": "P037",
+      "patientName": "Samar Mehta",
+      "age": 41,
+      "gender": "Male"
+    },
+    "doctor": {
+      "doctorId": "D004",
+      "doctorName": "Dr. Sameer Desai",
+      "specialization": "ENT"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-23T00:00:00.000Z"
+    },
+    "appointmentTime": "16:00",
+    "appointmentStatus": "Completed",
+    "visitType": "New",
+    "consultationFee": 650,
+    "paymentStatus": "Paid",
+    "paymentMode": "cash"
+  },
+  {
+    "appointmentId": "A0145",
+    "patient": {
+      "patientId": "P037",
+      "patientName": "Samar Mehta",
+      "age": 41,
+      "gender": "Male"
+    },
+    "doctor": {
+      "doctorId": "D005",
+      "doctorName": "Dr. Leena Joshi",
+      "specialization": "Ophthalmology"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-20T00:00:00.000Z"
+    },
+    "appointmentTime": "15:30",
+    "appointmentStatus": "Completed",
+    "visitType": "New",
+    "consultationFee": 750,
+    "paymentStatus": "Paid",
+    "paymentMode": "cash"
+  },
+  {
+    "appointmentId": "A0094",
+    "patient": {
+      "patientId": "P023",
+      "patientName": "Ritvik Kapoor",
+      "age": 54,
+      "gender": "Male"
+    },
+    "doctor": {
+      "doctorId": "D001",
+      "doctorName": "Dr. Asha Menon",
+      "specialization": "General Medicine"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-04T00:00:00.000Z"
+    },
+    "appointmentTime": "17:00",
+    "appointmentStatus": "Completed",
+    "visitType": "New",
+    "consultationFee": 500,
+    "paymentStatus": "Paid",
+    "paymentMode": "card"
+  },
+  {
+    "appointmentId": "A0174",
+    "patient": {
+      "patientId": "P028",
+      "patientName": "Anika Singh",
+      "age": 34,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D005",
+      "doctorName": "Dr. Leena Joshi",
+      "specialization": "Ophthalmology"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-06T00:00:00.000Z"
+    },
+    "appointmentTime": "16:30",
+    "appointmentStatus": "Completed",
+    "visitType": "New",
+    "consultationFee": 750,
+    "paymentStatus": "Unpaid",
+    "paymentMode": null
+  },
+  {
+    "appointmentId": "A0048",
+    "patient": {
+      "patientId": "P024",
+      "patientName": "Kavya Jain",
+      "age": 53,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D005",
+      "doctorName": "Dr. Leena Joshi",
+      "specialization": "Ophthalmology"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-22T00:00:00.000Z"
+    },
+    "appointmentTime": "09:00",
+    "appointmentStatus": "Cancelled",
+    "visitType": "Follow-up",
+    "consultationFee": 750,
+    "paymentStatus": "Unpaid",
+    "paymentMode": null
+  },
+  {
+    "appointmentId": "A0193",
+    "patient": {
+      "patientId": "P006",
+      "patientName": "Isha Rao",
+      "age": null,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D003",
+      "doctorName": "Dr. Kavita Bhatia",
+      "specialization": "Orthopaedics"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-26T00:00:00.000Z"
+    },
+    "appointmentTime": "09:30",
+    "appointmentStatus": "Scheduled",
+    "visitType": "Follow-up",
+    "consultationFee": 800,
+    "paymentStatus": "Unpaid",
+    "paymentMode": null
+  },
+  {
+    "appointmentId": "A0183",
+    "patient": {
+      "patientId": "P040",
+      "patientName": "Ira Jain",
+      "age": 32,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D004",
+      "doctorName": "Dr. Sameer Desai",
+      "specialization": "ENT"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-05T00:00:00.000Z"
+    },
+    "appointmentTime": "09:00",
+    "appointmentStatus": "Completed",
+    "visitType": "New",
+    "consultationFee": 650,
+    "paymentStatus": "Paid",
+    "paymentMode": "card"
+  },
+  {
+    "appointmentId": "A0075",
+    "patient": {
+      "patientId": "P008",
+      "patientName": "Meera Jain",
+      "age": 40,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D001",
+      "doctorName": "Dr. Asha Menon",
+      "specialization": "General Medicine"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-30T00:00:00.000Z"
+    },
+    "appointmentTime": "11:30",
+    "appointmentStatus": "Scheduled",
+    "visitType": "New",
+    "consultationFee": 500,
+    "paymentStatus": "Unpaid",
+    "paymentMode": null
+  },
+  {
+    "appointmentId": "A0009",
+    "patient": {
+      "patientId": "P003",
+      "patientName": "Vivaan Verma",
+      "age": 66,
+      "gender": "Male"
+    },
+    "doctor": {
+      "doctorId": "D001",
+      "doctorName": "Dr. Asha Menon",
+      "specialization": "General Medicine"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-26T00:00:00.000Z"
+    },
+    "appointmentTime": "15:30",
+    "appointmentStatus": "Scheduled",
+    "visitType": "Follow-up",
+    "consultationFee": 500,
+    "paymentStatus": "Unpaid",
+    "paymentMode": null
+  },
+  {
+    "appointmentId": "A0020",
+    "patient": {
+      "patientId": "P009",
+      "patientName": "Kabir Sharma",
+      "age": 47,
+      "gender": "Male"
+    },
+    "doctor": {
+      "doctorId": "D001",
+      "doctorName": "Dr. Asha Menon",
+      "specialization": "General Medicine"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-26T00:00:00.000Z"
+    },
+    "appointmentTime": "14:30",
+    "appointmentStatus": "Scheduled",
+    "visitType": "New",
+    "consultationFee": 500,
+    "paymentStatus": "Unpaid",
+    "paymentMode": null
+  },
+  {
+    "appointmentId": "A0068",
+    "patient": {
+      "patientId": "P005",
+      "patientName": "Arjun Mehta",
+      "age": 66,
+      "gender": "Male"
+    },
+    "doctor": {
+      "doctorId": "D003",
+      "doctorName": "Dr. Kavita Bhatia",
+      "specialization": "Orthopaedics"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-09T00:00:00.000Z"
+    },
+    "appointmentTime": "14:00",
+    "appointmentStatus": "Completed",
+    "visitType": "New",
+    "consultationFee": 800,
+    "paymentStatus": "Paid",
+    "paymentMode": "UPI"
+  },
+  {
+    "appointmentId": "A0118",
+    "patient": {
+      "patientId": "P026",
+      "patientName": "Avni Gupta",
+      "age": 42,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D005",
+      "doctorName": "Dr. Leena Joshi",
+      "specialization": "Ophthalmology"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-07T00:00:00.000Z"
+    },
+    "appointmentTime": "14:00",
+    "appointmentStatus": "Completed",
+    "visitType": "Follow-up",
+    "consultationFee": 750,
+    "paymentStatus": "Paid",
+    "paymentMode": "UPI"
+  },
+  {
+    "appointmentId": "A0022",
+    "patient": {
+      "patientId": "P016",
+      "patientName": "Naina Jain",
+      "age": 71,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D001",
+      "doctorName": "Dr. Asha Menon",
+      "specialization": "General Medicine"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-05T00:00:00.000Z"
+    },
+    "appointmentTime": "15:30",
+    "appointmentStatus": "Cancelled",
+    "visitType": "New",
+    "consultationFee": 500,
+    "paymentStatus": "Unpaid",
+    "paymentMode": null
+  },
+  {
+    "appointmentId": "A0144",
+    "patient": {
+      "patientId": "P033",
+      "patientName": "Nikhil Sharma",
+      "age": 57,
+      "gender": "Male"
+    },
+    "doctor": {
+      "doctorId": "D005",
+      "doctorName": "Dr. Leena Joshi",
+      "specialization": "Ophthalmology"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-09T00:00:00.000Z"
+    },
+    "appointmentTime": "16:30",
+    "appointmentStatus": "Completed",
+    "visitType": "New",
+    "consultationFee": 750,
+    "paymentStatus": "Paid",
+    "paymentMode": "UPI"
+  },
+  {
+    "appointmentId": "A0046",
+    "patient": {
+      "patientId": "P015",
+      "patientName": "Rohan Kapoor",
+      "age": 25,
+      "gender": "Male"
+    },
+    "doctor": {
+      "doctorId": "D005",
+      "doctorName": "Dr. Leena Joshi",
+      "specialization": "Ophthalmology"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-26T00:00:00.000Z"
+    },
+    "appointmentTime": "16:30",
+    "appointmentStatus": "Scheduled",
+    "visitType": "New",
+    "consultationFee": 750,
+    "paymentStatus": "Unpaid",
+    "paymentMode": null
+  },
+  {
+    "appointmentId": "A0146",
+    "patient": {
+      "patientId": "P018",
+      "patientName": "Aditi Gupta",
+      "age": 42,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D004",
+      "doctorName": "Dr. Sameer Desai",
+      "specialization": "ENT"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-30T00:00:00.000Z"
+    },
+    "appointmentTime": "10:30",
+    "appointmentStatus": "Scheduled",
+    "visitType": "New",
+    "consultationFee": 650,
+    "paymentStatus": "Unpaid",
+    "paymentMode": null
+  },
+  {
+    "appointmentId": "A0055",
+    "patient": {
+      "patientId": "P024",
+      "patientName": "Kavya Jain",
+      "age": 53,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D001",
+      "doctorName": "Dr. Asha Menon",
+      "specialization": "General Medicine"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-11T00:00:00.000Z"
+    },
+    "appointmentTime": "10:30",
+    "appointmentStatus": "Completed",
+    "visitType": "New",
+    "consultationFee": 500,
+    "paymentStatus": "Paid",
+    "paymentMode": "card"
+  },
+  {
+    "appointmentId": "A0014",
+    "patient": {
+      "patientId": "P004",
+      "patientName": "Ananya Singh",
+      "age": 46,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D002",
+      "doctorName": "Dr. Raghav Sethi",
+      "specialization": "Dermatology"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-08T00:00:00.000Z"
+    },
+    "appointmentTime": "12:30",
+    "appointmentStatus": "No-show",
+    "visitType": "New",
+    "consultationFee": 700,
+    "paymentStatus": "Unpaid",
+    "paymentMode": null
+  },
+  {
+    "appointmentId": "A0175",
+    "patient": {
+      "patientId": "P035",
+      "patientName": "Akash Verma",
+      "age": 32,
+      "gender": "Male"
+    },
+    "doctor": {
+      "doctorId": "D002",
+      "doctorName": "Dr. Raghav Sethi",
+      "specialization": "Dermatology"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-27T00:00:00.000Z"
+    },
+    "appointmentTime": "15:00",
+    "appointmentStatus": "Scheduled",
+    "visitType": "New",
+    "consultationFee": 700,
+    "paymentStatus": "Unpaid",
+    "paymentMode": null
+  },
+  {
+    "appointmentId": "A0195",
+    "patient": {
+      "patientId": "P018",
+      "patientName": "Aditi Gupta",
+      "age": 42,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D003",
+      "doctorName": "Dr. Kavita Bhatia",
+      "specialization": "Orthopaedics"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-26T00:00:00.000Z"
+    },
+    "appointmentTime": "17:30",
+    "appointmentStatus": "Scheduled",
+    "visitType": "Follow-up",
+    "consultationFee": 800,
+    "paymentStatus": "Unpaid",
+    "paymentMode": null
+  },
+  {
+    "appointmentId": "A0090",
+    "patient": {
+      "patientId": "P026",
+      "patientName": "Avni Gupta",
+      "age": 42,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D001",
+      "doctorName": "Dr. Asha Menon",
+      "specialization": "General Medicine"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-21T00:00:00.000Z"
+    },
+    "appointmentTime": "15:00",
+    "appointmentStatus": "Cancelled",
+    "visitType": "New",
+    "consultationFee": 500,
+    "paymentStatus": "Unpaid",
+    "paymentMode": null
+  },
+  {
+    "appointmentId": "A0142",
+    "patient": {
+      "patientId": "P032",
+      "patientName": "Sara Jain",
+      "age": 19,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D001",
+      "doctorName": "Dr. Asha Menon",
+      "specialization": "General Medicine"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-24T00:00:00.000Z"
+    },
+    "appointmentTime": "17:30",
+    "appointmentStatus": "Cancelled",
+    "visitType": "Follow-up",
+    "consultationFee": 500,
+    "paymentStatus": "Unpaid",
+    "paymentMode": null
+  },
+  {
+    "appointmentId": "A0063",
+    "patient": {
+      "patientId": "P028",
+      "patientName": "Anika Singh",
+      "age": 34,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D001",
+      "doctorName": "Dr. Asha Menon",
+      "specialization": "General Medicine"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-21T00:00:00.000Z"
+    },
+    "appointmentTime": "13:00",
+    "appointmentStatus": "Completed",
+    "visitType": "New",
+    "consultationFee": 500,
+    "paymentStatus": "Paid",
+    "paymentMode": "card"
+  },
+  {
+    "appointmentId": "A0143",
+    "patient": {
+      "patientId": "P023",
+      "patientName": "Ritvik Kapoor",
+      "age": 54,
+      "gender": "Male"
+    },
+    "doctor": {
+      "doctorId": "D005",
+      "doctorName": "Dr. Leena Joshi",
+      "specialization": "Ophthalmology"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-17T00:00:00.000Z"
+    },
+    "appointmentTime": "17:00",
+    "appointmentStatus": "Completed",
+    "visitType": "New",
+    "consultationFee": 750,
+    "paymentStatus": "Paid",
+    "paymentMode": "card"
+  },
+  {
+    "appointmentId": "A0004",
+    "patient": {
+      "patientId": "P021",
+      "patientName": " Varun Mehta ",
+      "age": 60,
+      "gender": "Male"
+    },
+    "doctor": {
+      "doctorId": "D003",
+      "doctorName": "Dr. Kavita Bhatia",
+      "specialization": "Orthopaedics"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-05T00:00:00.000Z"
+    },
+    "appointmentTime": "15:30",
+    "appointmentStatus": "Completed",
+    "visitType": "New",
+    "consultationFee": 800,
+    "paymentStatus": "Paid",
+    "paymentMode": "card"
+  },
+  {
+    "appointmentId": "A0064",
+    "patient": {
+      "patientId": "P014",
+      "patientName": "Tara Rao",
+      "age": 60,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D001",
+      "doctorName": "Dr. Asha Menon",
+      "specialization": "General Medicine"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-11T00:00:00.000Z"
+    },
+    "appointmentTime": "17:30",
+    "appointmentStatus": "Completed",
+    "visitType": "New",
+    "consultationFee": 500,
+    "paymentStatus": "Paid",
+    "paymentMode": "card"
+  },
+  {
+    "appointmentId": "A0071",
+    "patient": {
+      "patientId": "P019",
+      "patientName": "Kunal Verma",
+      "age": 59,
+      "gender": "Male"
+    },
+    "doctor": {
+      "doctorId": "D003",
+      "doctorName": "Dr. Kavita Bhatia",
+      "specialization": "Orthopaedics"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-30T00:00:00.000Z"
+    },
+    "appointmentTime": "13:00",
+    "appointmentStatus": "scheduled",
+    "visitType": "New",
+    "consultationFee": 800,
+    "paymentStatus": "Unpaid",
+    "paymentMode": null
+  },
+  {
+    "appointmentId": "A0008",
+    "patient": {
+      "patientId": "P038",
+      "patientName": "Kriti Rao",
+      "age": 66,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D004",
+      "doctorName": "Dr. Sameer Desai",
+      "specialization": "ENT"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-07T00:00:00.000Z"
+    },
+    "appointmentTime": "14:30",
+    "appointmentStatus": "Completed",
+    "visitType": "New",
+    "consultationFee": 650,
+    "paymentStatus": "Paid",
+    "paymentMode": "UPI"
+  },
+  {
+    "appointmentId": "A0158",
+    "patient": {
+      "patientId": "P040",
+      "patientName": "Ira Jain",
+      "age": 32,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D001",
+      "doctorName": "Dr. Asha Menon",
+      "specialization": "General Medicine"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-16T00:00:00.000Z"
+    },
+    "appointmentTime": "17:30",
+    "appointmentStatus": "Completed",
+    "visitType": "New",
+    "consultationFee": 500,
+    "paymentStatus": "Paid",
+    "paymentMode": "UPI"
+  },
+  {
+    "appointmentId": "A0181",
+    "patient": {
+      "patientId": "P023",
+      "patientName": "Ritvik Kapoor",
+      "age": 54,
+      "gender": "Male"
+    },
+    "doctor": {
+      "doctorId": "D005",
+      "doctorName": "Dr. Leena Joshi",
+      "specialization": "Ophthalmology"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-16T00:00:00.000Z"
+    },
+    "appointmentTime": "14:30",
+    "appointmentStatus": "No-show",
+    "visitType": "New",
+    "consultationFee": 750,
+    "paymentStatus": "Unpaid",
+    "paymentMode": null
+  },
+  {
+    "appointmentId": "A0154",
+    "patient": {
+      "patientId": "P024",
+      "patientName": " Kavya Jain ",
+      "age": 53,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D003",
+      "doctorName": "Dr. Kavita Bhatia",
+      "specialization": "Orthopaedics"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-09T00:00:00.000Z"
+    },
+    "appointmentTime": "11:30",
+    "appointmentStatus": "Completed",
+    "visitType": "New",
+    "consultationFee": 800,
+    "paymentStatus": "Paid",
+    "paymentMode": "card"
+  },
+  {
+    "appointmentId": "A0035",
+    "patient": {
+      "patientId": "P022",
+      "patientName": "Neha Rao",
+      "age": 51,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D004",
+      "doctorName": "Dr. Sameer Desai",
+      "specialization": "ENT"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-05T00:00:00.000Z"
+    },
+    "appointmentTime": "15:00",
+    "appointmentStatus": "No-show",
+    "visitType": "New",
+    "consultationFee": 650,
+    "paymentStatus": "Unpaid",
+    "paymentMode": null
+  },
+  {
+    "appointmentId": "A0159",
+    "patient": {
+      "patientId": "P006",
+      "patientName": "Isha Rao",
+      "age": 40,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D003",
+      "doctorName": "Dr. Kavita Bhatia",
+      "specialization": "Orthopaedics"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-15T00:00:00.000Z"
+    },
+    "appointmentTime": "16:30",
+    "appointmentStatus": "Completed",
+    "visitType": "New",
+    "consultationFee": "800",
+    "paymentStatus": "Paid",
+    "paymentMode": "UPI"
+  },
+  {
+    "appointmentId": "A0049",
+    "patient": {
+      "patientId": "P019",
+      "patientName": "Kunal Verma",
+      "age": 59,
+      "gender": "Male"
+    },
+    "doctor": {
+      "doctorId": "D005",
+      "doctorName": "Dr. Leena Joshi",
+      "specialization": "Ophthalmology"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-22T00:00:00.000Z"
+    },
+    "appointmentTime": "16:30",
+    "appointmentStatus": "Completed",
+    "visitType": "New",
+    "consultationFee": 750,
+    "paymentStatus": "Paid",
+    "paymentMode": "UPI"
+  },
+  {
+    "appointmentId": "A0163",
+    "patient": {
+      "patientId": "P010",
+      "patientName": "Riya Gupta",
+      "age": 28,
+      "gender": "Female"
+    },
+    "doctor": {
+      "doctorId": "D005",
+      "doctorName": "Dr. Leena Joshi",
+      "specialization": "Ophthalmology"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-13T00:00:00.000Z"
+    },
+    "appointmentTime": "09:00",
+    "appointmentStatus": "Cancelled",
+    "visitType": "Follow-up",
+    "consultationFee": 750,
+    "paymentStatus": "Unpaid",
+    "paymentMode": "UPI"
+  },
+  {
+    "appointmentId": "A0007",
+    "patient": {
+      "patientId": "P017",
+      "patientName": "Dhruv Sharma",
+      "age": 40,
+      "gender": "Male"
+    },
+    "doctor": {
+      "doctorId": "D003",
+      "doctorName": "Dr. Kavita Bhatia",
+      "specialization": "Orthopaedics"
+    },
+    "appointmentDate": {
+      "$date": "2026-11-21T00:00:00.000Z"
+    },
+    "appointmentTime": "13:00",
+    "appointmentStatus": "Completed",
+    "visitType": "New",
+    "consultationFee": 800,
+    "paymentStatus": "Paid",
+    "paymentMode": "cash"
+  }
+]

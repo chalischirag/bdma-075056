@@ -1,0 +1,444 @@
+{
+  "database": "ClinicDB",
+  "collection": "appointments_raw",
+  "stage": "Before cleaning — actual MongoDB Atlas results",
+  "results": [
+    {
+      "id": "V01-V12",
+      "documents": [
+        {
+          "V01_scope": [
+            {
+              "records": 200,
+              "earliest": {
+                "$date": "2026-11-01T00:00:00.000Z"
+              },
+              "latest": {
+                "$date": "2026-11-30T00:00:00.000Z"
+              },
+              "uniqueAppointments": 197,
+              "uniquePatients": 40,
+              "uniqueDoctors": 5,
+              "coveredDays": 30
+            }
+          ],
+          "V02_duplicates": [
+            {
+              "_id": "A0002",
+              "count": 2,
+              "distinctVersions": 1,
+              "extraCopies": 1
+            },
+            {
+              "_id": "A0016",
+              "count": 2,
+              "distinctVersions": 1,
+              "extraCopies": 1
+            },
+            {
+              "_id": "A0035",
+              "count": 2,
+              "distinctVersions": 1,
+              "extraCopies": 1
+            }
+          ],
+          "V03_missing": [
+            {
+              "appointmentId": 0,
+              "patient_patientId": 0,
+              "patient_patientName": 0,
+              "patient_age": 4,
+              "patient_gender": 0,
+              "doctor_doctorId": 0,
+              "doctor_doctorName": 0,
+              "doctor_specialization": 0,
+              "appointmentDate": 0,
+              "appointmentTime": 0,
+              "appointmentStatus": 0,
+              "visitType": 0,
+              "consultationFee": 0,
+              "paymentStatus": 0
+            }
+          ],
+          "type_appointmentId": [
+            {
+              "_id": "string",
+              "count": 200
+            }
+          ],
+          "type_patient_patientId": [
+            {
+              "_id": "string",
+              "count": 200
+            }
+          ],
+          "type_patient_patientName": [
+            {
+              "_id": "string",
+              "count": 200
+            }
+          ],
+          "type_patient_age": [
+            {
+              "_id": "int",
+              "count": 196
+            },
+            {
+              "_id": "missing",
+              "count": 2
+            },
+            {
+              "_id": "null",
+              "count": 2
+            }
+          ],
+          "type_patient_gender": [
+            {
+              "_id": "string",
+              "count": 200
+            }
+          ],
+          "type_doctor_doctorId": [
+            {
+              "_id": "string",
+              "count": 200
+            }
+          ],
+          "type_doctor_doctorName": [
+            {
+              "_id": "string",
+              "count": 200
+            }
+          ],
+          "type_doctor_specialization": [
+            {
+              "_id": "string",
+              "count": 200
+            }
+          ],
+          "type_appointmentDate": [
+            {
+              "_id": "date",
+              "count": 196
+            },
+            {
+              "_id": "string",
+              "count": 4
+            }
+          ],
+          "type_appointmentTime": [
+            {
+              "_id": "string",
+              "count": 200
+            }
+          ],
+          "type_appointmentStatus": [
+            {
+              "_id": "string",
+              "count": 200
+            }
+          ],
+          "type_visitType": [
+            {
+              "_id": "string",
+              "count": 200
+            }
+          ],
+          "type_consultationFee": [
+            {
+              "_id": "int",
+              "count": 195
+            },
+            {
+              "_id": "string",
+              "count": 5
+            }
+          ],
+          "type_paymentStatus": [
+            {
+              "_id": "string",
+              "count": 200
+            }
+          ],
+          "type_paymentMode": [
+            {
+              "_id": "null",
+              "count": 95
+            },
+            {
+              "_id": "string",
+              "count": 105
+            }
+          ],
+          "type_patient": [
+            {
+              "_id": "object",
+              "count": 200
+            }
+          ],
+          "type_doctor": [
+            {
+              "_id": "object",
+              "count": 200
+            }
+          ],
+          "type__id": [
+            {
+              "_id": "objectId",
+              "count": 200
+            }
+          ],
+          "V05_validity": [
+            {
+              "invalidAppointmentId": 0,
+              "invalidPatientId": 0,
+              "invalidDoctorId": 0,
+              "ageNotIntegerWhenPresent": 0,
+              "ageOutOfRange": 0,
+              "invalidGender": 0,
+              "invalidSpecialization": 0,
+              "invalidStatus": 6,
+              "invalidVisitType": 0,
+              "invalidPaymentStatus": 0,
+              "invalidPaymentMode": 0,
+              "unpaidWithMode": 3,
+              "paidWithoutMode": 0,
+              "paidNonCompleted": 0,
+              "feeWrongType": 5,
+              "feeNonPositive": 3,
+              "feeUnparseable": 0,
+              "feeDoctorMismatch": 3,
+              "dateWrongType": 4,
+              "dateUnparseable": 0,
+              "dateOutOfScope": 0,
+              "invalidTime": 0,
+              "statusDateMismatch": 0,
+              "patientNameWhitespace": 4,
+              "blankPatientName": 0,
+              "blankDoctorName": 0,
+              "doctorNameWhitespace": 0
+            }
+          ],
+          "V06_patientConsistency": [
+            {
+              "_id": "P021",
+              "patientName": [
+                " Varun Mehta ",
+                "Varun Mehta"
+              ],
+              "age": [
+                60
+              ],
+              "gender": [
+                "Male"
+              ]
+            },
+            {
+              "_id": "P024",
+              "patientName": [
+                " Kavya Jain ",
+                "Kavya Jain"
+              ],
+              "age": [
+                53
+              ],
+              "gender": [
+                "Female"
+              ]
+            },
+            {
+              "_id": "P031",
+              "patientName": [
+                "Yash Kapoor",
+                " Yash Kapoor "
+              ],
+              "age": [
+                61
+              ],
+              "gender": [
+                "Male"
+              ]
+            },
+            {
+              "_id": "P037",
+              "patientName": [
+                "Samar Mehta",
+                " Samar Mehta "
+              ],
+              "age": [
+                41
+              ],
+              "gender": [
+                "Male"
+              ]
+            }
+          ],
+          "V07_doctorConsistency": [
+            {
+              "_id": "D003",
+              "doctorName": [
+                "Dr. Kavita Bhatia",
+                "Dr. Kavita Bhatiax"
+              ],
+              "specialization": [
+                "Orthopaedics"
+              ]
+            },
+            {
+              "_id": "D004",
+              "doctorName": [
+                "Dr. Sameer Desai",
+                "Dr. Sameer Desaix"
+              ],
+              "specialization": [
+                "ENT"
+              ]
+            }
+          ],
+          "V08_doctorSlotClashes": [],
+          "V09_patientSlotClashes": [],
+          "V10_paymentMode": [
+            {
+              "_id": null,
+              "count": 95
+            },
+            {
+              "_id": "UPI",
+              "count": 43
+            },
+            {
+              "_id": "card",
+              "count": 34
+            },
+            {
+              "_id": "cash",
+              "count": 28
+            }
+          ],
+          "V11_status": [
+            {
+              "_id": "Cancelled",
+              "count": 23
+            },
+            {
+              "_id": "Completed",
+              "count": 109
+            },
+            {
+              "_id": "No-show",
+              "count": 21
+            },
+            {
+              "_id": "Scheduled",
+              "count": 41
+            },
+            {
+              "_id": "completed",
+              "count": 4
+            },
+            {
+              "_id": "scheduled",
+              "count": 2
+            }
+          ],
+          "V12_coverage": [
+            {
+              "records": 200,
+              "patientAgePresent": 196,
+              "paidRecords": 102,
+              "paidRecordsWithMode": 102,
+              "parseableDate": 200,
+              "parseableFee": 200
+            }
+          ]
+        }
+      ],
+      "count": 1,
+      "appliedLimits": []
+    },
+    {
+      "id": "V13-V14",
+      "documents": [
+        {
+          "V13_ageRecovery": [
+            {
+              "_id": "P006",
+              "validAges": [
+                40
+              ],
+              "missingAgeAppointments": [
+                "A0193"
+              ]
+            },
+            {
+              "_id": "P011",
+              "validAges": [
+                54
+              ],
+              "missingAgeAppointments": [
+                "A0179"
+              ]
+            },
+            {
+              "_id": "P025",
+              "validAges": [
+                27
+              ],
+              "missingAgeAppointments": [
+                "A0168"
+              ]
+            },
+            {
+              "_id": "P036",
+              "validAges": [
+                39
+              ],
+              "missingAgeAppointments": [
+                "A0164"
+              ]
+            }
+          ],
+          "V14_doctorNameFrequency": [
+            {
+              "doctorId": "D001",
+              "doctorName": "Dr. Asha Menon",
+              "uniqueAppointments": 40
+            },
+            {
+              "doctorId": "D002",
+              "doctorName": "Dr. Raghav Sethi",
+              "uniqueAppointments": 40
+            },
+            {
+              "doctorId": "D003",
+              "doctorName": "Dr. Kavita Bhatia",
+              "uniqueAppointments": 38
+            },
+            {
+              "doctorId": "D003",
+              "doctorName": "Dr. Kavita Bhatiax",
+              "uniqueAppointments": 1
+            },
+            {
+              "doctorId": "D004",
+              "doctorName": "Dr. Sameer Desai",
+              "uniqueAppointments": 38
+            },
+            {
+              "doctorId": "D004",
+              "doctorName": "Dr. Sameer Desaix",
+              "uniqueAppointments": 1
+            },
+            {
+              "doctorId": "D005",
+              "doctorName": "Dr. Leena Joshi",
+              "uniqueAppointments": 39
+            }
+          ]
+        }
+      ],
+      "count": 1,
+      "appliedLimits": []
+    }
+  ]
+}
