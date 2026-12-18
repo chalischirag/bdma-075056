@@ -1,0 +1,85 @@
+[
+  {
+    "$group": {
+      "_id": null,
+      "clients": {
+        "$sum": 1
+      },
+      "defaults": {
+        "$sum": {
+          "$cond": [
+            {
+              "$eq": [
+                {
+                  "$getField": {
+                    "field": {
+                      "$literal": "default.payment.next.month"
+                    },
+                    "input": "$$ROOT"
+                  }
+                },
+                1
+              ]
+            },
+            1,
+            0
+          ]
+        }
+      },
+      "netSeptemberBill": {
+        "$sum": "$BILL_AMT1"
+      },
+      "positiveSeptemberBill": {
+        "$sum": {
+          "$max": [
+            "$BILL_AMT1",
+            0
+          ]
+        }
+      },
+      "positiveSeptemberBillOfDefaulters": {
+        "$sum": {
+          "$cond": [
+            {
+              "$eq": [
+                {
+                  "$getField": {
+                    "field": {
+                      "$literal": "default.payment.next.month"
+                    },
+                    "input": "$$ROOT"
+                  }
+                },
+                1
+              ]
+            },
+            {
+              "$max": [
+                "$BILL_AMT1",
+                0
+              ]
+            },
+            0
+          ]
+        }
+      },
+      "creditLimit": {
+        "$sum": "$LIMIT_BAL"
+      },
+      "negativeSeptemberClients": {
+        "$sum": {
+          "$cond": [
+            {
+              "$lt": [
+                "$BILL_AMT1",
+                0
+              ]
+            },
+            1,
+            0
+          ]
+        }
+      }
+    }
+  }
+]

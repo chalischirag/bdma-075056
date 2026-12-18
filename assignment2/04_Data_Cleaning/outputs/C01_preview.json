@@ -1,0 +1,59 @@
+{
+  "documents": [
+    {
+      "_id": 1,
+      "clientId": 1,
+      "customer": {
+        "age": 24,
+        "gender": 2,
+        "education": "university",
+        "educationCode": 2,
+        "maritalStatus": "married",
+        "maritalStatusCode": 1
+      },
+      "creditLimit": 20000,
+      "currency": "TWD",
+      "monthlyHistory": [
+        {
+          "month": "2005-04",
+          "repaymentStatus": -2,
+          "billAmount": 0,
+          "paymentAmount": 0
+        },
+        {
+          "month": "2005-05",
+          "repaymentStatus": -2,
+          "billAmount": 0,
+          "paymentAmount": 0
+        },
+        {
+          "month": "2005-06",
+          "repaymentStatus": -1,
+          "billAmount": 0,
+          "paymentAmount": 0
+        },
+        {
+          "month": "2005-07",
+          "repaymentStatus": -1,
+          "billAmount": 689,
+          "paymentAmount": 0
+        },
+        {
+          "month": "2005-08",
+          "repaymentStatus": 2,
+          "billAmount": 3102,
+          "paymentAmount": 689
+        },
+        {
+          "month": "2005-09",
+          "repaymentStatus": 2,
+          "billAmount": 3913,
+          "paymentAmount": 0
+        }
+      ],
+      "defaultNextMonth": true
+    }
+  ],
+  "count": 1,
+  "appliedLimits": []
+}

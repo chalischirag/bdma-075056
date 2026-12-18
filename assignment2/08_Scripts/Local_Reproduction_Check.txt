@@ -1,0 +1,1 @@
+Verified: original source checksum, all 25 column sums vs Atlas, 30,000 raw/clean clients, 180,000 histories, 6,636 defaults, category and billed-amount checks.

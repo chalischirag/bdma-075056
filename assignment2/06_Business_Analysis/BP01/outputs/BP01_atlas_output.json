@@ -1,0 +1,162 @@
+{
+  "documents": [
+    {
+      "overall": [
+        {
+          "_id": null,
+          "clients": 30000,
+          "defaults": 6636,
+          "nonDefaults": 23364,
+          "anyObservedDelay": 10069,
+          "noObservedDelay": 19931,
+          "defaultRate": 22.12
+        }
+      ],
+      "byLateMonths": [
+        {
+          "_id": 0,
+          "clients": 19931,
+          "defaults": 2334,
+          "nonDefaults": 17597,
+          "defaultRate": 11.71
+        },
+        {
+          "_id": 1,
+          "clients": 4426,
+          "defaults": 1320,
+          "nonDefaults": 3106,
+          "defaultRate": 29.82
+        },
+        {
+          "_id": 2,
+          "clients": 1899,
+          "defaults": 736,
+          "nonDefaults": 1163,
+          "defaultRate": 38.76
+        },
+        {
+          "_id": 3,
+          "clients": 1154,
+          "defaults": 587,
+          "nonDefaults": 567,
+          "defaultRate": 50.87
+        },
+        {
+          "_id": 4,
+          "clients": 951,
+          "defaults": 545,
+          "nonDefaults": 406,
+          "defaultRate": 57.31
+        },
+        {
+          "_id": 5,
+          "clients": 298,
+          "defaults": 171,
+          "nonDefaults": 127,
+          "defaultRate": 57.38
+        },
+        {
+          "_id": 6,
+          "clients": 1341,
+          "defaults": 943,
+          "nonDefaults": 398,
+          "defaultRate": 70.32
+        }
+      ],
+      "bySeptemberDelay": [
+        {
+          "_id": "0: No positive delay code",
+          "clients": 23182,
+          "defaults": 3207,
+          "nonDefaults": 19975,
+          "defaultRate": 13.83
+        },
+        {
+          "_id": "1: One month delay",
+          "clients": 3688,
+          "defaults": 1252,
+          "nonDefaults": 2436,
+          "defaultRate": 33.95
+        },
+        {
+          "_id": "2: Two months delay",
+          "clients": 2667,
+          "defaults": 1844,
+          "nonDefaults": 823,
+          "defaultRate": 69.14
+        },
+        {
+          "_id": "3: Three or more months delay",
+          "clients": 463,
+          "defaults": 333,
+          "nonDefaults": 130,
+          "defaultRate": 71.92
+        }
+      ],
+      "monthlyTrend": [
+        {
+          "_id": "2005-04",
+          "clients": 30000,
+          "lateClients": 3079,
+          "lateDefaults": 1611,
+          "noPositiveDelayDefaults": 5025,
+          "lateRate": 10.26,
+          "lateGroupDefaultRate": 52.32,
+          "noPositiveDelayDefaultRate": 18.67
+        },
+        {
+          "_id": "2005-05",
+          "clients": 30000,
+          "lateClients": 2968,
+          "lateDefaults": 1649,
+          "noPositiveDelayDefaults": 4987,
+          "lateRate": 9.89,
+          "lateGroupDefaultRate": 55.56,
+          "noPositiveDelayDefaultRate": 18.45
+        },
+        {
+          "_id": "2005-06",
+          "clients": 30000,
+          "lateClients": 3510,
+          "lateDefaults": 1879,
+          "noPositiveDelayDefaults": 4757,
+          "lateRate": 11.7,
+          "lateGroupDefaultRate": 53.53,
+          "noPositiveDelayDefaultRate": 17.96
+        },
+        {
+          "_id": "2005-07",
+          "clients": 30000,
+          "lateClients": 4213,
+          "lateDefaults": 2202,
+          "noPositiveDelayDefaults": 4434,
+          "lateRate": 14.04,
+          "lateGroupDefaultRate": 52.27,
+          "noPositiveDelayDefaultRate": 17.19
+        },
+        {
+          "_id": "2005-08",
+          "clients": 30000,
+          "lateClients": 4438,
+          "lateDefaults": 2476,
+          "noPositiveDelayDefaults": 4160,
+          "lateRate": 14.79,
+          "lateGroupDefaultRate": 55.79,
+          "noPositiveDelayDefaultRate": 16.27
+        },
+        {
+          "_id": "2005-09",
+          "clients": 30000,
+          "lateClients": 6818,
+          "lateDefaults": 3429,
+          "noPositiveDelayDefaults": 3207,
+          "lateRate": 22.73,
+          "lateGroupDefaultRate": 50.29,
+          "noPositiveDelayDefaultRate": 13.83
+        }
+      ]
+    }
+  ],
+  "count": 1,
+  "appliedLimits": []
+}

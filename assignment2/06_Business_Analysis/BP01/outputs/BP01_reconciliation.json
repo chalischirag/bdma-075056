@@ -1,0 +1,14 @@
+{
+  "groupsByFrequencyClients": 30000,
+  "groupsByFrequencyDefaults": 6636,
+  "groupsBySeptemberClients": 30000,
+  "groupsBySeptemberDefaults": 6636,
+  "allMonthsReconcile": true,
+  "twoOrMore": {
+    "clients": 5643,
+    "defaults": 2982
+  },
+  "twoOrMoreRate": 52.844231791600215,
+  "shareOfDefaults": 44.936708860759495,
+  "anyDelayRate": 42.72519614658854
+}

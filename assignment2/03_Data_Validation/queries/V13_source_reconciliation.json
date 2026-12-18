@@ -1,0 +1,191 @@
+[
+  {
+    "$facet": {
+      "columnSums": [
+        {
+          "$group": {
+            "_id": null,
+            "records": {
+              "$sum": 1
+            },
+            "sum_0": {
+              "$sum": "$ID"
+            },
+            "sum_1": {
+              "$sum": "$LIMIT_BAL"
+            },
+            "sum_2": {
+              "$sum": "$SEX"
+            },
+            "sum_3": {
+              "$sum": "$EDUCATION"
+            },
+            "sum_4": {
+              "$sum": "$MARRIAGE"
+            },
+            "sum_5": {
+              "$sum": "$AGE"
+            },
+            "sum_6": {
+              "$sum": "$PAY_0"
+            },
+            "sum_7": {
+              "$sum": "$PAY_2"
+            },
+            "sum_8": {
+              "$sum": "$PAY_3"
+            },
+            "sum_9": {
+              "$sum": "$PAY_4"
+            },
+            "sum_10": {
+              "$sum": "$PAY_5"
+            },
+            "sum_11": {
+              "$sum": "$PAY_6"
+            },
+            "sum_12": {
+              "$sum": "$BILL_AMT1"
+            },
+            "sum_13": {
+              "$sum": "$BILL_AMT2"
+            },
+            "sum_14": {
+              "$sum": "$BILL_AMT3"
+            },
+            "sum_15": {
+              "$sum": "$BILL_AMT4"
+            },
+            "sum_16": {
+              "$sum": "$BILL_AMT5"
+            },
+            "sum_17": {
+              "$sum": "$BILL_AMT6"
+            },
+            "sum_18": {
+              "$sum": "$PAY_AMT1"
+            },
+            "sum_19": {
+              "$sum": "$PAY_AMT2"
+            },
+            "sum_20": {
+              "$sum": "$PAY_AMT3"
+            },
+            "sum_21": {
+              "$sum": "$PAY_AMT4"
+            },
+            "sum_22": {
+              "$sum": "$PAY_AMT5"
+            },
+            "sum_23": {
+              "$sum": "$PAY_AMT6"
+            },
+            "sum_24": {
+              "$sum": {
+                "$getField": {
+                  "field": {
+                    "$literal": "default.payment.next.month"
+                  },
+                  "input": "$$ROOT"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "typeProfiles": [
+        {
+          "$group": {
+            "_id": {
+              "field_0": {
+                "$type": "$ID"
+              },
+              "field_1": {
+                "$type": "$LIMIT_BAL"
+              },
+              "field_2": {
+                "$type": "$SEX"
+              },
+              "field_3": {
+                "$type": "$EDUCATION"
+              },
+              "field_4": {
+                "$type": "$MARRIAGE"
+              },
+              "field_5": {
+                "$type": "$AGE"
+              },
+              "field_6": {
+                "$type": "$PAY_0"
+              },
+              "field_7": {
+                "$type": "$PAY_2"
+              },
+              "field_8": {
+                "$type": "$PAY_3"
+              },
+              "field_9": {
+                "$type": "$PAY_4"
+              },
+              "field_10": {
+                "$type": "$PAY_5"
+              },
+              "field_11": {
+                "$type": "$PAY_6"
+              },
+              "field_12": {
+                "$type": "$BILL_AMT1"
+              },
+              "field_13": {
+                "$type": "$BILL_AMT2"
+              },
+              "field_14": {
+                "$type": "$BILL_AMT3"
+              },
+              "field_15": {
+                "$type": "$BILL_AMT4"
+              },
+              "field_16": {
+                "$type": "$BILL_AMT5"
+              },
+              "field_17": {
+                "$type": "$BILL_AMT6"
+              },
+              "field_18": {
+                "$type": "$PAY_AMT1"
+              },
+              "field_19": {
+                "$type": "$PAY_AMT2"
+              },
+              "field_20": {
+                "$type": "$PAY_AMT3"
+              },
+              "field_21": {
+                "$type": "$PAY_AMT4"
+              },
+              "field_22": {
+                "$type": "$PAY_AMT5"
+              },
+              "field_23": {
+                "$type": "$PAY_AMT6"
+              },
+              "field_24": {
+                "$type": {
+                  "$getField": {
+                    "field": {
+                      "$literal": "default.payment.next.month"
+                    },
+                    "input": "$$ROOT"
+                  }
+                }
+              }
+            },
+            "records": {
+              "$sum": 1
+            }
+          }
+        }
+      ]
+    }
+  }
+]

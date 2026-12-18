@@ -1,0 +1,685 @@
+[
+  {
+    "$facet": {
+      "summary": [
+        {
+          "$group": {
+            "_id": null,
+            "total": {
+              "$sum": 1
+            },
+            "idMismatch": {
+              "$sum": {
+                "$cond": [
+                  {
+                    "$ne": [
+                      "$_id",
+                      "$clientId"
+                    ]
+                  },
+                  1,
+                  0
+                ]
+              }
+            },
+            "invalidClientId": {
+              "$sum": {
+                "$cond": [
+                  {
+                    "$not": [
+                      {
+                        "$and": [
+                          {
+                            "$eq": [
+                              {
+                                "$type": "$clientId"
+                              },
+                              "int"
+                            ]
+                          },
+                          {
+                            "$gte": [
+                              "$clientId",
+                              1
+                            ]
+                          },
+                          {
+                            "$lte": [
+                              "$clientId",
+                              30000
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  1,
+                  0
+                ]
+              }
+            },
+            "invalidAge": {
+              "$sum": {
+                "$cond": [
+                  {
+                    "$not": [
+                      {
+                        "$and": [
+                          {
+                            "$isNumber": "$customer.age"
+                          },
+                          {
+                            "$gte": [
+                              "$customer.age",
+                              18
+                            ]
+                          },
+                          {
+                            "$lte": [
+                              "$customer.age",
+                              120
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  1,
+                  0
+                ]
+              }
+            },
+            "invalidGender": {
+              "$sum": {
+                "$cond": [
+                  {
+                    "$not": [
+                      {
+                        "$in": [
+                          "$customer.gender",
+                          [
+                            1,
+                            2
+                          ]
+                        ]
+                      }
+                    ]
+                  },
+                  1,
+                  0
+                ]
+              }
+            },
+            "unknownEducation": {
+              "$sum": {
+                "$cond": [
+                  {
+                    "$eq": [
+                      "$customer.education",
+                      "unknown"
+                    ]
+                  },
+                  1,
+                  0
+                ]
+              }
+            },
+            "unknownMaritalStatus": {
+              "$sum": {
+                "$cond": [
+                  {
+                    "$eq": [
+                      "$customer.maritalStatus",
+                      "unknown"
+                    ]
+                  },
+                  1,
+                  0
+                ]
+              }
+            },
+            "invalidEducationLabel": {
+              "$sum": {
+                "$cond": [
+                  {
+                    "$not": [
+                      {
+                        "$in": [
+                          "$customer.education",
+                          [
+                            "graduate_school",
+                            "university",
+                            "high_school",
+                            "other",
+                            "unknown"
+                          ]
+                        ]
+                      }
+                    ]
+                  },
+                  1,
+                  0
+                ]
+              }
+            },
+            "invalidMaritalStatusLabel": {
+              "$sum": {
+                "$cond": [
+                  {
+                    "$not": [
+                      {
+                        "$in": [
+                          "$customer.maritalStatus",
+                          [
+                            "married",
+                            "single",
+                            "other",
+                            "unknown"
+                          ]
+                        ]
+                      }
+                    ]
+                  },
+                  1,
+                  0
+                ]
+              }
+            },
+            "invalidCurrency": {
+              "$sum": {
+                "$cond": [
+                  {
+                    "$ne": [
+                      "$currency",
+                      "TWD"
+                    ]
+                  },
+                  1,
+                  0
+                ]
+              }
+            },
+            "invalidLimit": {
+              "$sum": {
+                "$cond": [
+                  {
+                    "$not": [
+                      {
+                        "$and": [
+                          {
+                            "$isNumber": "$creditLimit"
+                          },
+                          {
+                            "$gt": [
+                              "$creditLimit",
+                              0
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  1,
+                  0
+                ]
+              }
+            },
+            "invalidHistoryLength": {
+              "$sum": {
+                "$cond": [
+                  {
+                    "$ne": [
+                      {
+                        "$size": "$monthlyHistory"
+                      },
+                      6
+                    ]
+                  },
+                  1,
+                  0
+                ]
+              }
+            },
+            "invalidMonths": {
+              "$sum": {
+                "$cond": [
+                  {
+                    "$ne": [
+                      "$monthlyHistory.month",
+                      [
+                        "2005-04",
+                        "2005-05",
+                        "2005-06",
+                        "2005-07",
+                        "2005-08",
+                        "2005-09"
+                      ]
+                    ]
+                  },
+                  1,
+                  0
+                ]
+              }
+            },
+            "invalidMonthlyValues": {
+              "$sum": {
+                "$cond": [
+                  {
+                    "$not": [
+                      {
+                        "$allElementsTrue": [
+                          {
+                            "$map": {
+                              "input": "$monthlyHistory",
+                              "as": "m",
+                              "in": {
+                                "$and": [
+                                  {
+                                    "$isNumber": "$$m.repaymentStatus"
+                                  },
+                                  {
+                                    "$gte": [
+                                      "$$m.repaymentStatus",
+                                      -2
+                                    ]
+                                  },
+                                  {
+                                    "$lte": [
+                                      "$$m.repaymentStatus",
+                                      9
+                                    ]
+                                  },
+                                  {
+                                    "$isNumber": "$$m.billAmount"
+                                  },
+                                  {
+                                    "$isNumber": "$$m.paymentAmount"
+                                  },
+                                  {
+                                    "$gte": [
+                                      "$$m.paymentAmount",
+                                      0
+                                    ]
+                                  }
+                                ]
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  1,
+                  0
+                ]
+              }
+            },
+            "embeddedRecords": {
+              "$sum": {
+                "$size": "$monthlyHistory"
+              }
+            },
+            "negativeBillClients": {
+              "$sum": {
+                "$cond": [
+                  {
+                    "$anyElementTrue": [
+                      {
+                        "$map": {
+                          "input": "$monthlyHistory",
+                          "as": "m",
+                          "in": {
+                            "$lt": [
+                              "$$m.billAmount",
+                              0
+                            ]
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  1,
+                  0
+                ]
+              }
+            },
+            "overLimitBillClients": {
+              "$sum": {
+                "$cond": [
+                  {
+                    "$anyElementTrue": [
+                      {
+                        "$map": {
+                          "input": "$monthlyHistory",
+                          "as": "m",
+                          "in": {
+                            "$gt": [
+                              "$$m.billAmount",
+                              "$creditLimit"
+                            ]
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  1,
+                  0
+                ]
+              }
+            },
+            "negativePaymentClients": {
+              "$sum": {
+                "$cond": [
+                  {
+                    "$anyElementTrue": [
+                      {
+                        "$map": {
+                          "input": "$monthlyHistory",
+                          "as": "m",
+                          "in": {
+                            "$lt": [
+                              "$$m.paymentAmount",
+                              0
+                            ]
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  1,
+                  0
+                ]
+              }
+            },
+            "retainedAmbiguousStatusClients": {
+              "$sum": {
+                "$cond": [
+                  {
+                    "$anyElementTrue": [
+                      {
+                        "$map": {
+                          "input": "$monthlyHistory",
+                          "as": "m",
+                          "in": {
+                            "$in": [
+                              "$$m.repaymentStatus",
+                              [
+                                -2,
+                                0
+                              ]
+                            ]
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  1,
+                  0
+                ]
+              }
+            },
+            "invalidDefaultType": {
+              "$sum": {
+                "$cond": [
+                  {
+                    "$ne": [
+                      {
+                        "$type": "$defaultNextMonth"
+                      },
+                      "bool"
+                    ]
+                  },
+                  1,
+                  0
+                ]
+              }
+            },
+            "defaulted": {
+              "$sum": {
+                "$cond": [
+                  {
+                    "$eq": [
+                      "$defaultNextMonth",
+                      true
+                    ]
+                  },
+                  1,
+                  0
+                ]
+              }
+            },
+            "nonDefaulted": {
+              "$sum": {
+                "$cond": [
+                  {
+                    "$eq": [
+                      "$defaultNextMonth",
+                      false
+                    ]
+                  },
+                  1,
+                  0
+                ]
+              }
+            },
+            "bp01Coverage": {
+              "$sum": {
+                "$cond": [
+                  {
+                    "$and": [
+                      {
+                        "$eq": [
+                          {
+                            "$size": "$monthlyHistory"
+                          },
+                          6
+                        ]
+                      },
+                      {
+                        "$allElementsTrue": [
+                          {
+                            "$map": {
+                              "input": "$monthlyHistory",
+                              "as": "m",
+                              "in": {
+                                "$and": [
+                                  {
+                                    "$isNumber": "$$m.repaymentStatus"
+                                  },
+                                  {
+                                    "$gte": [
+                                      "$$m.repaymentStatus",
+                                      -2
+                                    ]
+                                  },
+                                  {
+                                    "$lte": [
+                                      "$$m.repaymentStatus",
+                                      9
+                                    ]
+                                  }
+                                ]
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "$eq": [
+                          {
+                            "$type": "$defaultNextMonth"
+                          },
+                          "bool"
+                        ]
+                      }
+                    ]
+                  },
+                  1,
+                  0
+                ]
+              }
+            },
+            "bp02Coverage": {
+              "$sum": {
+                "$cond": [
+                  {
+                    "$and": [
+                      {
+                        "$gt": [
+                          "$creditLimit",
+                          0
+                        ]
+                      },
+                      {
+                        "$eq": [
+                          {
+                            "$size": "$monthlyHistory"
+                          },
+                          6
+                        ]
+                      },
+                      {
+                        "$allElementsTrue": [
+                          {
+                            "$map": {
+                              "input": "$monthlyHistory",
+                              "as": "m",
+                              "in": {
+                                "$isNumber": "$$m.billAmount"
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "$eq": [
+                          {
+                            "$type": "$defaultNextMonth"
+                          },
+                          "bool"
+                        ]
+                      }
+                    ]
+                  },
+                  1,
+                  0
+                ]
+              }
+            },
+            "bp02SeptemberNonnegative": {
+              "$sum": {
+                "$cond": [
+                  {
+                    "$and": [
+                      {
+                        "$gt": [
+                          "$creditLimit",
+                          0
+                        ]
+                      },
+                      {
+                        "$gte": [
+                          {
+                            "$arrayElemAt": [
+                              "$monthlyHistory.billAmount",
+                              5
+                            ]
+                          },
+                          0
+                        ]
+                      },
+                      {
+                        "$eq": [
+                          {
+                            "$type": "$defaultNextMonth"
+                          },
+                          "bool"
+                        ]
+                      }
+                    ]
+                  },
+                  1,
+                  0
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "duplicateIdGroups": [
+        {
+          "$group": {
+            "_id": "$clientId",
+            "count": {
+              "$sum": 1
+            }
+          }
+        },
+        {
+          "$match": {
+            "count": {
+              "$gt": 1
+            }
+          }
+        },
+        {
+          "$count": "duplicateGroups"
+        }
+      ],
+      "monthlyCounts": [
+        {
+          "$unwind": "$monthlyHistory"
+        },
+        {
+          "$group": {
+            "_id": "$monthlyHistory.month",
+            "count": {
+              "$sum": 1
+            }
+          }
+        },
+        {
+          "$sort": {
+            "_id": 1
+          }
+        }
+      ],
+      "education": [
+        {
+          "$group": {
+            "_id": {
+              "label": "$customer.education",
+              "sourceCode": "$customer.educationCode"
+            },
+            "count": {
+              "$sum": 1
+            }
+          }
+        },
+        {
+          "$sort": {
+            "_id.sourceCode": 1
+          }
+        }
+      ],
+      "marital": [
+        {
+          "$group": {
+            "_id": {
+              "label": "$customer.maritalStatus",
+              "sourceCode": "$customer.maritalStatusCode"
+            },
+            "count": {
+              "$sum": 1
+            }
+          }
+        },
+        {
+          "$sort": {
+            "_id.sourceCode": 1
+          }
+        }
+      ]
+    }
+  }
+]

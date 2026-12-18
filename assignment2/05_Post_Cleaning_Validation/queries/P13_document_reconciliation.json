@@ -1,0 +1,242 @@
+[
+  {
+    "$project": {
+      "_id": 1,
+      "clientId": "$ID",
+      "customer": {
+        "age": "$AGE",
+        "gender": "$SEX",
+        "education": {
+          "$switch": {
+            "branches": [
+              {
+                "case": {
+                  "$eq": [
+                    "$EDUCATION",
+                    1
+                  ]
+                },
+                "then": "graduate_school"
+              },
+              {
+                "case": {
+                  "$eq": [
+                    "$EDUCATION",
+                    2
+                  ]
+                },
+                "then": "university"
+              },
+              {
+                "case": {
+                  "$eq": [
+                    "$EDUCATION",
+                    3
+                  ]
+                },
+                "then": "high_school"
+              },
+              {
+                "case": {
+                  "$eq": [
+                    "$EDUCATION",
+                    4
+                  ]
+                },
+                "then": "other"
+              }
+            ],
+            "default": "unknown"
+          }
+        },
+        "educationCode": "$EDUCATION",
+        "maritalStatus": {
+          "$switch": {
+            "branches": [
+              {
+                "case": {
+                  "$eq": [
+                    "$MARRIAGE",
+                    1
+                  ]
+                },
+                "then": "married"
+              },
+              {
+                "case": {
+                  "$eq": [
+                    "$MARRIAGE",
+                    2
+                  ]
+                },
+                "then": "single"
+              },
+              {
+                "case": {
+                  "$eq": [
+                    "$MARRIAGE",
+                    3
+                  ]
+                },
+                "then": "other"
+              }
+            ],
+            "default": "unknown"
+          }
+        },
+        "maritalStatusCode": "$MARRIAGE"
+      },
+      "creditLimit": "$LIMIT_BAL",
+      "currency": {
+        "$literal": "TWD"
+      },
+      "monthlyHistory": [
+        {
+          "month": {
+            "$literal": "2005-04"
+          },
+          "repaymentStatus": "$PAY_6",
+          "billAmount": "$BILL_AMT6",
+          "paymentAmount": "$PAY_AMT6"
+        },
+        {
+          "month": {
+            "$literal": "2005-05"
+          },
+          "repaymentStatus": "$PAY_5",
+          "billAmount": "$BILL_AMT5",
+          "paymentAmount": "$PAY_AMT5"
+        },
+        {
+          "month": {
+            "$literal": "2005-06"
+          },
+          "repaymentStatus": "$PAY_4",
+          "billAmount": "$BILL_AMT4",
+          "paymentAmount": "$PAY_AMT4"
+        },
+        {
+          "month": {
+            "$literal": "2005-07"
+          },
+          "repaymentStatus": "$PAY_3",
+          "billAmount": "$BILL_AMT3",
+          "paymentAmount": "$PAY_AMT3"
+        },
+        {
+          "month": {
+            "$literal": "2005-08"
+          },
+          "repaymentStatus": "$PAY_2",
+          "billAmount": "$BILL_AMT2",
+          "paymentAmount": "$PAY_AMT2"
+        },
+        {
+          "month": {
+            "$literal": "2005-09"
+          },
+          "repaymentStatus": "$PAY_0",
+          "billAmount": "$BILL_AMT1",
+          "paymentAmount": "$PAY_AMT1"
+        }
+      ],
+      "defaultNextMonth": {
+        "$eq": [
+          {
+            "$getField": {
+              "field": {
+                "$literal": "default.payment.next.month"
+              },
+              "input": "$$ROOT"
+            }
+          },
+          1
+        ]
+      }
+    }
+  },
+  {
+    "$replaceWith": {
+      "expected": "$$ROOT"
+    }
+  },
+  {
+    "$lookup": {
+      "from": "credit_clients_cleaned",
+      "localField": "expected._id",
+      "foreignField": "_id",
+      "as": "actual"
+    }
+  },
+  {
+    "$group": {
+      "_id": null,
+      "rawCompared": {
+        "$sum": 1
+      },
+      "missingMatch": {
+        "$sum": {
+          "$cond": [
+            {
+              "$eq": [
+                {
+                  "$size": "$actual"
+                },
+                0
+              ]
+            },
+            1,
+            0
+          ]
+        }
+      },
+      "multipleMatches": {
+        "$sum": {
+          "$cond": [
+            {
+              "$gt": [
+                {
+                  "$size": "$actual"
+                },
+                1
+              ]
+            },
+            1,
+            0
+          ]
+        }
+      },
+      "exactDocumentMatches": {
+        "$sum": {
+          "$cond": [
+            {
+              "$and": [
+                {
+                  "$eq": [
+                    {
+                      "$size": "$actual"
+                    },
+                    1
+                  ]
+                },
+                {
+                  "$eq": [
+                    "$expected",
+                    {
+                      "$arrayElemAt": [
+                        "$actual",
+                        0
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            1,
+            0
+          ]
+        }
+      }
+    }
+  }
+]

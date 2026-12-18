@@ -1,0 +1,13 @@
+{
+  "documents": [
+    {
+      "_id": null,
+      "rawCompared": 30000,
+      "missingMatch": 0,
+      "multipleMatches": 0,
+      "exactDocumentMatches": 30000
+    }
+  ],
+  "count": 1,
+  "appliedLimits": []
+}

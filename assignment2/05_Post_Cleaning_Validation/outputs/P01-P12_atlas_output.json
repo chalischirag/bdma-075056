@@ -1,0 +1,146 @@
+{
+  "documents": [
+    {
+      "summary": [
+        {
+          "_id": null,
+          "total": 30000,
+          "idMismatch": 0,
+          "invalidClientId": 0,
+          "invalidAge": 0,
+          "invalidGender": 0,
+          "unknownEducation": 345,
+          "unknownMaritalStatus": 54,
+          "invalidEducationLabel": 0,
+          "invalidMaritalStatusLabel": 0,
+          "invalidCurrency": 0,
+          "invalidLimit": 0,
+          "invalidHistoryLength": 0,
+          "invalidMonths": 0,
+          "invalidMonthlyValues": 0,
+          "embeddedRecords": 180000,
+          "negativeBillClients": 1930,
+          "overLimitBillClients": 3931,
+          "negativePaymentClients": 0,
+          "retainedAmbiguousStatusClients": 25939,
+          "invalidDefaultType": 0,
+          "defaulted": 6636,
+          "nonDefaulted": 23364,
+          "bp01Coverage": 30000,
+          "bp02Coverage": 30000,
+          "bp02SeptemberNonnegative": 29410
+        }
+      ],
+      "duplicateIdGroups": [],
+      "monthlyCounts": [
+        {
+          "_id": "2005-04",
+          "count": 30000
+        },
+        {
+          "_id": "2005-05",
+          "count": 30000
+        },
+        {
+          "_id": "2005-06",
+          "count": 30000
+        },
+        {
+          "_id": "2005-07",
+          "count": 30000
+        },
+        {
+          "_id": "2005-08",
+          "count": 30000
+        },
+        {
+          "_id": "2005-09",
+          "count": 30000
+        }
+      ],
+      "education": [
+        {
+          "_id": {
+            "label": "unknown",
+            "sourceCode": 0
+          },
+          "count": 14
+        },
+        {
+          "_id": {
+            "label": "graduate_school",
+            "sourceCode": 1
+          },
+          "count": 10585
+        },
+        {
+          "_id": {
+            "label": "university",
+            "sourceCode": 2
+          },
+          "count": 14030
+        },
+        {
+          "_id": {
+            "label": "high_school",
+            "sourceCode": 3
+          },
+          "count": 4917
+        },
+        {
+          "_id": {
+            "label": "other",
+            "sourceCode": 4
+          },
+          "count": 123
+        },
+        {
+          "_id": {
+            "label": "unknown",
+            "sourceCode": 5
+          },
+          "count": 280
+        },
+        {
+          "_id": {
+            "label": "unknown",
+            "sourceCode": 6
+          },
+          "count": 51
+        }
+      ],
+      "marital": [
+        {
+          "_id": {
+            "label": "unknown",
+            "sourceCode": 0
+          },
+          "count": 54
+        },
+        {
+          "_id": {
+            "label": "married",
+            "sourceCode": 1
+          },
+          "count": 13659
+        },
+        {
+          "_id": {
+            "label": "single",
+            "sourceCode": 2
+          },
+          "count": 15964
+        },
+        {
+          "_id": {
+            "label": "other",
+            "sourceCode": 3
+          },
+          "count": 323
+        }
+      ]
+    }
+  ],
+  "count": 1,
+  "appliedLimits": []
+}

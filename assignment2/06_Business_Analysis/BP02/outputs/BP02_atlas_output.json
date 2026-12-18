@@ -1,0 +1,661 @@
+{
+  "documents": [
+    {
+      "overall": [
+        {
+          "_id": null,
+          "clients": 30000,
+          "defaults": 6636,
+          "eligibleUtilisationClients": 29410,
+          "positiveBilledAmount": 1537381257,
+          "positiveBilledAmountOfDefaulters": 321953609,
+          "netBilledAmount": 1536699927,
+          "totalCreditLimit": {
+            "$numberLong": "5024529680"
+          },
+          "meanUtilisation": 43.24,
+          "nonDefaults": 23364,
+          "defaultRate": 22.12
+        }
+      ],
+      "byUtilisation": [
+        {
+          "_id": {
+            "order": 0,
+            "label": "Negative statement (credit)"
+          },
+          "clients": 590,
+          "defaults": 109,
+          "eligibleUtilisationClients": 0,
+          "positiveBilledAmount": 0,
+          "positiveBilledAmountOfDefaulters": 0,
+          "netBilledAmount": -681330,
+          "totalCreditLimit": 129210000,
+          "meanUtilisation": null,
+          "nonDefaults": 481,
+          "defaultRate": 18.47
+        },
+        {
+          "_id": {
+            "order": 1,
+            "label": "0%"
+          },
+          "clients": 2008,
+          "defaults": 534,
+          "eligibleUtilisationClients": 2008,
+          "positiveBilledAmount": 0,
+          "positiveBilledAmountOfDefaulters": 0,
+          "netBilledAmount": 0,
+          "totalCreditLimit": 415810000,
+          "meanUtilisation": 0,
+          "nonDefaults": 1474,
+          "defaultRate": 26.59
+        },
+        {
+          "_id": {
+            "order": 2,
+            "label": ">0–30%"
+          },
+          "clients": 12195,
+          "defaults": 2065,
+          "eligibleUtilisationClients": 12195,
+          "positiveBilledAmount": 171943465,
+          "positiveBilledAmountOfDefaulters": 17960644,
+          "netBilledAmount": 171943465,
+          "totalCreditLimit": {
+            "$numberLong": "2639766000"
+          },
+          "meanUtilisation": 7.47,
+          "nonDefaults": 10130,
+          "defaultRate": 16.93
+        },
+        {
+          "_id": {
+            "order": 3,
+            "label": ">30–60%"
+          },
+          "clients": 4306,
+          "defaults": 999,
+          "eligibleUtilisationClients": 4306,
+          "positiveBilledAmount": 279977254,
+          "positiveBilledAmountOfDefaulters": 44803438,
+          "netBilledAmount": 279977254,
+          "totalCreditLimit": 623150000,
+          "meanUtilisation": 45.14,
+          "nonDefaults": 3307,
+          "defaultRate": 23.2
+        },
+        {
+          "_id": {
+            "order": 4,
+            "label": ">60–100%"
+          },
+          "clients": 8786,
+          "defaults": 2293,
+          "eligibleUtilisationClients": 8786,
+          "positiveBilledAmount": 828910022,
+          "positiveBilledAmountOfDefaulters": 184443570,
+          "netBilledAmount": 828910022,
+          "totalCreditLimit": 985760000,
+          "meanUtilisation": 85.02,
+          "nonDefaults": 6493,
+          "defaultRate": 26.1
+        },
+        {
+          "_id": {
+            "order": 5,
+            "label": ">100%"
+          },
+          "clients": 2115,
+          "defaults": 636,
+          "eligibleUtilisationClients": 2115,
+          "positiveBilledAmount": 256550516,
+          "positiveBilledAmountOfDefaulters": 74745957,
+          "netBilledAmount": 256550516,
+          "totalCreditLimit": 230833680,
+          "meanUtilisation": 113.15,
+          "nonDefaults": 1479,
+          "defaultRate": 30.07
+        }
+      ],
+      "byCreditLimit": [
+        {
+          "_id": {
+            "order": 0,
+            "label": "<50,000"
+          },
+          "clients": 4311,
+          "defaults": 1555,
+          "eligibleUtilisationClients": 4264,
+          "positiveBilledAmount": 65459863,
+          "positiveBilledAmountOfDefaulters": 23287621,
+          "netBilledAmount": 65434390,
+          "totalCreditLimit": 101982000,
+          "meanUtilisation": 65,
+          "nonDefaults": 2756,
+          "defaultRate": 36.07
+        },
+        {
+          "_id": {
+            "order": 1,
+            "label": "50,000–99,999"
+          },
+          "clients": 7139,
+          "defaults": 1857,
+          "eligibleUtilisationClients": 7075,
+          "positiveBilledAmount": 266084042,
+          "positiveBilledAmountOfDefaulters": 70643110,
+          "netBilledAmount": 266015713,
+          "totalCreditLimit": 452870000,
+          "meanUtilisation": 60.39,
+          "nonDefaults": 5282,
+          "defaultRate": 26.01
+        },
+        {
+          "_id": {
+            "order": 2,
+            "label": "100,000–199,999"
+          },
+          "clients": 7400,
+          "defaults": 1537,
+          "eligibleUtilisationClients": 7259,
+          "positiveBilledAmount": 410645737,
+          "positiveBilledAmountOfDefaulters": 89438295,
+          "netBilledAmount": 410571449,
+          "totalCreditLimit": 1046820000,
+          "meanUtilisation": 41.34,
+          "nonDefaults": 5863,
+          "defaultRate": 20.77
+        },
+        {
+          "_id": {
+            "order": 3,
+            "label": "200,000–499,999"
+          },
+          "clients": 10222,
+          "defaults": 1583,
+          "eligibleUtilisationClients": 9905,
+          "positiveBilledAmount": 697063412,
+          "positiveBilledAmountOfDefaulters": 123898958,
+          "netBilledAmount": 696557198,
+          "totalCreditLimit": {
+            "$numberLong": "2938587680"
+          },
+          "meanUtilisation": 25.12,
+          "nonDefaults": 8639,
+          "defaultRate": 15.49
+        },
+        {
+          "_id": {
+            "order": 4,
+            "label": "500,000+"
+          },
+          "clients": 928,
+          "defaults": 104,
+          "eligibleUtilisationClients": 907,
+          "positiveBilledAmount": 98128203,
+          "positiveBilledAmountOfDefaulters": 14685625,
+          "netBilledAmount": 98121177,
+          "totalCreditLimit": 484270000,
+          "meanUtilisation": 20.4,
+          "nonDefaults": 824,
+          "defaultRate": 11.21
+        }
+      ],
+      "utilisationByLimit": [
+        {
+          "_id": {
+            "limit": {
+              "order": 0,
+              "label": "<50,000"
+            },
+            "utilisation": {
+              "order": 0,
+              "label": "Negative statement (credit)"
+            }
+          },
+          "clients": 47,
+          "defaults": 10,
+          "defaultRate": 21.28
+        },
+        {
+          "_id": {
+            "limit": {
+              "order": 0,
+              "label": "<50,000"
+            },
+            "utilisation": {
+              "order": 1,
+              "label": "0%"
+            }
+          },
+          "clients": 134,
+          "defaults": 37,
+          "defaultRate": 27.61
+        },
+        {
+          "_id": {
+            "limit": {
+              "order": 0,
+              "label": "<50,000"
+            },
+            "utilisation": {
+              "order": 2,
+              "label": ">0–30%"
+            }
+          },
+          "clients": 794,
+          "defaults": 298,
+          "defaultRate": 37.53
+        },
+        {
+          "_id": {
+            "limit": {
+              "order": 0,
+              "label": "<50,000"
+            },
+            "utilisation": {
+              "order": 3,
+              "label": ">30–60%"
+            }
+          },
+          "clients": 726,
+          "defaults": 297,
+          "defaultRate": 40.91
+        },
+        {
+          "_id": {
+            "limit": {
+              "order": 0,
+              "label": "<50,000"
+            },
+            "utilisation": {
+              "order": 4,
+              "label": ">60–100%"
+            }
+          },
+          "clients": 2217,
+          "defaults": 775,
+          "defaultRate": 34.96
+        },
+        {
+          "_id": {
+            "limit": {
+              "order": 0,
+              "label": "<50,000"
+            },
+            "utilisation": {
+              "order": 5,
+              "label": ">100%"
+            }
+          },
+          "clients": 393,
+          "defaults": 138,
+          "defaultRate": 35.11
+        },
+        {
+          "_id": {
+            "limit": {
+              "order": 1,
+              "label": "50,000–99,999"
+            },
+            "utilisation": {
+              "order": 0,
+              "label": "Negative statement (credit)"
+            }
+          },
+          "clients": 64,
+          "defaults": 14,
+          "defaultRate": 21.88
+        },
+        {
+          "_id": {
+            "limit": {
+              "order": 1,
+              "label": "50,000–99,999"
+            },
+            "utilisation": {
+              "order": 1,
+              "label": "0%"
+            }
+          },
+          "clients": 255,
+          "defaults": 54,
+          "defaultRate": 21.18
+        },
+        {
+          "_id": {
+            "limit": {
+              "order": 1,
+              "label": "50,000–99,999"
+            },
+            "utilisation": {
+              "order": 2,
+              "label": ">0–30%"
+            }
+          },
+          "clients": 1783,
+          "defaults": 444,
+          "defaultRate": 24.9
+        },
+        {
+          "_id": {
+            "limit": {
+              "order": 1,
+              "label": "50,000–99,999"
+            },
+            "utilisation": {
+              "order": 3,
+              "label": ">30–60%"
+            }
+          },
+          "clients": 1238,
+          "defaults": 325,
+          "defaultRate": 26.25
+        },
+        {
+          "_id": {
+            "limit": {
+              "order": 1,
+              "label": "50,000–99,999"
+            },
+            "utilisation": {
+              "order": 4,
+              "label": ">60–100%"
+            }
+          },
+          "clients": 2926,
+          "defaults": 754,
+          "defaultRate": 25.77
+        },
+        {
+          "_id": {
+            "limit": {
+              "order": 1,
+              "label": "50,000–99,999"
+            },
+            "utilisation": {
+              "order": 5,
+              "label": ">100%"
+            }
+          },
+          "clients": 873,
+          "defaults": 266,
+          "defaultRate": 30.47
+        },
+        {
+          "_id": {
+            "limit": {
+              "order": 2,
+              "label": "100,000–199,999"
+            },
+            "utilisation": {
+              "order": 0,
+              "label": "Negative statement (credit)"
+            }
+          },
+          "clients": 141,
+          "defaults": 26,
+          "defaultRate": 18.44
+        },
+        {
+          "_id": {
+            "limit": {
+              "order": 2,
+              "label": "100,000–199,999"
+            },
+            "utilisation": {
+              "order": 1,
+              "label": "0%"
+            }
+          },
+          "clients": 555,
+          "defaults": 131,
+          "defaultRate": 23.6
+        },
+        {
+          "_id": {
+            "limit": {
+              "order": 2,
+              "label": "100,000–199,999"
+            },
+            "utilisation": {
+              "order": 2,
+              "label": ">0–30%"
+            }
+          },
+          "clients": 3076,
+          "defaults": 563,
+          "defaultRate": 18.3
+        },
+        {
+          "_id": {
+            "limit": {
+              "order": 2,
+              "label": "100,000–199,999"
+            },
+            "utilisation": {
+              "order": 3,
+              "label": ">30–60%"
+            }
+          },
+          "clients": 1105,
+          "defaults": 237,
+          "defaultRate": 21.45
+        },
+        {
+          "_id": {
+            "limit": {
+              "order": 2,
+              "label": "100,000–199,999"
+            },
+            "utilisation": {
+              "order": 4,
+              "label": ">60–100%"
+            }
+          },
+          "clients": 2007,
+          "defaults": 445,
+          "defaultRate": 22.17
+        },
+        {
+          "_id": {
+            "limit": {
+              "order": 2,
+              "label": "100,000–199,999"
+            },
+            "utilisation": {
+              "order": 5,
+              "label": ">100%"
+            }
+          },
+          "clients": 516,
+          "defaults": 135,
+          "defaultRate": 26.16
+        },
+        {
+          "_id": {
+            "limit": {
+              "order": 3,
+              "label": "200,000–499,999"
+            },
+            "utilisation": {
+              "order": 0,
+              "label": "Negative statement (credit)"
+            }
+          },
+          "clients": 317,
+          "defaults": 55,
+          "defaultRate": 17.35
+        },
+        {
+          "_id": {
+            "limit": {
+              "order": 3,
+              "label": "200,000–499,999"
+            },
+            "utilisation": {
+              "order": 1,
+              "label": "0%"
+            }
+          },
+          "clients": 1012,
+          "defaults": 288,
+          "defaultRate": 28.46
+        },
+        {
+          "_id": {
+            "limit": {
+              "order": 3,
+              "label": "200,000–499,999"
+            },
+            "utilisation": {
+              "order": 2,
+              "label": ">0–30%"
+            }
+          },
+          "clients": 5910,
+          "defaults": 715,
+          "defaultRate": 12.1
+        },
+        {
+          "_id": {
+            "limit": {
+              "order": 3,
+              "label": "200,000–499,999"
+            },
+            "utilisation": {
+              "order": 3,
+              "label": ">30–60%"
+            }
+          },
+          "clients": 1131,
+          "defaults": 135,
+          "defaultRate": 11.94
+        },
+        {
+          "_id": {
+            "limit": {
+              "order": 3,
+              "label": "200,000–499,999"
+            },
+            "utilisation": {
+              "order": 4,
+              "label": ">60–100%"
+            }
+          },
+          "clients": 1537,
+          "defaults": 301,
+          "defaultRate": 19.58
+        },
+        {
+          "_id": {
+            "limit": {
+              "order": 3,
+              "label": "200,000–499,999"
+            },
+            "utilisation": {
+              "order": 5,
+              "label": ">100%"
+            }
+          },
+          "clients": 315,
+          "defaults": 89,
+          "defaultRate": 28.25
+        },
+        {
+          "_id": {
+            "limit": {
+              "order": 4,
+              "label": "500,000+"
+            },
+            "utilisation": {
+              "order": 0,
+              "label": "Negative statement (credit)"
+            }
+          },
+          "clients": 21,
+          "defaults": 4,
+          "defaultRate": 19.05
+        },
+        {
+          "_id": {
+            "limit": {
+              "order": 4,
+              "label": "500,000+"
+            },
+            "utilisation": {
+              "order": 1,
+              "label": "0%"
+            }
+          },
+          "clients": 52,
+          "defaults": 24,
+          "defaultRate": 46.15
+        },
+        {
+          "_id": {
+            "limit": {
+              "order": 4,
+              "label": "500,000+"
+            },
+            "utilisation": {
+              "order": 2,
+              "label": ">0–30%"
+            }
+          },
+          "clients": 632,
+          "defaults": 45,
+          "defaultRate": 7.12
+        },
+        {
+          "_id": {
+            "limit": {
+              "order": 4,
+              "label": "500,000+"
+            },
+            "utilisation": {
+              "order": 3,
+              "label": ">30–60%"
+            }
+          },
+          "clients": 106,
+          "defaults": 5,
+          "defaultRate": 4.72
+        },
+        {
+          "_id": {
+            "limit": {
+              "order": 4,
+              "label": "500,000+"
+            },
+            "utilisation": {
+              "order": 4,
+              "label": ">60–100%"
+            }
+          },
+          "clients": 99,
+          "defaults": 18,
+          "defaultRate": 18.18
+        },
+        {
+          "_id": {
+            "limit": {
+              "order": 4,
+              "label": "500,000+"
+            },
+            "utilisation": {
+              "order": 5,
+              "label": ">100%"
+            }
+          },
+          "clients": 18,
+          "defaults": 8,
+          "defaultRate": 44.44
+        }
+      ]
+    }
+  ],
+  "count": 1,
+  "appliedLimits": []
+}

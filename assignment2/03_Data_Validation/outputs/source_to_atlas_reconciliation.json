@@ -1,0 +1,184 @@
+{
+  "sourceSHA256": "a0f0ab49d6326671d6cd83be5c88dcf18007025fe9a53ecd699119c871176ca1",
+  "rows": 30000,
+  "columnChecks": [
+    {
+      "field": "ID",
+      "csvSum": 450015000,
+      "atlasSum": 450015000,
+      "matches": true
+    },
+    {
+      "field": "LIMIT_BAL",
+      "csvSum": 5024529680,
+      "atlasSum": 5024529680,
+      "matches": true
+    },
+    {
+      "field": "SEX",
+      "csvSum": 48112,
+      "atlasSum": 48112,
+      "matches": true
+    },
+    {
+      "field": "EDUCATION",
+      "csvSum": 55594,
+      "atlasSum": 55594,
+      "matches": true
+    },
+    {
+      "field": "MARRIAGE",
+      "csvSum": 46556,
+      "atlasSum": 46556,
+      "matches": true
+    },
+    {
+      "field": "AGE",
+      "csvSum": 1064565,
+      "atlasSum": 1064565,
+      "matches": true
+    },
+    {
+      "field": "PAY_0",
+      "csvSum": -501,
+      "atlasSum": -501,
+      "matches": true
+    },
+    {
+      "field": "PAY_2",
+      "csvSum": -4013,
+      "atlasSum": -4013,
+      "matches": true
+    },
+    {
+      "field": "PAY_3",
+      "csvSum": -4986,
+      "atlasSum": -4986,
+      "matches": true
+    },
+    {
+      "field": "PAY_4",
+      "csvSum": -6620,
+      "atlasSum": -6620,
+      "matches": true
+    },
+    {
+      "field": "PAY_5",
+      "csvSum": -7986,
+      "atlasSum": -7986,
+      "matches": true
+    },
+    {
+      "field": "PAY_6",
+      "csvSum": -8733,
+      "atlasSum": -8733,
+      "matches": true
+    },
+    {
+      "field": "BILL_AMT1",
+      "csvSum": 1536699927,
+      "atlasSum": 1536699927,
+      "matches": true
+    },
+    {
+      "field": "BILL_AMT2",
+      "csvSum": 1475372255,
+      "atlasSum": 1475372255,
+      "matches": true
+    },
+    {
+      "field": "BILL_AMT3",
+      "csvSum": 1410394644,
+      "atlasSum": 1410394644,
+      "matches": true
+    },
+    {
+      "field": "BILL_AMT4",
+      "csvSum": 1297888469,
+      "atlasSum": 1297888469,
+      "matches": true
+    },
+    {
+      "field": "BILL_AMT5",
+      "csvSum": 1209342029,
+      "atlasSum": 1209342029,
+      "matches": true
+    },
+    {
+      "field": "BILL_AMT6",
+      "csvSum": 1166152812,
+      "atlasSum": 1166152812,
+      "matches": true
+    },
+    {
+      "field": "PAY_AMT1",
+      "csvSum": 169907415,
+      "atlasSum": 169907415,
+      "matches": true
+    },
+    {
+      "field": "PAY_AMT2",
+      "csvSum": 177634905,
+      "atlasSum": 177634905,
+      "matches": true
+    },
+    {
+      "field": "PAY_AMT3",
+      "csvSum": 156770445,
+      "atlasSum": 156770445,
+      "matches": true
+    },
+    {
+      "field": "PAY_AMT4",
+      "csvSum": 144782306,
+      "atlasSum": 144782306,
+      "matches": true
+    },
+    {
+      "field": "PAY_AMT5",
+      "csvSum": 143981629,
+      "atlasSum": 143981629,
+      "matches": true
+    },
+    {
+      "field": "PAY_AMT6",
+      "csvSum": 156465077,
+      "atlasSum": 156465077,
+      "matches": true
+    },
+    {
+      "field": "default.payment.next.month",
+      "csvSum": 6636,
+      "atlasSum": 6636,
+      "matches": true
+    }
+  ],
+  "all25Match": true,
+  "columnIndexMapping": [
+    "ID",
+    "LIMIT_BAL",
+    "SEX",
+    "EDUCATION",
+    "MARRIAGE",
+    "AGE",
+    "PAY_0",
+    "PAY_2",
+    "PAY_3",
+    "PAY_4",
+    "PAY_5",
+    "PAY_6",
+    "BILL_AMT1",
+    "BILL_AMT2",
+    "BILL_AMT3",
+    "BILL_AMT4",
+    "BILL_AMT5",
+    "BILL_AMT6",
+    "PAY_AMT1",
+    "PAY_AMT2",
+    "PAY_AMT3",
+    "PAY_AMT4",
+    "PAY_AMT5",
+    "PAY_AMT6",
+    "default.payment.next.month"
+  ]
+}

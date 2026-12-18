@@ -1,0 +1,156 @@
+{
+  "documents": [
+    {
+      "summary": [
+        {
+          "_id": null,
+          "total": 30000,
+          "minId": 1,
+          "maxId": 30000,
+          "idMismatch": 0,
+          "missingAnyField": 0,
+          "nonNumericAnyField": 0,
+          "invalidAge": 0,
+          "minAge": 21,
+          "maxAge": 79,
+          "invalidGender": 0,
+          "undocumentedEducation": 345,
+          "undocumentedMaritalStatus": 54,
+          "undocumentedEither": 399,
+          "invalidCreditLimit": 0,
+          "minCreditLimit": 10000,
+          "maxCreditLimit": 1000000,
+          "negativeBillClients": 1930,
+          "overLimitBillClients": 3931,
+          "negativePaymentClients": 0,
+          "invalidDefaultStatus": 0,
+          "defaulted": 6636,
+          "nonDefaulted": 23364,
+          "incompleteHistory": 0,
+          "repaymentOutsideObservedDomain": 0,
+          "undocumentedRepaymentCodeClients": 25939,
+          "bp01Coverage": 30000,
+          "bp02Coverage": 30000,
+          "bp02SeptemberNonnegative": 29410
+        }
+      ],
+      "duplicateIdGroups": [],
+      "gender": [
+        {
+          "_id": 1,
+          "count": 11888
+        },
+        {
+          "_id": 2,
+          "count": 18112
+        }
+      ],
+      "education": [
+        {
+          "_id": 0,
+          "count": 14
+        },
+        {
+          "_id": 1,
+          "count": 10585
+        },
+        {
+          "_id": 2,
+          "count": 14030
+        },
+        {
+          "_id": 3,
+          "count": 4917
+        },
+        {
+          "_id": 4,
+          "count": 123
+        },
+        {
+          "_id": 5,
+          "count": 280
+        },
+        {
+          "_id": 6,
+          "count": 51
+        }
+      ],
+      "maritalStatus": [
+        {
+          "_id": 0,
+          "count": 54
+        },
+        {
+          "_id": 1,
+          "count": 13659
+        },
+        {
+          "_id": 2,
+          "count": 15964
+        },
+        {
+          "_id": 3,
+          "count": 323
+        }
+      ],
+      "defaultStatus": [
+        {
+          "_id": 0,
+          "count": 23364
+        },
+        {
+          "_id": 1,
+          "count": 6636
+        }
+      ],
+      "repaymentCodes": [
+        {
+          "_id": -2,
+          "count": 24415
+        },
+        {
+          "_id": -1,
+          "count": 34640
+        },
+        {
+          "_id": 0,
+          "count": 95919
+        },
+        {
+          "_id": 1,
+          "count": 3722
+        },
+        {
+          "_id": 2,
+          "count": 18964
+        },
+        {
+          "_id": 3,
+          "count": 1430
+        },
+        {
+          "_id": 4,
+          "count": 453
+        },
+        {
+          "_id": 5,
+          "count": 137
+        },
+        {
+          "_id": 6,
+          "count": 74
+        },
+        {
+          "_id": 7,
+          "count": 218
+        },
+        {
+          "_id": 8,
+          "count": 28
+        }
+      ]
+    }
+  ],
+  "count": 1,
+  "appliedLimits": []
+}

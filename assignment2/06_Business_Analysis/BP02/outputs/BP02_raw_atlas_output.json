@@ -1,0 +1,18 @@
+{
+  "documents": [
+    {
+      "_id": null,
+      "clients": 30000,
+      "defaults": 6636,
+      "netSeptemberBill": 1536699927,
+      "positiveSeptemberBill": 1537381257,
+      "positiveSeptemberBillOfDefaulters": 321953609,
+      "creditLimit": {
+        "$numberLong": "5024529680"
+      },
+      "negativeSeptemberClients": 590
+    }
+  ],
+  "count": 1,
+  "appliedLimits": []
+}

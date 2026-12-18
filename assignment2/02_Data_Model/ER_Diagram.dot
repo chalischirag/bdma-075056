@@ -1,0 +1,10 @@
+digraph {
+ graph [bgcolor="white",rankdir=LR,pad="0.25",nodesep="0.5",fontname="DejaVu Sans",label="Embedded document model | credit_clients_cleaned",labelloc=t,fontsize=18];
+ node [shape=record,style="rounded,filled",fillcolor="#edf5f3",color="#285c56",fontname="DejaVu Sans",fontsize=12,margin="0.15,0.1"];
+ edge [color="#285c56",fontname="DejaVu Sans",fontsize=11];
+ c [label="{Client document|_id / clientId (unique)\lcreditLimit (TWD)\lcurrency\ldefaultNextMonth\l}"];
+ p [label="{customer (embedded object)|age, gender\leducation + source code\lmaritalStatus + source code\l}"];
+ h [label="{monthlyHistory[] (embedded array)|month (YYYY-MM)\lrepaymentStatus\lbillAmount (TWD)\lpaymentAmount (TWD)\l}"];
+ c -> p [label="1 : 1"];
+ c -> h [label="1 : 6"];
+}

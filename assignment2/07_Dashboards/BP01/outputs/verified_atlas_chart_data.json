@@ -1,0 +1,169 @@
+{
+  "documents": [
+    {
+      "_id": "frequency_0",
+      "chart": "default_by_delay_frequency",
+      "label": "0 months",
+      "order": 0,
+      "clients": 19931,
+      "defaults": 2334,
+      "rate": 11.71
+    },
+    {
+      "_id": "frequency_1",
+      "chart": "default_by_delay_frequency",
+      "label": "1 months",
+      "order": 1,
+      "clients": 4426,
+      "defaults": 1320,
+      "rate": 29.82
+    },
+    {
+      "_id": "frequency_2",
+      "chart": "default_by_delay_frequency",
+      "label": "2 months",
+      "order": 2,
+      "clients": 1899,
+      "defaults": 736,
+      "rate": 38.76
+    },
+    {
+      "_id": "frequency_3",
+      "chart": "default_by_delay_frequency",
+      "label": "3 months",
+      "order": 3,
+      "clients": 1154,
+      "defaults": 587,
+      "rate": 50.87
+    },
+    {
+      "_id": "frequency_4",
+      "chart": "default_by_delay_frequency",
+      "label": "4 months",
+      "order": 4,
+      "clients": 951,
+      "defaults": 545,
+      "rate": 57.31
+    },
+    {
+      "_id": "frequency_5",
+      "chart": "default_by_delay_frequency",
+      "label": "5 months",
+      "order": 5,
+      "clients": 298,
+      "defaults": 171,
+      "rate": 57.38
+    },
+    {
+      "_id": "frequency_6",
+      "chart": "default_by_delay_frequency",
+      "label": "6 months",
+      "order": 6,
+      "clients": 1341,
+      "defaults": 943,
+      "rate": 70.32
+    },
+    {
+      "_id": "severity_0",
+      "chart": "default_by_september_severity",
+      "label": "No positive delay code",
+      "order": 0,
+      "clients": 23182,
+      "defaults": 3207,
+      "rate": 13.83
+    },
+    {
+      "_id": "severity_1",
+      "chart": "default_by_september_severity",
+      "label": "One month delay",
+      "order": 1,
+      "clients": 3688,
+      "defaults": 1252,
+      "rate": 33.95
+    },
+    {
+      "_id": "severity_2",
+      "chart": "default_by_september_severity",
+      "label": "Two months delay",
+      "order": 2,
+      "clients": 2667,
+      "defaults": 1844,
+      "rate": 69.14
+    },
+    {
+      "_id": "severity_3",
+      "chart": "default_by_september_severity",
+      "label": "Three or more months delay",
+      "order": 3,
+      "clients": 463,
+      "defaults": 333,
+      "rate": 71.92
+    },
+    {
+      "_id": "month_2005-04",
+      "chart": "monthly_positive_delay_rate",
+      "label": "2005-04",
+      "order": 4,
+      "clients": 30000,
+      "delayedClients": 3079,
+      "rate": 10.26
+    },
+    {
+      "_id": "month_2005-05",
+      "chart": "monthly_positive_delay_rate",
+      "label": "2005-05",
+      "order": 5,
+      "clients": 30000,
+      "delayedClients": 2968,
+      "rate": 9.89
+    },
+    {
+      "_id": "month_2005-06",
+      "chart": "monthly_positive_delay_rate",
+      "label": "2005-06",
+      "order": 6,
+      "clients": 30000,
+      "delayedClients": 3510,
+      "rate": 11.7
+    },
+    {
+      "_id": "month_2005-07",
+      "chart": "monthly_positive_delay_rate",
+      "label": "2005-07",
+      "order": 7,
+      "clients": 30000,
+      "delayedClients": 4213,
+      "rate": 14.04
+    },
+    {
+      "_id": "month_2005-08",
+      "chart": "monthly_positive_delay_rate",
+      "label": "2005-08",
+      "order": 8,
+      "clients": 30000,
+      "delayedClients": 4438,
+      "rate": 14.79
+    },
+    {
+      "_id": "month_2005-09",
+      "chart": "monthly_positive_delay_rate",
+      "label": "2005-09",
+      "order": 9,
+      "clients": 30000,
+      "delayedClients": 6818,
+      "rate": 22.73
+    },
+    {
+      "_id": "overall",
+      "chart": "overall",
+      "label": "Portfolio",
+      "order": 0,
+      "clients": 30000,
+      "defaults": 6636,
+      "rate": 22.12,
+      "delayedClients": 10069
+    }
+  ],
+  "count": 18,
+  "appliedLimits": []
+}

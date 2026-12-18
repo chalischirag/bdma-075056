@@ -1,0 +1,73 @@
+{
+  "documents": [
+    {
+      "columnSums": [
+        {
+          "_id": null,
+          "records": 30000,
+          "sum_0": 450015000,
+          "sum_1": {
+            "$numberLong": "5024529680"
+          },
+          "sum_2": 48112,
+          "sum_3": 55594,
+          "sum_4": 46556,
+          "sum_5": 1064565,
+          "sum_6": -501,
+          "sum_7": -4013,
+          "sum_8": -4986,
+          "sum_9": -6620,
+          "sum_10": -7986,
+          "sum_11": -8733,
+          "sum_12": 1536699927,
+          "sum_13": 1475372255,
+          "sum_14": 1410394644,
+          "sum_15": 1297888469,
+          "sum_16": 1209342029,
+          "sum_17": 1166152812,
+          "sum_18": 169907415,
+          "sum_19": 177634905,
+          "sum_20": 156770445,
+          "sum_21": 144782306,
+          "sum_22": 143981629,
+          "sum_23": 156465077,
+          "sum_24": 6636
+        }
+      ],
+      "typeProfiles": [
+        {
+          "_id": {
+            "field_0": "int",
+            "field_1": "int",
+            "field_2": "int",
+            "field_3": "int",
+            "field_4": "int",
+            "field_5": "int",
+            "field_6": "int",
+            "field_7": "int",
+            "field_8": "int",
+            "field_9": "int",
+            "field_10": "int",
+            "field_11": "int",
+            "field_12": "int",
+            "field_13": "int",
+            "field_14": "int",
+            "field_15": "int",
+            "field_16": "int",
+            "field_17": "int",
+            "field_18": "int",
+            "field_19": "int",
+            "field_20": "int",
+            "field_21": "int",
+            "field_22": "int",
+            "field_23": "int",
+            "field_24": "int"
+          },
+          "records": 30000
+        }
+      ]
+    }
+  ],
+  "count": 1,
+  "appliedLimits": []
+}

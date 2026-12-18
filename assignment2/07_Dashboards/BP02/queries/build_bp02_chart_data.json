@@ -1,0 +1,687 @@
+[
+  {
+    "$set": {
+      "septBill": {
+        "$arrayElemAt": [
+          "$monthlyHistory.billAmount",
+          5
+        ]
+      }
+    }
+  },
+  {
+    "$set": {
+      "utilisationPct": {
+        "$multiply": [
+          {
+            "$divide": [
+              "$septBill",
+              "$creditLimit"
+            ]
+          },
+          100
+        ]
+      }
+    }
+  },
+  {
+    "$set": {
+      "utilisationBand": {
+        "$switch": {
+          "branches": [
+            {
+              "case": {
+                "$lt": [
+                  "$septBill",
+                  0
+                ]
+              },
+              "then": {
+                "order": 0,
+                "label": "Negative statement (credit)"
+              }
+            },
+            {
+              "case": {
+                "$eq": [
+                  "$septBill",
+                  0
+                ]
+              },
+              "then": {
+                "order": 1,
+                "label": "0%"
+              }
+            },
+            {
+              "case": {
+                "$lte": [
+                  "$utilisationPct",
+                  30
+                ]
+              },
+              "then": {
+                "order": 2,
+                "label": ">0–30%"
+              }
+            },
+            {
+              "case": {
+                "$lte": [
+                  "$utilisationPct",
+                  60
+                ]
+              },
+              "then": {
+                "order": 3,
+                "label": ">30–60%"
+              }
+            },
+            {
+              "case": {
+                "$lte": [
+                  "$utilisationPct",
+                  100
+                ]
+              },
+              "then": {
+                "order": 4,
+                "label": ">60–100%"
+              }
+            }
+          ],
+          "default": {
+            "order": 5,
+            "label": ">100%"
+          }
+        }
+      },
+      "creditLimitBand": {
+        "$switch": {
+          "branches": [
+            {
+              "case": {
+                "$lt": [
+                  "$creditLimit",
+                  50000
+                ]
+              },
+              "then": {
+                "order": 0,
+                "label": "<50,000"
+              }
+            },
+            {
+              "case": {
+                "$lt": [
+                  "$creditLimit",
+                  100000
+                ]
+              },
+              "then": {
+                "order": 1,
+                "label": "50,000–99,999"
+              }
+            },
+            {
+              "case": {
+                "$lt": [
+                  "$creditLimit",
+                  200000
+                ]
+              },
+              "then": {
+                "order": 2,
+                "label": "100,000–199,999"
+              }
+            },
+            {
+              "case": {
+                "$lt": [
+                  "$creditLimit",
+                  500000
+                ]
+              },
+              "then": {
+                "order": 3,
+                "label": "200,000–499,999"
+              }
+            }
+          ],
+          "default": {
+            "order": 4,
+            "label": "500,000+"
+          }
+        }
+      }
+    }
+  },
+  {
+    "$facet": {
+      "overall": [
+        {
+          "$group": {
+            "_id": null,
+            "clients": {
+              "$sum": 1
+            },
+            "defaults": {
+              "$sum": {
+                "$cond": [
+                  "$defaultNextMonth",
+                  1,
+                  0
+                ]
+              }
+            },
+            "eligibleUtilisationClients": {
+              "$sum": {
+                "$cond": [
+                  {
+                    "$gte": [
+                      "$septBill",
+                      0
+                    ]
+                  },
+                  1,
+                  0
+                ]
+              }
+            },
+            "positiveBilledAmount": {
+              "$sum": {
+                "$max": [
+                  "$septBill",
+                  0
+                ]
+              }
+            },
+            "positiveBilledAmountOfDefaulters": {
+              "$sum": {
+                "$cond": [
+                  "$defaultNextMonth",
+                  {
+                    "$max": [
+                      "$septBill",
+                      0
+                    ]
+                  },
+                  0
+                ]
+              }
+            },
+            "netBilledAmount": {
+              "$sum": "$septBill"
+            },
+            "totalCreditLimit": {
+              "$sum": "$creditLimit"
+            },
+            "meanUtilisation": {
+              "$avg": {
+                "$cond": [
+                  {
+                    "$gte": [
+                      "$septBill",
+                      0
+                    ]
+                  },
+                  "$utilisationPct",
+                  null
+                ]
+              }
+            }
+          }
+        },
+        {
+          "$set": {
+            "nonDefaults": {
+              "$subtract": [
+                "$clients",
+                "$defaults"
+              ]
+            },
+            "defaultRate": {
+              "$round": [
+                {
+                  "$multiply": [
+                    {
+                      "$divide": [
+                        "$defaults",
+                        "$clients"
+                      ]
+                    },
+                    100
+                  ]
+                },
+                2
+              ]
+            },
+            "meanUtilisation": {
+              "$round": [
+                "$meanUtilisation",
+                2
+              ]
+            }
+          }
+        },
+        {
+          "$sort": {
+            "_id.order": 1
+          }
+        }
+      ],
+      "byUtilisation": [
+        {
+          "$group": {
+            "_id": "$utilisationBand",
+            "clients": {
+              "$sum": 1
+            },
+            "defaults": {
+              "$sum": {
+                "$cond": [
+                  "$defaultNextMonth",
+                  1,
+                  0
+                ]
+              }
+            },
+            "eligibleUtilisationClients": {
+              "$sum": {
+                "$cond": [
+                  {
+                    "$gte": [
+                      "$septBill",
+                      0
+                    ]
+                  },
+                  1,
+                  0
+                ]
+              }
+            },
+            "positiveBilledAmount": {
+              "$sum": {
+                "$max": [
+                  "$septBill",
+                  0
+                ]
+              }
+            },
+            "positiveBilledAmountOfDefaulters": {
+              "$sum": {
+                "$cond": [
+                  "$defaultNextMonth",
+                  {
+                    "$max": [
+                      "$septBill",
+                      0
+                    ]
+                  },
+                  0
+                ]
+              }
+            },
+            "netBilledAmount": {
+              "$sum": "$septBill"
+            },
+            "totalCreditLimit": {
+              "$sum": "$creditLimit"
+            },
+            "meanUtilisation": {
+              "$avg": {
+                "$cond": [
+                  {
+                    "$gte": [
+                      "$septBill",
+                      0
+                    ]
+                  },
+                  "$utilisationPct",
+                  null
+                ]
+              }
+            }
+          }
+        },
+        {
+          "$set": {
+            "nonDefaults": {
+              "$subtract": [
+                "$clients",
+                "$defaults"
+              ]
+            },
+            "defaultRate": {
+              "$round": [
+                {
+                  "$multiply": [
+                    {
+                      "$divide": [
+                        "$defaults",
+                        "$clients"
+                      ]
+                    },
+                    100
+                  ]
+                },
+                2
+              ]
+            },
+            "meanUtilisation": {
+              "$round": [
+                "$meanUtilisation",
+                2
+              ]
+            }
+          }
+        },
+        {
+          "$sort": {
+            "_id.order": 1
+          }
+        }
+      ],
+      "byCreditLimit": [
+        {
+          "$group": {
+            "_id": "$creditLimitBand",
+            "clients": {
+              "$sum": 1
+            },
+            "defaults": {
+              "$sum": {
+                "$cond": [
+                  "$defaultNextMonth",
+                  1,
+                  0
+                ]
+              }
+            },
+            "eligibleUtilisationClients": {
+              "$sum": {
+                "$cond": [
+                  {
+                    "$gte": [
+                      "$septBill",
+                      0
+                    ]
+                  },
+                  1,
+                  0
+                ]
+              }
+            },
+            "positiveBilledAmount": {
+              "$sum": {
+                "$max": [
+                  "$septBill",
+                  0
+                ]
+              }
+            },
+            "positiveBilledAmountOfDefaulters": {
+              "$sum": {
+                "$cond": [
+                  "$defaultNextMonth",
+                  {
+                    "$max": [
+                      "$septBill",
+                      0
+                    ]
+                  },
+                  0
+                ]
+              }
+            },
+            "netBilledAmount": {
+              "$sum": "$septBill"
+            },
+            "totalCreditLimit": {
+              "$sum": "$creditLimit"
+            },
+            "meanUtilisation": {
+              "$avg": {
+                "$cond": [
+                  {
+                    "$gte": [
+                      "$septBill",
+                      0
+                    ]
+                  },
+                  "$utilisationPct",
+                  null
+                ]
+              }
+            }
+          }
+        },
+        {
+          "$set": {
+            "nonDefaults": {
+              "$subtract": [
+                "$clients",
+                "$defaults"
+              ]
+            },
+            "defaultRate": {
+              "$round": [
+                {
+                  "$multiply": [
+                    {
+                      "$divide": [
+                        "$defaults",
+                        "$clients"
+                      ]
+                    },
+                    100
+                  ]
+                },
+                2
+              ]
+            },
+            "meanUtilisation": {
+              "$round": [
+                "$meanUtilisation",
+                2
+              ]
+            }
+          }
+        },
+        {
+          "$sort": {
+            "_id.order": 1
+          }
+        }
+      ],
+      "utilisationByLimit": [
+        {
+          "$group": {
+            "_id": {
+              "limit": "$creditLimitBand",
+              "utilisation": "$utilisationBand"
+            },
+            "clients": {
+              "$sum": 1
+            },
+            "defaults": {
+              "$sum": {
+                "$cond": [
+                  "$defaultNextMonth",
+                  1,
+                  0
+                ]
+              }
+            }
+          }
+        },
+        {
+          "$set": {
+            "defaultRate": {
+              "$round": [
+                {
+                  "$multiply": [
+                    {
+                      "$divide": [
+                        "$defaults",
+                        "$clients"
+                      ]
+                    },
+                    100
+                  ]
+                },
+                2
+              ]
+            }
+          }
+        },
+        {
+          "$sort": {
+            "_id.limit.order": 1,
+            "_id.utilisation.order": 1
+          }
+        }
+      ]
+    }
+  },
+  {
+    "$project": {
+      "rows": {
+        "$concatArrays": [
+          {
+            "$map": {
+              "input": "$overall",
+              "as": "x",
+              "in": {
+                "_id": "overall",
+                "chart": "overall",
+                "label": "Portfolio",
+                "order": 0,
+                "clients": "$$x.clients",
+                "defaults": "$$x.defaults",
+                "rate": "$$x.defaultRate",
+                "meanUtilisation": "$$x.meanUtilisation",
+                "eligibleUtilisationClients": "$$x.eligibleUtilisationClients",
+                "positiveBilledAmount": "$$x.positiveBilledAmount",
+                "positiveBilledAmountOfDefaulters": "$$x.positiveBilledAmountOfDefaulters",
+                "positiveBilledAmountOfDefaultersMillions": {
+                  "$round": [
+                    {
+                      "$divide": [
+                        "$$x.positiveBilledAmountOfDefaulters",
+                        1000000
+                      ]
+                    },
+                    2
+                  ]
+                },
+                "totalCreditLimit": "$$x.totalCreditLimit",
+                "totalCreditLimitMillions": {
+                  "$round": [
+                    {
+                      "$divide": [
+                        "$$x.totalCreditLimit",
+                        1000000
+                      ]
+                    },
+                    2
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "$map": {
+              "input": "$byUtilisation",
+              "as": "x",
+              "in": {
+                "_id": {
+                  "$concat": [
+                    "utilisation_",
+                    {
+                      "$toString": "$$x._id.order"
+                    }
+                  ]
+                },
+                "chart": "default_by_utilisation",
+                "label": "$$x._id.label",
+                "order": "$$x._id.order",
+                "clients": "$$x.clients",
+                "defaults": "$$x.defaults",
+                "rate": "$$x.defaultRate",
+                "eligibleUtilisationClients": "$$x.eligibleUtilisationClients",
+                "meanUtilisation": "$$x.meanUtilisation",
+                "positiveBilledAmount": "$$x.positiveBilledAmount",
+                "positiveBilledAmountOfDefaulters": "$$x.positiveBilledAmountOfDefaulters",
+                "positiveBilledAmountOfDefaultersMillions": {
+                  "$round": [
+                    {
+                      "$divide": [
+                        "$$x.positiveBilledAmountOfDefaulters",
+                        1000000
+                      ]
+                    },
+                    2
+                  ]
+                },
+                "totalCreditLimit": "$$x.totalCreditLimit"
+              }
+            }
+          },
+          {
+            "$map": {
+              "input": "$byCreditLimit",
+              "as": "x",
+              "in": {
+                "_id": {
+                  "$concat": [
+                    "limit_",
+                    {
+                      "$toString": "$$x._id.order"
+                    }
+                  ]
+                },
+                "chart": "risk_by_credit_limit",
+                "label": "$$x._id.label",
+                "order": "$$x._id.order",
+                "clients": "$$x.clients",
+                "defaults": "$$x.defaults",
+                "rate": "$$x.defaultRate",
+                "eligibleUtilisationClients": "$$x.eligibleUtilisationClients",
+                "meanUtilisation": "$$x.meanUtilisation",
+                "positiveBilledAmount": "$$x.positiveBilledAmount",
+                "positiveBilledAmountOfDefaulters": "$$x.positiveBilledAmountOfDefaulters",
+                "positiveBilledAmountOfDefaultersMillions": {
+                  "$round": [
+                    {
+                      "$divide": [
+                        "$$x.positiveBilledAmountOfDefaulters",
+                        1000000
+                      ]
+                    },
+                    2
+                  ]
+                },
+                "totalCreditLimit": "$$x.totalCreditLimit"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "$unwind": "$rows"
+  },
+  {
+    "$replaceWith": "$rows"
+  },
+  {
+    "$merge": {
+      "into": "bp02_chart_data",
+      "on": "_id",
+      "whenMatched": "replace",
+      "whenNotMatched": "insert"
+    }
+  }
+]

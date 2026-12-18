@@ -1,0 +1,123 @@
+{
+  "byUtilisation": {
+    "clients": {
+      "sum": 30000,
+      "overall": 30000,
+      "match": true
+    },
+    "defaults": {
+      "sum": 6636,
+      "overall": 6636,
+      "match": true
+    },
+    "positiveBilledAmount": {
+      "sum": 1537381257,
+      "overall": 1537381257,
+      "match": true
+    },
+    "positiveBilledAmountOfDefaulters": {
+      "sum": 321953609,
+      "overall": 321953609,
+      "match": true
+    },
+    "netBilledAmount": {
+      "sum": 1536699927,
+      "overall": 1536699927,
+      "match": true
+    },
+    "totalCreditLimit": {
+      "sum": 5024529680,
+      "overall": 5024529680,
+      "match": true
+    },
+    "eligibleUtilisationClients": {
+      "sum": 29410,
+      "overall": 29410,
+      "match": true
+    }
+  },
+  "byCreditLimit": {
+    "clients": {
+      "sum": 30000,
+      "overall": 30000,
+      "match": true
+    },
+    "defaults": {
+      "sum": 6636,
+      "overall": 6636,
+      "match": true
+    },
+    "positiveBilledAmount": {
+      "sum": 1537381257,
+      "overall": 1537381257,
+      "match": true
+    },
+    "positiveBilledAmountOfDefaulters": {
+      "sum": 321953609,
+      "overall": 321953609,
+      "match": true
+    },
+    "netBilledAmount": {
+      "sum": 1536699927,
+      "overall": 1536699927,
+      "match": true
+    },
+    "totalCreditLimit": {
+      "sum": 5024529680,
+      "overall": 5024529680,
+      "match": true
+    },
+    "eligibleUtilisationClients": {
+      "sum": 29410,
+      "overall": 29410,
+      "match": true
+    }
+  },
+  "crossTab": {
+    "clients": 30000,
+    "defaults": 6636
+  },
+  "rawCleaned": {
+    "clients": {
+      "clean": 30000,
+      "raw": 30000,
+      "match": true
+    },
+    "defaults": {
+      "clean": 6636,
+      "raw": 6636,
+      "match": true
+    },
+    "netBilledAmount": {
+      "clean": 1536699927,
+      "raw": 1536699927,
+      "match": true
+    },
+    "positiveBilledAmount": {
+      "clean": 1537381257,
+      "raw": 1537381257,
+      "match": true
+    },
+    "positiveBilledAmountOfDefaulters": {
+      "clean": 321953609,
+      "raw": 321953609,
+      "match": true
+    },
+    "totalCreditLimit": {
+      "clean": 5024529680,
+      "raw": 5024529680,
+      "match": true
+    }
+  },
+  "highUtilisation": {
+    "clients": 10901,
+    "defaults": 2929,
+    "defaultRate": 26.869094578479043,
+    "positiveBilledAmountOfDefaulters": 259189527,
+    "shareOfPositiveBillsOfDefaulters": 80.50524043046214
+  },
+  "segmentConcentration": {
+    "limit200k499k": 38.48348163725663,
+    "allDefaultedShareOfPositiveBilledAmount": 20.941689482298663
+  }
+}

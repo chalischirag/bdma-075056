@@ -1,0 +1,371 @@
+[
+  {
+    "$set": {
+      "lateMonths": {
+        "$size": {
+          "$filter": {
+            "input": "$monthlyHistory",
+            "as": "m",
+            "cond": {
+              "$gt": [
+                "$$m.repaymentStatus",
+                0
+              ]
+            }
+          }
+        }
+      },
+      "septemberStatus": {
+        "$arrayElemAt": [
+          "$monthlyHistory.repaymentStatus",
+          5
+        ]
+      }
+    }
+  },
+  {
+    "$facet": {
+      "overall": [
+        {
+          "$group": {
+            "_id": null,
+            "clients": {
+              "$sum": 1
+            },
+            "defaults": {
+              "$sum": {
+                "$cond": [
+                  "$defaultNextMonth",
+                  1,
+                  0
+                ]
+              }
+            },
+            "nonDefaults": {
+              "$sum": {
+                "$cond": [
+                  "$defaultNextMonth",
+                  0,
+                  1
+                ]
+              }
+            },
+            "anyObservedDelay": {
+              "$sum": {
+                "$cond": [
+                  {
+                    "$gt": [
+                      "$lateMonths",
+                      0
+                    ]
+                  },
+                  1,
+                  0
+                ]
+              }
+            },
+            "noObservedDelay": {
+              "$sum": {
+                "$cond": [
+                  {
+                    "$eq": [
+                      "$lateMonths",
+                      0
+                    ]
+                  },
+                  1,
+                  0
+                ]
+              }
+            }
+          }
+        },
+        {
+          "$set": {
+            "defaultRate": {
+              "$round": [
+                {
+                  "$multiply": [
+                    {
+                      "$divide": [
+                        "$defaults",
+                        "$clients"
+                      ]
+                    },
+                    100
+                  ]
+                },
+                2
+              ]
+            }
+          }
+        }
+      ],
+      "byLateMonths": [
+        {
+          "$group": {
+            "_id": "$lateMonths",
+            "clients": {
+              "$sum": 1
+            },
+            "defaults": {
+              "$sum": {
+                "$cond": [
+                  "$defaultNextMonth",
+                  1,
+                  0
+                ]
+              }
+            }
+          }
+        },
+        {
+          "$set": {
+            "nonDefaults": {
+              "$subtract": [
+                "$clients",
+                "$defaults"
+              ]
+            },
+            "defaultRate": {
+              "$round": [
+                {
+                  "$multiply": [
+                    {
+                      "$divide": [
+                        "$defaults",
+                        "$clients"
+                      ]
+                    },
+                    100
+                  ]
+                },
+                2
+              ]
+            }
+          }
+        },
+        {
+          "$sort": {
+            "_id": 1
+          }
+        }
+      ],
+      "bySeptemberDelay": [
+        {
+          "$set": {
+            "delayBand": {
+              "$switch": {
+                "branches": [
+                  {
+                    "case": {
+                      "$lte": [
+                        "$septemberStatus",
+                        0
+                      ]
+                    },
+                    "then": "0: No positive delay code"
+                  },
+                  {
+                    "case": {
+                      "$eq": [
+                        "$septemberStatus",
+                        1
+                      ]
+                    },
+                    "then": "1: One month delay"
+                  },
+                  {
+                    "case": {
+                      "$eq": [
+                        "$septemberStatus",
+                        2
+                      ]
+                    },
+                    "then": "2: Two months delay"
+                  }
+                ],
+                "default": "3: Three or more months delay"
+              }
+            }
+          }
+        },
+        {
+          "$group": {
+            "_id": "$delayBand",
+            "clients": {
+              "$sum": 1
+            },
+            "defaults": {
+              "$sum": {
+                "$cond": [
+                  "$defaultNextMonth",
+                  1,
+                  0
+                ]
+              }
+            }
+          }
+        },
+        {
+          "$set": {
+            "nonDefaults": {
+              "$subtract": [
+                "$clients",
+                "$defaults"
+              ]
+            },
+            "defaultRate": {
+              "$round": [
+                {
+                  "$multiply": [
+                    {
+                      "$divide": [
+                        "$defaults",
+                        "$clients"
+                      ]
+                    },
+                    100
+                  ]
+                },
+                2
+              ]
+            }
+          }
+        },
+        {
+          "$sort": {
+            "_id": 1
+          }
+        }
+      ],
+      "monthlyTrend": [
+        {
+          "$unwind": "$monthlyHistory"
+        },
+        {
+          "$group": {
+            "_id": "$monthlyHistory.month",
+            "clients": {
+              "$sum": 1
+            },
+            "lateClients": {
+              "$sum": {
+                "$cond": [
+                  {
+                    "$gt": [
+                      "$monthlyHistory.repaymentStatus",
+                      0
+                    ]
+                  },
+                  1,
+                  0
+                ]
+              }
+            },
+            "lateDefaults": {
+              "$sum": {
+                "$cond": [
+                  {
+                    "$and": [
+                      {
+                        "$gt": [
+                          "$monthlyHistory.repaymentStatus",
+                          0
+                        ]
+                      },
+                      "$defaultNextMonth"
+                    ]
+                  },
+                  1,
+                  0
+                ]
+              }
+            },
+            "noPositiveDelayDefaults": {
+              "$sum": {
+                "$cond": [
+                  {
+                    "$and": [
+                      {
+                        "$lte": [
+                          "$monthlyHistory.repaymentStatus",
+                          0
+                        ]
+                      },
+                      "$defaultNextMonth"
+                    ]
+                  },
+                  1,
+                  0
+                ]
+              }
+            }
+          }
+        },
+        {
+          "$set": {
+            "lateRate": {
+              "$round": [
+                {
+                  "$multiply": [
+                    {
+                      "$divide": [
+                        "$lateClients",
+                        "$clients"
+                      ]
+                    },
+                    100
+                  ]
+                },
+                2
+              ]
+            },
+            "lateGroupDefaultRate": {
+              "$round": [
+                {
+                  "$multiply": [
+                    {
+                      "$divide": [
+                        "$lateDefaults",
+                        "$lateClients"
+                      ]
+                    },
+                    100
+                  ]
+                },
+                2
+              ]
+            },
+            "noPositiveDelayDefaultRate": {
+              "$round": [
+                {
+                  "$multiply": [
+                    {
+                      "$divide": [
+                        "$noPositiveDelayDefaults",
+                        {
+                          "$subtract": [
+                            "$clients",
+                            "$lateClients"
+                          ]
+                        }
+                      ]
+                    },
+                    100
+                  ]
+                },
+                2
+              ]
+            }
+          }
+        },
+        {
+          "$sort": {
+            "_id": 1
+          }
+        }
+      ]
+    }
+  }
+]

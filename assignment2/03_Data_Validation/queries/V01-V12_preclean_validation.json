@@ -1,0 +1,1422 @@
+[
+  {
+    "$facet": {
+      "summary": [
+        {
+          "$group": {
+            "_id": null,
+            "total": {
+              "$sum": 1
+            },
+            "minId": {
+              "$min": "$ID"
+            },
+            "maxId": {
+              "$max": "$ID"
+            },
+            "idMismatch": {
+              "$sum": {
+                "$cond": [
+                  {
+                    "$ne": [
+                      "$_id",
+                      "$ID"
+                    ]
+                  },
+                  1,
+                  0
+                ]
+              }
+            },
+            "missingAnyField": {
+              "$sum": {
+                "$cond": [
+                  {
+                    "$anyElementTrue": [
+                      [
+                        {
+                          "$in": [
+                            {
+                              "$type": "$ID"
+                            },
+                            [
+                              "missing",
+                              "null"
+                            ]
+                          ]
+                        },
+                        {
+                          "$in": [
+                            {
+                              "$type": "$LIMIT_BAL"
+                            },
+                            [
+                              "missing",
+                              "null"
+                            ]
+                          ]
+                        },
+                        {
+                          "$in": [
+                            {
+                              "$type": "$SEX"
+                            },
+                            [
+                              "missing",
+                              "null"
+                            ]
+                          ]
+                        },
+                        {
+                          "$in": [
+                            {
+                              "$type": "$EDUCATION"
+                            },
+                            [
+                              "missing",
+                              "null"
+                            ]
+                          ]
+                        },
+                        {
+                          "$in": [
+                            {
+                              "$type": "$MARRIAGE"
+                            },
+                            [
+                              "missing",
+                              "null"
+                            ]
+                          ]
+                        },
+                        {
+                          "$in": [
+                            {
+                              "$type": "$AGE"
+                            },
+                            [
+                              "missing",
+                              "null"
+                            ]
+                          ]
+                        },
+                        {
+                          "$in": [
+                            {
+                              "$type": "$PAY_0"
+                            },
+                            [
+                              "missing",
+                              "null"
+                            ]
+                          ]
+                        },
+                        {
+                          "$in": [
+                            {
+                              "$type": "$PAY_2"
+                            },
+                            [
+                              "missing",
+                              "null"
+                            ]
+                          ]
+                        },
+                        {
+                          "$in": [
+                            {
+                              "$type": "$PAY_3"
+                            },
+                            [
+                              "missing",
+                              "null"
+                            ]
+                          ]
+                        },
+                        {
+                          "$in": [
+                            {
+                              "$type": "$PAY_4"
+                            },
+                            [
+                              "missing",
+                              "null"
+                            ]
+                          ]
+                        },
+                        {
+                          "$in": [
+                            {
+                              "$type": "$PAY_5"
+                            },
+                            [
+                              "missing",
+                              "null"
+                            ]
+                          ]
+                        },
+                        {
+                          "$in": [
+                            {
+                              "$type": "$PAY_6"
+                            },
+                            [
+                              "missing",
+                              "null"
+                            ]
+                          ]
+                        },
+                        {
+                          "$in": [
+                            {
+                              "$type": "$BILL_AMT1"
+                            },
+                            [
+                              "missing",
+                              "null"
+                            ]
+                          ]
+                        },
+                        {
+                          "$in": [
+                            {
+                              "$type": "$BILL_AMT2"
+                            },
+                            [
+                              "missing",
+                              "null"
+                            ]
+                          ]
+                        },
+                        {
+                          "$in": [
+                            {
+                              "$type": "$BILL_AMT3"
+                            },
+                            [
+                              "missing",
+                              "null"
+                            ]
+                          ]
+                        },
+                        {
+                          "$in": [
+                            {
+                              "$type": "$BILL_AMT4"
+                            },
+                            [
+                              "missing",
+                              "null"
+                            ]
+                          ]
+                        },
+                        {
+                          "$in": [
+                            {
+                              "$type": "$BILL_AMT5"
+                            },
+                            [
+                              "missing",
+                              "null"
+                            ]
+                          ]
+                        },
+                        {
+                          "$in": [
+                            {
+                              "$type": "$BILL_AMT6"
+                            },
+                            [
+                              "missing",
+                              "null"
+                            ]
+                          ]
+                        },
+                        {
+                          "$in": [
+                            {
+                              "$type": "$PAY_AMT1"
+                            },
+                            [
+                              "missing",
+                              "null"
+                            ]
+                          ]
+                        },
+                        {
+                          "$in": [
+                            {
+                              "$type": "$PAY_AMT2"
+                            },
+                            [
+                              "missing",
+                              "null"
+                            ]
+                          ]
+                        },
+                        {
+                          "$in": [
+                            {
+                              "$type": "$PAY_AMT3"
+                            },
+                            [
+                              "missing",
+                              "null"
+                            ]
+                          ]
+                        },
+                        {
+                          "$in": [
+                            {
+                              "$type": "$PAY_AMT4"
+                            },
+                            [
+                              "missing",
+                              "null"
+                            ]
+                          ]
+                        },
+                        {
+                          "$in": [
+                            {
+                              "$type": "$PAY_AMT5"
+                            },
+                            [
+                              "missing",
+                              "null"
+                            ]
+                          ]
+                        },
+                        {
+                          "$in": [
+                            {
+                              "$type": "$PAY_AMT6"
+                            },
+                            [
+                              "missing",
+                              "null"
+                            ]
+                          ]
+                        },
+                        {
+                          "$in": [
+                            {
+                              "$type": {
+                                "$getField": {
+                                  "field": {
+                                    "$literal": "default.payment.next.month"
+                                  },
+                                  "input": "$$ROOT"
+                                }
+                              }
+                            },
+                            [
+                              "missing",
+                              "null"
+                            ]
+                          ]
+                        }
+                      ]
+                    ]
+                  },
+                  1,
+                  0
+                ]
+              }
+            },
+            "nonNumericAnyField": {
+              "$sum": {
+                "$cond": [
+                  {
+                    "$not": [
+                      {
+                        "$allElementsTrue": [
+                          [
+                            {
+                              "$isNumber": "$ID"
+                            },
+                            {
+                              "$isNumber": "$LIMIT_BAL"
+                            },
+                            {
+                              "$isNumber": "$SEX"
+                            },
+                            {
+                              "$isNumber": "$EDUCATION"
+                            },
+                            {
+                              "$isNumber": "$MARRIAGE"
+                            },
+                            {
+                              "$isNumber": "$AGE"
+                            },
+                            {
+                              "$isNumber": "$PAY_0"
+                            },
+                            {
+                              "$isNumber": "$PAY_2"
+                            },
+                            {
+                              "$isNumber": "$PAY_3"
+                            },
+                            {
+                              "$isNumber": "$PAY_4"
+                            },
+                            {
+                              "$isNumber": "$PAY_5"
+                            },
+                            {
+                              "$isNumber": "$PAY_6"
+                            },
+                            {
+                              "$isNumber": "$BILL_AMT1"
+                            },
+                            {
+                              "$isNumber": "$BILL_AMT2"
+                            },
+                            {
+                              "$isNumber": "$BILL_AMT3"
+                            },
+                            {
+                              "$isNumber": "$BILL_AMT4"
+                            },
+                            {
+                              "$isNumber": "$BILL_AMT5"
+                            },
+                            {
+                              "$isNumber": "$BILL_AMT6"
+                            },
+                            {
+                              "$isNumber": "$PAY_AMT1"
+                            },
+                            {
+                              "$isNumber": "$PAY_AMT2"
+                            },
+                            {
+                              "$isNumber": "$PAY_AMT3"
+                            },
+                            {
+                              "$isNumber": "$PAY_AMT4"
+                            },
+                            {
+                              "$isNumber": "$PAY_AMT5"
+                            },
+                            {
+                              "$isNumber": "$PAY_AMT6"
+                            },
+                            {
+                              "$isNumber": {
+                                "$getField": {
+                                  "field": {
+                                    "$literal": "default.payment.next.month"
+                                  },
+                                  "input": "$$ROOT"
+                                }
+                              }
+                            }
+                          ]
+                        ]
+                      }
+                    ]
+                  },
+                  1,
+                  0
+                ]
+              }
+            },
+            "invalidAge": {
+              "$sum": {
+                "$cond": [
+                  {
+                    "$or": [
+                      {
+                        "$lt": [
+                          "$AGE",
+                          18
+                        ]
+                      },
+                      {
+                        "$gt": [
+                          "$AGE",
+                          120
+                        ]
+                      }
+                    ]
+                  },
+                  1,
+                  0
+                ]
+              }
+            },
+            "minAge": {
+              "$min": "$AGE"
+            },
+            "maxAge": {
+              "$max": "$AGE"
+            },
+            "invalidGender": {
+              "$sum": {
+                "$cond": [
+                  {
+                    "$not": [
+                      {
+                        "$in": [
+                          "$SEX",
+                          [
+                            1,
+                            2
+                          ]
+                        ]
+                      }
+                    ]
+                  },
+                  1,
+                  0
+                ]
+              }
+            },
+            "undocumentedEducation": {
+              "$sum": {
+                "$cond": [
+                  {
+                    "$not": [
+                      {
+                        "$in": [
+                          "$EDUCATION",
+                          [
+                            1,
+                            2,
+                            3,
+                            4
+                          ]
+                        ]
+                      }
+                    ]
+                  },
+                  1,
+                  0
+                ]
+              }
+            },
+            "undocumentedMaritalStatus": {
+              "$sum": {
+                "$cond": [
+                  {
+                    "$not": [
+                      {
+                        "$in": [
+                          "$MARRIAGE",
+                          [
+                            1,
+                            2,
+                            3
+                          ]
+                        ]
+                      }
+                    ]
+                  },
+                  1,
+                  0
+                ]
+              }
+            },
+            "undocumentedEither": {
+              "$sum": {
+                "$cond": [
+                  {
+                    "$or": [
+                      {
+                        "$not": [
+                          {
+                            "$in": [
+                              "$EDUCATION",
+                              [
+                                1,
+                                2,
+                                3,
+                                4
+                              ]
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "$not": [
+                          {
+                            "$in": [
+                              "$MARRIAGE",
+                              [
+                                1,
+                                2,
+                                3
+                              ]
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  1,
+                  0
+                ]
+              }
+            },
+            "invalidCreditLimit": {
+              "$sum": {
+                "$cond": [
+                  {
+                    "$lte": [
+                      "$LIMIT_BAL",
+                      0
+                    ]
+                  },
+                  1,
+                  0
+                ]
+              }
+            },
+            "minCreditLimit": {
+              "$min": "$LIMIT_BAL"
+            },
+            "maxCreditLimit": {
+              "$max": "$LIMIT_BAL"
+            },
+            "negativeBillClients": {
+              "$sum": {
+                "$cond": [
+                  {
+                    "$anyElementTrue": [
+                      [
+                        {
+                          "$lt": [
+                            "$BILL_AMT1",
+                            0
+                          ]
+                        },
+                        {
+                          "$lt": [
+                            "$BILL_AMT2",
+                            0
+                          ]
+                        },
+                        {
+                          "$lt": [
+                            "$BILL_AMT3",
+                            0
+                          ]
+                        },
+                        {
+                          "$lt": [
+                            "$BILL_AMT4",
+                            0
+                          ]
+                        },
+                        {
+                          "$lt": [
+                            "$BILL_AMT5",
+                            0
+                          ]
+                        },
+                        {
+                          "$lt": [
+                            "$BILL_AMT6",
+                            0
+                          ]
+                        }
+                      ]
+                    ]
+                  },
+                  1,
+                  0
+                ]
+              }
+            },
+            "overLimitBillClients": {
+              "$sum": {
+                "$cond": [
+                  {
+                    "$anyElementTrue": [
+                      [
+                        {
+                          "$gt": [
+                            "$BILL_AMT1",
+                            "$LIMIT_BAL"
+                          ]
+                        },
+                        {
+                          "$gt": [
+                            "$BILL_AMT2",
+                            "$LIMIT_BAL"
+                          ]
+                        },
+                        {
+                          "$gt": [
+                            "$BILL_AMT3",
+                            "$LIMIT_BAL"
+                          ]
+                        },
+                        {
+                          "$gt": [
+                            "$BILL_AMT4",
+                            "$LIMIT_BAL"
+                          ]
+                        },
+                        {
+                          "$gt": [
+                            "$BILL_AMT5",
+                            "$LIMIT_BAL"
+                          ]
+                        },
+                        {
+                          "$gt": [
+                            "$BILL_AMT6",
+                            "$LIMIT_BAL"
+                          ]
+                        }
+                      ]
+                    ]
+                  },
+                  1,
+                  0
+                ]
+              }
+            },
+            "negativePaymentClients": {
+              "$sum": {
+                "$cond": [
+                  {
+                    "$anyElementTrue": [
+                      [
+                        {
+                          "$lt": [
+                            "$PAY_AMT1",
+                            0
+                          ]
+                        },
+                        {
+                          "$lt": [
+                            "$PAY_AMT2",
+                            0
+                          ]
+                        },
+                        {
+                          "$lt": [
+                            "$PAY_AMT3",
+                            0
+                          ]
+                        },
+                        {
+                          "$lt": [
+                            "$PAY_AMT4",
+                            0
+                          ]
+                        },
+                        {
+                          "$lt": [
+                            "$PAY_AMT5",
+                            0
+                          ]
+                        },
+                        {
+                          "$lt": [
+                            "$PAY_AMT6",
+                            0
+                          ]
+                        }
+                      ]
+                    ]
+                  },
+                  1,
+                  0
+                ]
+              }
+            },
+            "invalidDefaultStatus": {
+              "$sum": {
+                "$cond": [
+                  {
+                    "$not": [
+                      {
+                        "$in": [
+                          {
+                            "$getField": {
+                              "field": {
+                                "$literal": "default.payment.next.month"
+                              },
+                              "input": "$$ROOT"
+                            }
+                          },
+                          [
+                            0,
+                            1
+                          ]
+                        ]
+                      }
+                    ]
+                  },
+                  1,
+                  0
+                ]
+              }
+            },
+            "defaulted": {
+              "$sum": {
+                "$cond": [
+                  {
+                    "$eq": [
+                      {
+                        "$getField": {
+                          "field": {
+                            "$literal": "default.payment.next.month"
+                          },
+                          "input": "$$ROOT"
+                        }
+                      },
+                      1
+                    ]
+                  },
+                  1,
+                  0
+                ]
+              }
+            },
+            "nonDefaulted": {
+              "$sum": {
+                "$cond": [
+                  {
+                    "$eq": [
+                      {
+                        "$getField": {
+                          "field": {
+                            "$literal": "default.payment.next.month"
+                          },
+                          "input": "$$ROOT"
+                        }
+                      },
+                      0
+                    ]
+                  },
+                  1,
+                  0
+                ]
+              }
+            },
+            "incompleteHistory": {
+              "$sum": {
+                "$cond": [
+                  {
+                    "$not": [
+                      {
+                        "$allElementsTrue": [
+                          [
+                            {
+                              "$isNumber": "$PAY_0"
+                            },
+                            {
+                              "$isNumber": "$PAY_2"
+                            },
+                            {
+                              "$isNumber": "$PAY_3"
+                            },
+                            {
+                              "$isNumber": "$PAY_4"
+                            },
+                            {
+                              "$isNumber": "$PAY_5"
+                            },
+                            {
+                              "$isNumber": "$PAY_6"
+                            },
+                            {
+                              "$isNumber": "$BILL_AMT1"
+                            },
+                            {
+                              "$isNumber": "$BILL_AMT2"
+                            },
+                            {
+                              "$isNumber": "$BILL_AMT3"
+                            },
+                            {
+                              "$isNumber": "$BILL_AMT4"
+                            },
+                            {
+                              "$isNumber": "$BILL_AMT5"
+                            },
+                            {
+                              "$isNumber": "$BILL_AMT6"
+                            },
+                            {
+                              "$isNumber": "$PAY_AMT1"
+                            },
+                            {
+                              "$isNumber": "$PAY_AMT2"
+                            },
+                            {
+                              "$isNumber": "$PAY_AMT3"
+                            },
+                            {
+                              "$isNumber": "$PAY_AMT4"
+                            },
+                            {
+                              "$isNumber": "$PAY_AMT5"
+                            },
+                            {
+                              "$isNumber": "$PAY_AMT6"
+                            }
+                          ]
+                        ]
+                      }
+                    ]
+                  },
+                  1,
+                  0
+                ]
+              }
+            },
+            "repaymentOutsideObservedDomain": {
+              "$sum": {
+                "$cond": [
+                  {
+                    "$anyElementTrue": [
+                      [
+                        {
+                          "$or": [
+                            {
+                              "$lt": [
+                                "$PAY_0",
+                                -2
+                              ]
+                            },
+                            {
+                              "$gt": [
+                                "$PAY_0",
+                                9
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "$or": [
+                            {
+                              "$lt": [
+                                "$PAY_2",
+                                -2
+                              ]
+                            },
+                            {
+                              "$gt": [
+                                "$PAY_2",
+                                9
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "$or": [
+                            {
+                              "$lt": [
+                                "$PAY_3",
+                                -2
+                              ]
+                            },
+                            {
+                              "$gt": [
+                                "$PAY_3",
+                                9
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "$or": [
+                            {
+                              "$lt": [
+                                "$PAY_4",
+                                -2
+                              ]
+                            },
+                            {
+                              "$gt": [
+                                "$PAY_4",
+                                9
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "$or": [
+                            {
+                              "$lt": [
+                                "$PAY_5",
+                                -2
+                              ]
+                            },
+                            {
+                              "$gt": [
+                                "$PAY_5",
+                                9
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "$or": [
+                            {
+                              "$lt": [
+                                "$PAY_6",
+                                -2
+                              ]
+                            },
+                            {
+                              "$gt": [
+                                "$PAY_6",
+                                9
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    ]
+                  },
+                  1,
+                  0
+                ]
+              }
+            },
+            "undocumentedRepaymentCodeClients": {
+              "$sum": {
+                "$cond": [
+                  {
+                    "$anyElementTrue": [
+                      [
+                        {
+                          "$in": [
+                            "$PAY_0",
+                            [
+                              -2,
+                              0
+                            ]
+                          ]
+                        },
+                        {
+                          "$in": [
+                            "$PAY_2",
+                            [
+                              -2,
+                              0
+                            ]
+                          ]
+                        },
+                        {
+                          "$in": [
+                            "$PAY_3",
+                            [
+                              -2,
+                              0
+                            ]
+                          ]
+                        },
+                        {
+                          "$in": [
+                            "$PAY_4",
+                            [
+                              -2,
+                              0
+                            ]
+                          ]
+                        },
+                        {
+                          "$in": [
+                            "$PAY_5",
+                            [
+                              -2,
+                              0
+                            ]
+                          ]
+                        },
+                        {
+                          "$in": [
+                            "$PAY_6",
+                            [
+                              -2,
+                              0
+                            ]
+                          ]
+                        }
+                      ]
+                    ]
+                  },
+                  1,
+                  0
+                ]
+              }
+            },
+            "bp01Coverage": {
+              "$sum": {
+                "$cond": [
+                  {
+                    "$and": [
+                      {
+                        "$allElementsTrue": [
+                          [
+                            {
+                              "$and": [
+                                {
+                                  "$isNumber": "$PAY_0"
+                                },
+                                {
+                                  "$gte": [
+                                    "$PAY_0",
+                                    -2
+                                  ]
+                                },
+                                {
+                                  "$lte": [
+                                    "$PAY_0",
+                                    9
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "$and": [
+                                {
+                                  "$isNumber": "$PAY_2"
+                                },
+                                {
+                                  "$gte": [
+                                    "$PAY_2",
+                                    -2
+                                  ]
+                                },
+                                {
+                                  "$lte": [
+                                    "$PAY_2",
+                                    9
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "$and": [
+                                {
+                                  "$isNumber": "$PAY_3"
+                                },
+                                {
+                                  "$gte": [
+                                    "$PAY_3",
+                                    -2
+                                  ]
+                                },
+                                {
+                                  "$lte": [
+                                    "$PAY_3",
+                                    9
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "$and": [
+                                {
+                                  "$isNumber": "$PAY_4"
+                                },
+                                {
+                                  "$gte": [
+                                    "$PAY_4",
+                                    -2
+                                  ]
+                                },
+                                {
+                                  "$lte": [
+                                    "$PAY_4",
+                                    9
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "$and": [
+                                {
+                                  "$isNumber": "$PAY_5"
+                                },
+                                {
+                                  "$gte": [
+                                    "$PAY_5",
+                                    -2
+                                  ]
+                                },
+                                {
+                                  "$lte": [
+                                    "$PAY_5",
+                                    9
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "$and": [
+                                {
+                                  "$isNumber": "$PAY_6"
+                                },
+                                {
+                                  "$gte": [
+                                    "$PAY_6",
+                                    -2
+                                  ]
+                                },
+                                {
+                                  "$lte": [
+                                    "$PAY_6",
+                                    9
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        ]
+                      },
+                      {
+                        "$in": [
+                          {
+                            "$getField": {
+                              "field": {
+                                "$literal": "default.payment.next.month"
+                              },
+                              "input": "$$ROOT"
+                            }
+                          },
+                          [
+                            0,
+                            1
+                          ]
+                        ]
+                      }
+                    ]
+                  },
+                  1,
+                  0
+                ]
+              }
+            },
+            "bp02Coverage": {
+              "$sum": {
+                "$cond": [
+                  {
+                    "$and": [
+                      {
+                        "$gt": [
+                          "$LIMIT_BAL",
+                          0
+                        ]
+                      },
+                      {
+                        "$allElementsTrue": [
+                          [
+                            {
+                              "$isNumber": "$BILL_AMT1"
+                            },
+                            {
+                              "$isNumber": "$BILL_AMT2"
+                            },
+                            {
+                              "$isNumber": "$BILL_AMT3"
+                            },
+                            {
+                              "$isNumber": "$BILL_AMT4"
+                            },
+                            {
+                              "$isNumber": "$BILL_AMT5"
+                            },
+                            {
+                              "$isNumber": "$BILL_AMT6"
+                            }
+                          ]
+                        ]
+                      },
+                      {
+                        "$in": [
+                          {
+                            "$getField": {
+                              "field": {
+                                "$literal": "default.payment.next.month"
+                              },
+                              "input": "$$ROOT"
+                            }
+                          },
+                          [
+                            0,
+                            1
+                          ]
+                        ]
+                      }
+                    ]
+                  },
+                  1,
+                  0
+                ]
+              }
+            },
+            "bp02SeptemberNonnegative": {
+              "$sum": {
+                "$cond": [
+                  {
+                    "$and": [
+                      {
+                        "$gt": [
+                          "$LIMIT_BAL",
+                          0
+                        ]
+                      },
+                      {
+                        "$gte": [
+                          "$BILL_AMT1",
+                          0
+                        ]
+                      },
+                      {
+                        "$in": [
+                          {
+                            "$getField": {
+                              "field": {
+                                "$literal": "default.payment.next.month"
+                              },
+                              "input": "$$ROOT"
+                            }
+                          },
+                          [
+                            0,
+                            1
+                          ]
+                        ]
+                      }
+                    ]
+                  },
+                  1,
+                  0
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "duplicateIdGroups": [
+        {
+          "$group": {
+            "_id": "$ID",
+            "count": {
+              "$sum": 1
+            }
+          }
+        },
+        {
+          "$match": {
+            "count": {
+              "$gt": 1
+            }
+          }
+        },
+        {
+          "$count": "duplicateGroups"
+        }
+      ],
+      "gender": [
+        {
+          "$group": {
+            "_id": "$SEX",
+            "count": {
+              "$sum": 1
+            }
+          }
+        },
+        {
+          "$sort": {
+            "_id": 1
+          }
+        }
+      ],
+      "education": [
+        {
+          "$group": {
+            "_id": "$EDUCATION",
+            "count": {
+              "$sum": 1
+            }
+          }
+        },
+        {
+          "$sort": {
+            "_id": 1
+          }
+        }
+      ],
+      "maritalStatus": [
+        {
+          "$group": {
+            "_id": "$MARRIAGE",
+            "count": {
+              "$sum": 1
+            }
+          }
+        },
+        {
+          "$sort": {
+            "_id": 1
+          }
+        }
+      ],
+      "defaultStatus": [
+        {
+          "$group": {
+            "_id": {
+              "$getField": {
+                "field": {
+                  "$literal": "default.payment.next.month"
+                },
+                "input": "$$ROOT"
+              }
+            },
+            "count": {
+              "$sum": 1
+            }
+          }
+        },
+        {
+          "$sort": {
+            "_id": 1
+          }
+        }
+      ],
+      "repaymentCodes": [
+        {
+          "$project": {
+            "codes": [
+              "$PAY_0",
+              "$PAY_2",
+              "$PAY_3",
+              "$PAY_4",
+              "$PAY_5",
+              "$PAY_6"
+            ]
+          }
+        },
+        {
+          "$unwind": "$codes"
+        },
+        {
+          "$group": {
+            "_id": "$codes",
+            "count": {
+              "$sum": 1
+            }
+          }
+        },
+        {
+          "$sort": {
+            "_id": 1
+          }
+        }
+      ]
+    }
+  }
+]
